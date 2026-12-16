@@ -2,494 +2,270 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Hanoura Kitchen Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanoura Kitchen Pro - الكوست</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#0F2E22;--green2:#16402F;--gold:#C9A227;--gold2:#E8C95A;--bg:#F7F3EC;--card:#FFF;--text:#1A1A1A;--muted:#7A7A7A;--line:#EDE7DB;--red:#E5484D;--orange:#F59E0B;--ok:#1E9E62}
-body{font-family:system-ui,-apple-system,Segoe UI,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:96px;min-height:100vh}
-button{font-family:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
-a{color:inherit;text-decoration:none}
-.watermark{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;opacity:.09;font-size:56px;font-weight:900;letter-spacing:1px;transform:rotate(-18deg);text-align:center;line-height:1.05;color:#0F2E22}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(247,243,236,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:46px;height:46px;border-radius:14px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;box-shadow:0 6px 16px rgba(15,46,34,.25);flex-shrink:0;overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:cover;display:block}
-.logo-fallback{width:46px;height:46px;border-radius:14px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
-.brand b{font-size:17px;line-height:1.1;display:block}
-.brand span{font-size:12px;color:var(--muted);display:block;margin-top:2px}
-.top-actions{display:flex;align-items:center;gap:10px}
-.date{font-size:12px;color:var(--muted);text-align:left;line-height:1.3}
-@media(max-width:480px){.date{display:none}}
-.bell{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.bell svg{width:22px;height:22px}
-.badge{position:absolute;top:-2px;left:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
-.wrap{max-width:520px;margin:0 auto;padding:16px;position:relative;z-index:1}
-.page{display:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#F6F1E6;font-family:system-ui,-apple-system,Segoe UI,Arial;color:#1A1A1A;padding-bottom:98px}
+.top{position:sticky;top:0;z-index:20;background:#F6F1E6;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{width:52px;height:52px;background:#0F2E1F;color:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.top h1{margin:0;font-size:22px}
+.top p{margin:2px 0 0;color:#777;font-size:13px}
+.bell{width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.bell b{position:absolute;top:-4px;right:-2px;background:#E53935;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero{margin:6px 14px;background:#0F2E1F;color:#fff;border-radius:24px;padding:16px;cursor:pointer}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-card{background:#163A28;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;text-align:center}
+.hero-card small{color:#D8D8D8;font-size:12px}
+.hero-card div{font-size:28px;font-weight:900;margin:6px 0}
+.hero-card span{color:#E6C94A;font-size:12px}
+.bar{height:12px;background:#EEE;border-radius:999px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:#C9A227}
+.bar-dark{height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar-dark i{display:block;height:100%;background:#E6C94A}
+.btn{border:0;border-radius:14px;padding:13px;font-weight:800;font-size:15px;cursor:pointer;width:100%}
+.btn-gold{background:#C9A227}
+.btn-white{background:#fff}
+.section{padding:14px 16px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:center}
+.sec-head h2{font-size:18px;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px rgba(0,0,0,.05);cursor:pointer}
+.card small{color:#777}
+.card b{font-size:20px;display:block;margin:6px 0}
+.pill{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.green{background:#E6F4EA;color:#1B7A3D}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.quick button{background:#fff;border:0;border-radius:18px;padding:14px 4px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.quick span{font-size:28px;display:block}
+.quick small{font-weight:800;color:#1A5BFF}
+input{width:100%;padding:12px;border:1px solid #E5DDC8;border-radius:12px;background:#fff;font-size:15px;font-family:inherit}
+.page{display:none;padding:0 16px}
 .page.active{display:block}
-.hero{background:var(--green);color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;left:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(201,162,39,.28)}
-.hero h1{font-size:20px;line-height:1.4;position:relative;z-index:1}
-.hero p{font-size:13px;opacity:.85;margin-top:6px;position:relative;z-index:1}
-.hero-row{display:flex;gap:10px;margin-top:16px;position:relative;z-index:1}
-.hero-card{flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:11px}
-.hero-card small{font-size:11px;opacity:.85;display:block}
-.hero-card b{font-size:18px;display:block;margin-top:3px}
-.hero-card em{font-style:normal;font-size:11px;color:var(--gold2)}
-.btn-gold{background:var(--gold);color:#111;padding:12px 14px;border-radius:12px;font-weight:800;font-size:13px}
-.btn-white{background:#fff;color:#111;padding:12px 14px;border-radius:12px;font-weight:800;font-size:13px;border:1px solid var(--line)}
-.btn-green{background:var(--green);color:#fff;padding:12px 14px;border-radius:12px;font-weight:800;font-size:13px;width:100%}
-.section{margin-top:20px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.section-head h2{font-size:16px}
-.section-head button{font-size:13px;color:var(--green);font-weight:700}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 18px rgba(0,0,0,.03)}
-.card small{color:var(--muted);font-size:12px}
-.card b{font-size:16px;display:block;margin-top:4px}
-.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:5px 8px;border-radius:20px;margin-top:8px}
-.pill.ok{background:#E6F6EE;color:var(--ok)}
-.pill.warn{background:#FEF3C7;color:#92400E}
-.pill.bad{background:#FEE2E2;color:#991B1B}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.quick button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700}
-.quick .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#F2EEDF;font-size:20px}
-.recipe{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
-.recipe-img{width:56px;height:56px;border-radius:14px;background:#F2EEDF;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
-.recipe-info{flex:1;min-width:0}
-.recipe-info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.recipe-info span{font-size:12px;color:var(--muted)}
-.price{font-weight:900;font-size:14px}
-.stock-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F1EBDD;gap:10px}
-.stock-row:last-child{border-bottom:0}
-.stock-row b{font-size:14px}
-.stock-row span{font-size:12px;color:var(--muted);display:block;margin-top:2px}
-.bar{width:90px;height:7px;background:#EEE8D9;border-radius:20px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:20px}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:28px;height:28px;border-radius:50%;background:#F3EFE6;font-weight:900;font-size:16px}
-.qty b{font-size:13px;min-width:38px;text-align:center}
-.search{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;margin-bottom:12px;outline:none}
-.search:focus{border-color:var(--gold)}
-.page-title{font-size:22px;margin:4px 0 6px}
-.page-sub{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6}
-.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{padding:8px 13px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:700}
-.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
-.task{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
-.task input{width:20px;height:20px;margin-top:2px;accent-color:var(--green)}
-.task b{font-size:13px;display:block}
-.task span{font-size:12px;color:var(--muted)}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 10px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;max-width:520px;margin:0 auto}
-.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;color:#8A8A8A;font-size:11px;font-weight:700;border-radius:12px}
-.nav-item svg{width:22px;height:22px}
-.nav-item.active{color:var(--green)}
-.nav-item.active .dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
-.fab{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(15,46,34,.35);margin-top:-28px;border:3px solid var(--bg);font-size:26px;line-height:1}
-.fab-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--green)}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
-.overlay.open{display:block}
-.panel{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:.28s;max-width:520px;margin:0 auto;max-height:84vh;overflow:auto}
-.panel.open{transform:translateY(0)}
-.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.panel-head h3{font-size:16px}
-.close{width:32px;height:32px;border-radius:50%;background:#F3EFE6;font-size:16px}
-.notif{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
-.notif .n-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
-.notif b{font-size:13px;display:block}
-.notif span{font-size:12px;color:var(--muted);display:block;margin-top:2px;line-height:1.5}
-.input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;font-size:14px;background:#FBF9F4}
-.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:11px 16px;border-radius:20px;font-size:13px;font-weight:700;z-index:80;display:none;white-space:nowrap;max-width:90%;text-align:center}
-.color-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.color-dot{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer}
-.color-dot.active{outline:2px solid #111;outline-offset:2px}
-.color-input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px;margin-top:10px;cursor:pointer}
-.detail-box{background:#FBF9F4;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.8}
+.list-item{background:#fff;border-radius:16px;padding:14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.list-item h3{margin:0;font-size:16px}
+.list-item p{margin:4px 0 0;color:#777;font-size:13px}
+.badge{background:#FFF0D6;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;white-space:nowrap}
+.search input{border-radius:999px;padding:14px 16px}
+.task{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:13px;margin-top:10px}
+.task.done{opacity:.55;text-decoration:line-through}
+.task input{width:22px;height:22px;margin-top:2px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #EEE;display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr 1fr;padding:8px 6px 10px;z-index:30}
+.bottom button{border:0;background:none;font-size:12px;font-weight:800;color:#888;cursor:pointer;padding:4px}
+.bottom button.active{color:#0F2E1F}
+.bottom button span{font-size:24px;display:block}
+.plus{width:56px;height:56px;background:#0F2E1F;color:#fff;border-radius:50%;font-size:28px;display:flex;align-items:center;justify-content:center;margin:-20px auto 0;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.chart-row{display:flex;align-items:center;gap:10px;margin:12px 0}
+.chart-row span:first-child{width:90px;font-size:13px;font-weight:700}
+.chart-row .bar{flex:1;margin:0}
+.chart-row b{width:52px;text-align:left;font-size:13px}
+.watermark{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:100px;font-weight:900;color:rgba(15,46,31,.05);pointer-events:none;z-index:0;transform:rotate(-20deg)}
+.cost-big{font-size:44px;font-weight:900;text-align:center;margin:6px 0}
+.cost-sub{text-align:center;color:#666;font-size:13px}
 </style>
 </head>
 <body>
-<div class="watermark" id="watermarkText">HANOURA<br>KITCHEN PRO</div>
+<div class="watermark">HANO​URA</div>
+<div class="top">
+  <div style="display:flex;gap:10px;align-items:center"><div class="logo">H</div><div><h1 id="restaurantTitle">مطعمك</h1><p>Hanoura Kitchen Pro • إدارة احترافية</p></div></div>
+  <div class="bell" onclick="showPage('notifications')">🔔<b>2</b></div>
+</div>
 
-<header class="topbar">
-  <div class="brand">
-    <div class="logo" id="logoBox">
-      <img id="siteLogo" src="logo.png" alt="شعار" style="display:none" onload="this.style.display='block';document.getElementById('logoFallback').style.display='none'" onerror="this.style.display='none'">
-      <span id="logoFallback">H</span>
-    </div>
-    <div><b id="restNameDisplay">مطعمك</b><span>Hanoura Kitchen Pro • إدارة احترافية</span></div>
-  </div>
-  <div class="top-actions">
-    <div class="date"><span id="todayDate">اليوم</span><br><b>الفرع الرئيسي</b></div>
-    <button class="bell" type="button" onclick="openNotif()" aria-label="الإشعارات">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-      <span class="badge" id="notifCount">3</span>
-    </button>
-  </div>
-</header>
-
-<main class="wrap">
-
-<!-- HOME -->
+<!-- الرئيسية -->
 <div id="page-home" class="page active">
-  <section class="hero">
-    <h1>أهلاً بك في <span id="restNameHero">مطعمك</span> 👋<br>يوم جديد، كوست تحت السيطرة</h1>
-    <p>تابع المخزون والوصفات والتكلفة من مكان واحد، بدون فوضى.</p>
-    <div class="hero-row">
-      <div class="hero-card"><small>متوسط فود كوست</small><b>28.4%</b><em>✓ ممتاز - تحت 30%</em></div>
-      <div class="hero-card"><small>مواد تحت الحد</small><b>3 مواد</b><em>تحتاج طلب</em></div>
+  <div class="hero" onclick="showPage('cost')">
+    <div class="hero-grid">
+      <div class="hero-card"><small>متوسط فود كوست</small><div>28.4%</div><span>✓ ممتاز - تحت 30%</span></div>
+      <div class="hero-card"><small>مواد تحت الحد</small><div>3 مواد</div><span>تحتاج طلب</span></div>
     </div>
-    <div class="hero-row">
-      <button class="btn-gold" type="button" onclick="openAdd()">+ إضافة فاتورة</button>
-      <button class="btn-white" type="button" onclick="openNotif()">عرض التنبيهات</button>
-    </div>
-  </section>
+    <div class="bar-dark"><i style="width:94%"></i></div>
+    <p style="text-align:center;margin:0;font-size:13px;color:#E6C94A">اضغط لعرض شاشة الكوست والمخطط البياني ↓</p>
+  </div>
 
-  <section class="section">
-    <div class="section-head"><h2>نظرة سريعة</h2><button type="button" onclick="openReports()">كل التقارير</button></div>
+  <div class="section">
+    <div class="sec-head"><h2>نظرة سريعة</h2></div>
     <div class="grid2">
-      <div class="card" onclick="showPage('inventory')"><small>إجمالي المخزون</small><b>124 صنف</b><span class="pill ok">● المخزون مستقر</span></div>
-      <div class="card" onclick="showPage('recipes')"><small>وصفات نشطة</small><b>48 وصفة</b><span class="pill ok">● محدثة</span></div>
-      <div class="card" onclick="openSuppliers()"><small>موردون</small><b>12 مورد</b><span class="pill warn">● 2 بانتظار الدفع</span></div>
-      <div class="card" onclick="openReports()"><small>هدر اليوم</small><b>1.8%</b><span class="pill ok">● ضمن الطبيعي</span></div>
+      <div class="card" onclick="showPage('inventory')"><small>إجمالي المخزون</small><b>124 صنف</b><span class="pill green">● المخزون مستقر</span></div>
+      <div class="card" onclick="showPage('recipes')"><small>وصفات نشطة</small><b>48 وصفة</b><span class="pill green">● محدثة</span></div>
+      <div class="card" onclick="showPage('cost')"><small>فود كوست اليوم</small><b>28.4%</b><span class="pill green">● تحت 30%</span></div>
+      <div class="card" onclick="showPage('reports')"><small>هدر اليوم</small><b>1.8%</b><span class="pill green">● ضمن الطبيعي</span></div>
     </div>
-  </section>
+  </div>
 
-  <section class="section">
-    <div class="section-head"><h2>إجراءات سريعة</h2></div>
+  <div class="section">
+    <div class="sec-head"><h2>إجراءات سريعة</h2></div>
     <div class="quick">
-      <button type="button" onclick="openOrders()"><span class="ic">🧾</span>الطلبات</button>
-      <button type="button" onclick="openReports()"><span class="ic">📊</span>التقارير</button>
-      <button type="button" onclick="openSuppliers()"><span class="ic">🚚</span>الموردين</button>
-      <button type="button" onclick="openTasks()"><span class="ic">✅</span>المهام</button>
+      <button onclick="showPage('cost')"><span>🧮</span><small>الكوست</small></button>
+      <button onclick="showPage('reports')"><span>📊</span><small>التقارير</small></button>
+      <button onclick="showPage('tasks')"><span>✅</span><small>المهام</small></button>
+      <button onclick="showPage('jard')"><span>📋</span><small>الجرد</small></button>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>وصفات مميزة</h2><button type="button" onclick="showPage('recipes')">كل الوصفات</button></div>
-    <div class="recipe" onclick="openRecipe('شاورما دجاج','27%','500غ','$4.20')"><div class="recipe-img">🍗</div><div class="recipe-info"><b>شاورما دجاج</b><span>فود كوست 27% • 500غ</span></div><div><div class="price">$4.20</div><span class="pill ok">ممتاز</span></div></div>
-    <div class="recipe" onclick="openRecipe('ستيك لحم','29%','500غ','$6.80')"><div class="recipe-img">🥩</div><div class="recipe-info"><b>ستيك لحم</b><span>فود كوست 29% • 500غ</span></div><div><div class="price">$6.80</div><span class="pill ok">ممتاز</span></div></div>
-    <div class="recipe" onclick="openRecipe('سلطة الشيف','22%','500غ','$3.10')"><div class="recipe-img">🥗</div><div class="recipe-info"><b>سلطة الشيف</b><span>فود كوست 22% • 500غ</span></div><div><div class="price">$3.10</div><span class="pill ok">ممتاز</span></div></div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>تنبيهات المخزون</h2><button type="button" onclick="openNotif()">عرض الكل</button></div>
-    <div class="card" style="padding:4px 14px">
-      <div class="stock-row"><div><b>صدر دجاج</b><span>المتبقي 4 كغ • الحد 8 كغ</span></div><div class="bar"><i style="width:32%;background:#E5484D"></i></div></div>
-      <div class="stock-row"><div><b>زيت نباتي</b><span>المتبقي 6 لتر • الحد 10 لتر</span></div><div class="bar"><i style="width:48%;background:#F59E0B"></i></div></div>
-      <div class="stock-row"><div><b>أرز بسمتي</b><span>المتبقي 22 كغ • جيد</span></div><div class="bar"><i style="width:82%;background:#1E9E62"></i></div></div>
-    </div>
-  </section>
-</div>
-
-<!-- INVENTORY -->
-<div id="page-inventory" class="page">
-  <h2 class="page-title">📦 المخزون</h2>
-  <p class="page-sub">ابحث، عدّل الكمية بالـ + و - ، والشريط بيتحدث فوراً. اضغط + إضافة فاتورة لإضافة مادة جديدة.</p>
-  <input class="search" id="invSearch" placeholder="🔍 ابحث عن مادة... دجاج، أرز..." oninput="filterInv()">
-  <div class="chip-row"><button class="chip active" type="button" onclick="setChip(this)">الكل</button><button class="chip" type="button" onclick="setChip(this)">تحت الحد</button><button class="chip" type="button" onclick="setChip(this)">لحوم</button><button class="chip" type="button" onclick="setChip(this)">خضار</button></div>
-  <div class="card" style="padding:4px 14px" id="invList">
-    <div class="stock-row inv-item" data-name="صدر دجاج"><div><b>صدر دجاج</b><span>الحد 8 كغ • لحوم</span></div><div style="text-align:left"><div class="qty"><button type="button" onclick="changeQty(this,-1)">-</button><b class="qtyVal">4 كغ</b><button type="button" onclick="changeQty(this,1)">+</button></div><div class="bar" style="margin-top:6px"><i style="width:32%;background:#E5484D"></i></div></div></div>
-    <div class="stock-row inv-item" data-name="زيت نباتي"><div><b>زيت نباتي</b><span>الحد 10 لتر</span></div><div style="text-align:left"><div class="qty"><button type="button" onclick="changeQty(this,-1)">-</button><b class="qtyVal">6 لتر</b><button type="button" onclick="changeQty(this,1)">+</button></div><div class="bar" style="margin-top:6px"><i style="width:48%;background:#F59E0B"></i></div></div></div>
-    <div class="stock-row inv-item" data-name="أرز بسمتي"><div><b>أرز بسمتي</b><span>الحد 10 كغ</span></div><div style="text-align:left"><div class="qty"><button type="button" onclick="changeQty(this,-1)">-</button><b class="qtyVal">22 كغ</b><button type="button" onclick="changeQty(this,1)">+</button></div><div class="bar" style="margin-top:6px"><i style="width:82%;background:#1E9E62"></i></div></div></div>
-    <div class="stock-row inv-item" data-name="طماطم"><div><b>طماطم</b><span>الحد 5 كغ • خضار</span></div><div style="text-align:left"><div class="qty"><button type="button" onclick="changeQty(this,-1)">-</button><b class="qtyVal">9 كغ</b><button type="button" onclick="changeQty(this,1)">+</button></div><div class="bar" style="margin-top:6px"><i style="width:70%;background:#1E9E62"></i></div></div></div>
-    <div class="stock-row inv-item" data-name="بصل"><div><b>بصل</b><span>الحد 5 كغ • خضار</span></div><div style="text-align:left"><div class="qty"><button type="button" onclick="changeQty(this,-1)">-</button><b class="qtyVal">12 كغ</b><button type="button" onclick="changeQty(this,1)">+</button></div><div class="bar" style="margin-top:6px"><i style="width:78%;background:#1E9E62"></i></div></div></div>
-    <div class="stock-row inv-item" data-name="لحم مفروم"><div><b>لحم مفروم</b><span>الحد 6 كغ • لحوم</span></div><div style="text-align:left"><div class="qty"><button type="button" onclick="changeQty(this,-1)">-</button><b class="qtyVal">3 كغ</b><button type="button" onclick="changeQty(this,1)">+</button></div><div class="bar" style="margin-top:6px"><i style="width:28%;background:#E5484D"></i></div></div></div>
   </div>
-  <button class="btn-green" type="button" onclick="openAdd()" style="margin-top:14px">+ إضافة فاتورة / مادة جديدة</button>
+
+  <div class="section">
+    <div class="sec-head"><h2>وصفات مميزة - الكوست</h2></div>
+    <div id="homeRecipes"></div>
+  </div>
 </div>
 
-<!-- RECIPES -->
+<!-- شاشة الكوست - الشاشة الرئيسية للتنظيم -->
+<div id="page-cost" class="page">
+  <div class="section">
+    <h2 style="margin:0">🧮 تنظيم الكوست</h2><p style="color:#666;font-size:13px">وزن الطبق 500غ • الهدف 30% وأقل</p>
+    <div class="card" style="cursor:default">
+      <small>متوسط فود كوست</small>
+      <div class="cost-big">28.4%</div>
+      <div class="cost-sub">ممتاز - تحت الهدف بـ 1.6%</div>
+      <div class="bar"><i style="width:94%"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#888"><span>0%</span><span>الهدف 30%</span><span>100%</span></div>
+    </div>
+
+    <div class="card" style="margin-top:12px;cursor:default">
+      <h3 style="margin:0 0 6px">📊 مخطط الكوست لكل وصفة</h3>
+      <div class="chart-row"><span>شاورما دجاج</span><div class="bar"><i style="width:28%"></i></div><b>28.1%</b></div>
+      <div class="chart-row"><span>كبسة دجاج</span><div class="bar"><i style="width:28.4%"></i></div><b>28.4%</b></div>
+      <div class="chart-row"><span>مندي لحم</span><div class="bar"><i style="width:29.4%"></i></div><b>29.4%</b></div>
+      <div class="chart-row"><span>برياني دجاج</span><div class="bar"><i style="width:28.2%"></i></div><b>28.2%</b></div>
+      <div class="chart-row"><span>مشاوي مشكلة</span><div class="bar"><i style="width:30%"></i></div><b>30.0%</b></div>
+      <div class="chart-row"><span>سلطة فتوش</span><div class="bar"><i style="width:24.3%"></i></div><b>24.3%</b></div>
+    </div>
+
+    <div class="card" style="cursor:default">
+      <h3 style="margin:0">تفصيل الكوست - مثال كبسة دجاج</h3>
+      <p style="font-size:13px;color:#666;line-height:1.8">تكلفة الباتش: 1.42$<br>بعد الهدر: 1.52$<br>تكلفة الطبق 500غ: 1.52$<br>سعر البيع: 5.00$<br><b>فود كوست: 28.4% ✅</b></p>
+    </div>
+    <button class="btn btn-gold" style="margin-top:12px" onclick="showPage('recipes')">عرض كل الوصفات والكوست</button>
+  </div>
+</div>
+
+<!-- الوصفات -->
 <div id="page-recipes" class="page">
-  <h2 class="page-title">🍽️ الوصفات</h2>
-  <p class="page-sub">اضغط على أي وصفة لعرض التكلفة والفود كوست. ابحث بالاسم.</p>
-  <input class="search" id="recipeSearch" placeholder="🔍 ابحث عن وصفة..." oninput="filterRecipes()">
-  <div id="recipeList">
-    <div class="recipe recipe-item" data-name="شاورما دجاج" onclick="openRecipe('شاورما دجاج','27%','500غ','$4.20')"><div class="recipe-img">🍗</div><div class="recipe-info"><b>شاورما دجاج</b><span>فود كوست 27% • 500غ • صدر دجاج، ثوم، خبز</span></div><div><div class="price">$4.20</div></div></div>
-    <div class="recipe recipe-item" data-name="ستيك لحم" onclick="openRecipe('ستيك لحم','29%','500غ','$6.80')"><div class="recipe-img">🥩</div><div class="recipe-info"><b>ستيك لحم</b><span>فود كوست 29% • 500غ</span></div><div><div class="price">$6.80</div></div></div>
-    <div class="recipe recipe-item" data-name="سلطة الشيف" onclick="openRecipe('سلطة الشيف','22%','500غ','$3.10')"><div class="recipe-img">🥗</div><div class="recipe-info"><b>سلطة الشيف</b><span>فود كوست 22% • 500غ</span></div><div><div class="price">$3.10</div></div></div>
-    <div class="recipe recipe-item" data-name="كبسة دجاج" onclick="openRecipe('كبسة دجاج','26%','500غ','$5.00')"><div class="recipe-img">🍚</div><div class="recipe-info"><b>كبسة دجاج</b><span>فود كوست 26% • 500غ</span></div><div><div class="price">$5.00</div></div></div>
-    <div class="recipe recipe-item" data-name="برغر لحم" onclick="openRecipe('برغر لحم','28%','500غ','$4.90')"><div class="recipe-img">🍔</div><div class="recipe-info"><b>برغر لحم</b><span>فود كوست 28% • 500غ</span></div><div><div class="price">$4.90</div></div></div>
-    <div class="recipe recipe-item" data-name="شوربة عدس" onclick="openRecipe('شوربة عدس','18%','500غ','$2.40')"><div class="recipe-img">🍲</div><div class="recipe-info"><b>شوربة عدس</b><span>فود كوست 18% • 500غ</span></div><div><div class="price">$2.40</div></div></div>
-  </div>
+  <div class="section"><h2 style="margin:0">🍲 الوصفات والكوست</h2><p style="color:#666;font-size:13px">وزن الطبق 500غ • اضغط على أي وصفة لعرض الكوست</p>
+  <div class="search"><input id="recipeSearch" placeholder="🔍 ابحث باسم الوصفة..." oninput="renderRecipes()"></div>
+  <div id="recipesList"></div></div>
 </div>
 
-<!-- MORE -->
-<div id="page-more" class="page">
-  <h2 class="page-title">⋯ المزيد</h2>
-  <p class="page-sub">من هنا تضبط اسم مطعم الزبون ولون التطبيق وشعارك.</p>
-  <div class="card" style="margin-bottom:12px">
-    <b>🏪 اسم مطعم الزبون</b>
-    <span style="font-size:12px;color:var(--muted);display:block;margin:6px 0 10px;line-height:1.6">هذا الاسم سيظهر فوق في الأعلى وفي الشاشة الرئيسية بدل كلمة "مطعمك".</span>
-    <input class="input" id="restNameInput" placeholder="مثال: مطعم الشهباء - مطعم النور...">
-    <button class="btn-gold" style="width:100%" type="button" onclick="saveRestName()">حفظ اسم المطعم</button>
-  </div>
-  <div class="card" style="margin-bottom:12px">
-    <b>🎨 لون التطبيق من لون شعارك</b>
-    <span style="font-size:12px;color:var(--muted);display:block;margin:6px 0 10px;line-height:1.6">اختر نفس لون شعارك، وسيتغير لون التطبيق كله فوراً - الشريط العلوي، الزر +، والعناوين.</span>
-    <div class="color-row">
-      <button class="color-dot" type="button" style="background:#0F2E22" onclick="pickColor('#0F2E22',this)" aria-label="أخضر غامق"></button>
-      <button class="color-dot" type="button" style="background:#1B3A5C" onclick="pickColor('#1B3A5C',this)" aria-label="أزرق"></button>
-      <button class="color-dot" type="button" style="background:#6B1A1A" onclick="pickColor('#6B1A1A',this)" aria-label="خمري"></button>
-      <button class="color-dot" type="button" style="background:#111111" onclick="pickColor('#111111',this)" aria-label="أسود"></button>
-      <button class="color-dot" type="button" style="background:#8A5A00" onclick="pickColor('#8A5A00',this)" aria-label="ذهبي غامق"></button>
-      <button class="color-dot" type="button" style="background:#7C3A00" onclick="pickColor('#7C3A00',this)" aria-label="برتقالي غامق"></button>
+<!-- المخزون -->
+<div id="page-inventory" class="page">
+  <div class="section"><h2 style="margin:0">📦 المخزون</h2>
+  <div class="search"><input id="invSearch" placeholder="🔍 ابحث في المخزون..." oninput="renderInventory()"></div>
+  <div id="inventoryList"></div></div>
+</div>
+
+<!-- الجرد -->
+<div id="page-jard" class="page">
+  <div class="section"><h2 style="margin:0">📋 الجرد</h2><p style="color:#666;font-size:13px">مقارنة الكمية الفعلية مع النظام</p><div id="jardList"></div></div>
+</div>
+
+<!-- التقارير - مخطط بياني -->
+<div id="page-reports" class="page">
+  <div class="section"><h2 style="margin:0">📊 التقارير والمخطط البياني</h2>
+    <div class="card" style="cursor:default">
+      <h3 style="margin:0">مخطط فود كوست الأسبوعي</h3>
+      <div class="chart-row"><span>السبت</span><div class="bar"><i style="width:29%"></i></div><b>29.0%</b></div>
+      <div class="chart-row"><span>الأحد</span><div class="bar"><i style="width:28.4%"></i></div><b>28.4%</b></div>
+      <div class="chart-row"><span>الاثنين</span><div class="bar"><i style="width:27.8%"></i></div><b>27.8%</b></div>
+      <div class="chart-row"><span>الثلاثاء</span><div class="bar"><i style="width:28.9%"></i></div><b>28.9%</b></div>
+      <div class="chart-row"><span>الأربعاء</span><div class="bar"><i style="width:28.4%"></i></div><b>28.4%</b></div>
     </div>
-    <input class="color-input" id="colorPicker" type="color" value="#0F2E22" oninput="applyColor(this.value)">
-    <span style="font-size:11px;color:var(--muted);display:block;margin-top:8px">أو اضغط على مربع اللون واختر أي لون من شعارك بالضبط.</span>
+    <div class="card" onclick="showPage('jard')"><small>تقرير الجرد</small><b>فرق الجرد: -2 صنف</b></div>
+    <div class="card"><small>الهدر</small><b>1.8% اليوم • 2.1% هذا الشهر</b><div class="bar"><i style="width:18%"></i></div></div>
+    <div class="card"><small>أكثر وصفة مبيعاً</small><b>شاورما دجاج - 124 طلب</b></div>
   </div>
-  <div class="card" style="margin-bottom:12px">
-    <b>🖼️ شعارك</b>
-    <span style="font-size:12px;color:var(--muted);display:block;margin:6px 0 10px;line-height:1.6">طريقتين: ارفع صورة وسميها <b>logo.png</b> بنفس مكان الملف، أو الصق رابط الشعار هنا.</span>
-    <input class="input" id="logoUrlInput" placeholder="الصق رابط صورة الشعار هنا...">
-    <button class="btn-gold" style="width:100%" type="button" onclick="saveLogoUrl()">حفظ الشعار</button>
-    <button class="btn-white" style="width:100%;margin-top:8px" type="button" onclick="resetLogo()">استخدام حرف H بدل الشعار</button>
+</div>
+
+<!-- المهام -->
+<div id="page-tasks" class="page">
+  <div class="section"><h2 style="margin:0">✅ المهام</h2><p style="color:#666;font-size:13px">اضغط على المربع لإنهاء المهمة</p><div id="tasksList"></div></div>
+</div>
+
+<!-- الطلبات -->
+<div id="page-orders" class="page">
+  <div class="section"><h2 style="margin:0">🧾 الطلبات</h2>
+    <div class="list-item"><div><h3>طلب #1024 - شاورما دجاج × 2</h3><p>الحالة: قيد التحضير • 8.40$</p></div><span class="badge">🧾</span></div>
+    <div class="list-item"><div><h3>طلب #1023 - كبسة دجاج</h3><p>الحالة: تم التسليم • 5.00$</p></div><span class="badge">✅</span></div>
   </div>
-  <div class="notif" onclick="showToast('الإعدادات: اللغة عربي، العملة $، الفرع الرئيسي')"><div class="n-ic" style="background:#F2EEDF">⚙️</div><div><b>الإعدادات</b><span>اللغة، العملة، الفروع - اضغط للعرض</span></div></div>
-  <div class="notif" onclick="showToast('حسابك: Hanoura Kitchen Pro - باقة شهرية')"><div class="n-ic" style="background:#F2EEDF">👤</div><div><b>حسابي</b><span>الاشتراك والبيانات</span></div></div>
-  <div class="notif" onclick="openSuppliers()"><div class="n-ic" style="background:#F2EEDF">🚚</div><div><b>الموردين</b><span>12 مورد - اضغط لعرضهم</span></div></div>
-  <div class="notif" onclick="openTasks()"><div class="n-ic" style="background:#F2EEDF">✅</div><div><b>المهام</b><span>مهام اليوم</span></div></div>
-  <div class="notif" onclick="showToast('الدعم: راسلنا واتساب أو من داخل التطبيق')"><div class="n-ic" style="background:#F2EEDF">💬</div><div><b>الدعم</b><span>تواصل معنا</span></div></div>
-  <div class="card" style="margin-top:12px;text-align:center"><small>العلامة المائية</small><b style="font-size:28px;opacity:.18">HANOURA KITCHEN PRO</b><span style="font-size:12px;color:var(--muted)">شعارك يظهر هنا في كل الصفحات كعلامة مائية</span></div>
-  <div class="card" style="margin-top:12px"><b>لإظهار شعارك الخاص:</b><span style="font-size:13px;color:var(--muted);line-height:1.7;display:block;margin-top:6px">1. ارفع صورة شعارك للمستودع بنفس المكان وسميها <b>logo.png</b><br>2. حدث الصفحة - رح يظهر شعارك بدل حرف H فوراً، بدون أي تعديل بالكود.</span></div>
 </div>
 
-</main>
-
-<nav class="bottom-nav">
-  <button class="nav-item active" type="button" data-page="home" onclick="showPage('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>الرئيسية<span class="dot"></span></button>
-  <button class="nav-item" type="button" data-page="inventory" onclick="showPage('inventory')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>المخزون</button>
-  <div class="fab-wrap"><button class="fab" type="button" onclick="openAdd()">+</button>إضافة</div>
-  <button class="nav-item" type="button" data-page="recipes" onclick="showPage('recipes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a8 8 0 1 1 16 0H4z"/><path d="M12 11V7"/><path d="M9 7h6"/></svg>الوصفات</button>
-  <button class="nav-item" type="button" data-page="more" onclick="showPage('more')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>المزيد</button>
-</nav>
-
-<div class="overlay" id="overlay" onclick="closeAll()"></div>
-
-<div class="panel" id="notifPanel">
-  <div class="panel-head"><h3>🔔 الإشعارات المهمة</h3><button class="close" type="button" onclick="closeAll()">✕</button></div>
-  <div class="notif"><div class="n-ic" style="background:#FEE2E2">⚠️</div><div><b>ارتفاع كوست مادة</b><span>صدر دجاج ارتفع سعره 12% - راجع سعر الوصفة</span></div></div>
-  <div class="notif"><div class="n-ic" style="background:#FEF3C7">📦</div><div><b>نقص في المخزون</b><span>صدر دجاج تحت الحد - المتبقي 4 كغ فقط</span></div></div>
-  <div class="notif"><div class="n-ic" style="background:#E6F6EE">✅</div><div><b>تنبيه هدر</b><span>هدر اليوم 1.8% - ضمن المعدل الطبيعي</span></div></div>
-  <button class="btn-gold" style="width:100%;margin-top:6px" type="button" onclick="markAllRead()">تحديد الكل كمقروء</button>
+<!-- المزيد -->
+<div id="page-more" class="page">
+  <div class="section"><h2 style="margin:0">⋯ المزيد</h2>
+    <div class="card" style="margin-top:12px"><label style="font-size:13px;font-weight:800">اسم المطعم للزبون</label><input value="مطعمك" style="text-align:center;font-weight:900;font-size:18px;margin-top:8px" oninput="document.getElementById('restaurantTitle').innerText=this.value"></div>
+    <div class="card" onclick="showPage('cost')"><b>🧮 الكوست</b><p style="color:#666;font-size:13px">شاشة الكوست والمخطط البياني</p></div>
+    <div class="card" onclick="showPage('recipes')"><b>🍲 الوصفات والكوست</b></div>
+    <div class="card" onclick="showPage('inventory')"><b>📦 المخزون</b></div>
+    <div class="card" onclick="showPage('jard')"><b>📋 الجرد</b></div>
+    <div class="card" onclick="showPage('reports')"><b>📊 التقارير</b></div>
+    <div class="card" onclick="showPage('tasks')"><b>✅ المهام</b></div>
+    <div class="card" onclick="showPage('orders')"><b>🧾 الطلبات</b></div>
+  </div>
 </div>
 
-<div class="panel" id="addPanel">
-  <div class="panel-head"><h3>+ إضافة فاتورة جديدة</h3><button class="close" type="button" onclick="closeAll()">✕</button></div>
-  <input class="input" id="invSupplier" placeholder="اسم المورد">
-  <input class="input" id="invItem" placeholder="اسم المادة">
-  <input class="input" id="invAmount" type="number" placeholder="المبلغ $">
-  <input class="input" id="invQty" type="number" placeholder="الكمية - مثال 5">
-  <button class="btn-gold" style="width:100%" type="button" onclick="saveInvoice()">حفظ الفاتورة</button>
-</div>
+<div id="page-notifications" class="page"><div class="section"><h2>🔔 التنبيهات (2)</h2><div class="list-item"><div><h3>3 مواد تحت الحد</h3><p>دجاج، رز، زيت</p></div></div><div class="list-item"><div><h3>جرد اليوم لم يكتمل</h3><p>أنهِ جرد الأصناف المتبقية</p></div></div></div></div>
 
-<div class="panel" id="recipePanel">
-  <div class="panel-head"><h3 id="recipeTitle">وصفة</h3><button class="close" type="button" onclick="closeAll()">✕</button></div>
-  <div class="detail-box" id="recipeDetail">تفاصيل الوصفة</div>
-  <button class="btn-gold" style="width:100%" type="button" onclick="showToast('تمت إضافة الوصفة للطلب');closeAll()">إضافة للطلب</button>
+<!-- الشريط السفلي - مرتب فقط -->
+<div class="bottom">
+  <button id="nav-home" class="active" onclick="showPage('home')"><span>🏠</span>الرئيسية</button>
+  <button id="nav-inventory" onclick="showPage('inventory')"><span>📦</span>المخزون</button>
+  <button onclick="showPage('recipes')"><div class="plus">🍲</div>الوصفات</button>
+  <button id="nav-tasks" onclick="showPage('tasks')"><span>✅</span>المهام</button>
+  <button id="nav-more" onclick="showPage('more')"><span>⋯</span>المزيد</button>
 </div>
-
-<div class="panel" id="ordersPanel">
-  <div class="panel-head"><h3>🧾 الطلبات</h3><button class="close" type="button" onclick="closeAll()">✕</button></div>
-  <div class="notif"><div class="n-ic" style="background:#F2EEDF">🧾</div><div><b>طلب #1024 - شاورما دجاج × 2</b><span>الحالة: قيد التحضير • $8.40</span></div></div>
-  <div class="notif"><div class="n-ic" style="background:#E6F6EE">✅</div><div><b>طلب #1023 - كبسة دجاج</b><span>الحالة: تم التسليم • $5.00</span></div></div>
-  <button class="btn-gold" style="width:100%" type="button" onclick="openAdd()">+ طلب جديد</button>
-</div>
-
-<div class="panel" id="reportsPanel">
-  <div class="panel-head"><h3>📊 التقارير</h3><button class="close" type="button" onclick="closeAll()">✕</button></div>
-  <div class="detail-box"><b>متوسط فود كوست:</b> 28.4% - ممتاز<br><b>هدر اليوم:</b> 1.8%<br><b>أعلى وصفة مبيعاً:</b> شاورما دجاج<br><b>مواد تحت الحد:</b> 3 مواد</div>
-  <button class="btn-gold" style="width:100%" type="button" onclick="showToast('تم تصدير التقرير')">تصدير التقرير</button>
-</div>
-
-<div class="panel" id="suppliersPanel">
-  <div class="panel-head"><h3>🚚 الموردين</h3><button class="close" type="button" onclick="closeAll()">✕</button></div>
-  <div class="notif"><div class="n-ic" style="background:#F2EEDF">🚚</div><div><b>مورد الدجاج - أبو أحمد</b><span>آخر فاتورة: $120 • بانتظار الدفع</span></div></div>
-  <div class="notif"><div class="n-ic" style="background:#F2EEDF">🚚</div><div><b>مورد الخضار - سوق الهال</b><span>آخر فاتورة: $45 • مدفوعة</span></div></div>
-  <div class="notif"><div class="n-ic" style="background:#F2EEDF">🚚</div><div><b>مورد الأرز والزيوت</b><span>آخر فاتورة: $80 • مدفوعة</span></div></div>
-</div>
-
-<div class="panel" id="tasksPanel">
-  <div class="panel-head"><h3>✅ مهام اليوم</h3><button class="close" type="button" onclick="closeAll()">✕</button></div>
-  <div class="task"><input type="checkbox" onchange="showToast('تم إنجاز المهمة')"><div><b>جرد صدر الدجاج</b><span>قبل الساعة 12</span></div></div>
-  <div class="task"><input type="checkbox" onchange="showToast('تم إنجاز المهمة')"><div><b>طلب زيت نباتي من المورد</b><span>المتبقي 6 لتر فقط</span></div></div>
-  <div class="task"><input type="checkbox" onchange="showToast('تم إنجاز المهمة')"><div><b>مراجعة أسعار الوصفات</b><span>بعد ارتفاع سعر الدجاج</span></div></div>
-</div>
-
-<div class="toast" id="toast"></div>
 
 <script>
-function showPage(page){
-  try{
-    var pages=document.querySelectorAll('.page');
-    for(var i=0;i<pages.length;i++){pages[i].classList.remove('active');}
-    var target=document.getElementById('page-'+page);
-    if(target){target.classList.add('active');}
-    var items=document.querySelectorAll('.nav-item');
-    for(var j=0;j<items.length;j++){
-      var isActive = items[j].getAttribute('data-page')===page;
-      items[j].classList.remove('active');
-      var oldDot=items[j].querySelector('.dot'); if(oldDot){oldDot.remove();}
-      if(isActive){items[j].classList.add('active'); var dot=document.createElement('span'); dot.className='dot'; items[j].appendChild(dot);}
-    }
-    window.scrollTo(0,0);
-    closeAll();
-  }catch(e){ }
+let recipes=[
+{name:"شاورما دجاج",price:4.2,cost:1.18,ing:"دجاج 300غ، خبز، صوص"},
+{name:"كبسة دجاج",price:5,cost:1.42,ing:"دجاج 300غ، رز 200غ"},
+{name:"مندي لحم",price:8,cost:2.35,ing:"لحم 350غ، رز 250غ"},
+{name:"برياني دجاج",price:5.5,cost:1.55,ing:"دجاج، رز بسمتي"},
+{name:"مشاوي مشكلة",price:9,cost:2.7,ing:"لحم، دجاج، خضار"},
+{name:"سلطة فتوش",price:3.5,cost:0.85,ing:"خضار، خبز محمص"}
+];
+let inventory=[
+{name:"دجاج طازج",qty:24,unit:"كغ",min:10},
+{name:"رز بسمتي",qty:48,unit:"كغ",min:15},
+{name:"زيت نباتي",qty:18,unit:"لتر",min:8},
+{name:"طماطم",qty:32,unit:"كغ",min:10},
+{name:"بصل",qty:28,unit:"كغ",min:10},
+{name:"لحم غنم",qty:15,unit:"كغ",min:8}
+];
+let tasks=[
+{title:"🧹 كنس وتنظيف أرضية المطبخ",done:false},
+{title:"🍽️ جلي الصحون والأواني والقدور",done:false},
+{title:"🧼 تعقيم الأسطح وطاولات التحضير",done:false},
+{title:"🧽 تنظيف الجريل والشواية",done:false},
+{title:"🥬 غسل الخضار والفواكه",done:false},
+{title:"🍗 تجهيز تتبيلة الشاورما",done:false},
+{title:"🍚 تجهيز الكبسة",done:false},
+{title:"📦 ترتيب المخزون وفحص التواريخ",done:false},
+{title:"🧊 فحص حرارة الثلاجات",done:false},
+{title:"🗑️ إخراج القمامة",done:false}
+];
+function showPage(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  let el=document.getElementById('page-'+p); if(el) el.classList.add('active');
+  document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+  let nav=document.getElementById('nav-'+p); if(nav) nav.classList.add('active');
+  if(p==='home') document.getElementById('nav-home').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  renderAll();
 }
-function openPanel(id){
-  var p=document.getElementById(id);
-  var o=document.getElementById('overlay');
-  if(p){p.classList.add('open');}
-  if(o){o.classList.add('open');}
+function fc(r){return (r.cost/r.price*100).toFixed(1)}
+function renderRecipes(){
+  let q=(document.getElementById('recipeSearch')?.value||'').toLowerCase();
+  let list=recipes.filter(r=>r.name.includes(q)||q==='');
+  document.getElementById('recipesList').innerHTML=list.map(r=>`<div class="list-item" onclick="showPage('cost')"><div><h3>${r.name}</h3><p>${r.ing} • وزن 500غ • تكلفة ${r.cost.toFixed(2)}$ • بيع ${r.price}$</p></div><span class="badge">فود كوست ${fc(r)}%</span></div>`).join('');
+  document.getElementById('homeRecipes').innerHTML=recipes.slice(0,3).map(r=>`<div class="list-item" onclick="showPage('cost')"><div><h3>${r.name}</h3><p>فود كوست ${fc(r)}% • ${r.price}$</p></div><span>›</span></div>`).join('');
 }
-function closeAll(){
-  var panels=document.querySelectorAll('.panel');
-  for(var i=0;i<panels.length;i++){panels[i].classList.remove('open');}
-  var o=document.getElementById('overlay'); if(o){o.classList.remove('open');}
+function renderInventory(){
+  let q=(document.getElementById('invSearch')?.value||'').toLowerCase();
+  let list=inventory.filter(i=>i.name.includes(q)||q==='');
+  document.getElementById('inventoryList').innerHTML=list.map(i=>`<div class="list-item"><div><h3>${i.name}</h3><p>الكمية: ${i.qty} ${i.unit} • الحد الأدنى ${i.min}</p></div><span class="badge">${i.qty<=i.min?'⚠️ تحت الحد':'✅ متوفر'}</span></div>`).join('');
 }
-function openNotif(){openPanel('notifPanel');}
-function openAdd(){openPanel('addPanel');}
-function openOrders(){openPanel('ordersPanel');}
-function openReports(){openPanel('reportsPanel');}
-function openSuppliers(){openPanel('suppliersPanel');}
-function openTasks(){openPanel('tasksPanel');}
-function openRecipe(name,cost,weight,price){
-  var t=document.getElementById('recipeTitle'); if(t){t.textContent=name;}
-  var d=document.getElementById('recipeDetail'); if(d){d.innerHTML='<b>الوصفة:</b> '+name+'<br><b>فود كوست:</b> '+cost+'<br><b>الوزن:</b> '+weight+'<br><b>سعر البيع:</b> '+price+'<br><b>الحالة:</b> ممتاز - تحت 30%';}
-  openPanel('recipePanel');
-}
-function markAllRead(){
-  var c=document.getElementById('notifCount'); if(c){c.style.display='none';}
-  showToast('تم تحديد الكل كمقروء');
-  setTimeout(closeAll,600);
-}
-function saveInvoice(){
-  var s=document.getElementById('invSupplier').value;
-  var it=document.getElementById('invItem').value;
-  var q=document.getElementById('invQty').value;
-  if(!s || !it){showToast('اكتب المورد والمادة أولاً'); return;}
-  var list=document.getElementById('invList');
-  if(list && it){
-    var div=document.createElement('div');
-    div.className='stock-row inv-item';
-    div.setAttribute('data-name', it);
-    div.innerHTML='<div><b>'+it+'</b><span>مورد: '+s+' • جديد</span></div><div style="text-align:left"><div class="qty"><button type="button" onclick="changeQty(this,-1)">-</button><b class="qtyVal">'+(q||'1')+' كغ</b><button type="button" onclick="changeQty(this,1)">+</button></div></div>';
-    list.appendChild(div);
-  }
-  showToast('تم حفظ الفاتورة: '+it);
-  document.getElementById('invSupplier').value='';
-  document.getElementById('invItem').value='';
-  document.getElementById('invAmount').value='';
-  document.getElementById('invQty').value='';
-  setTimeout(function(){closeAll(); showPage('inventory');},600);
-}
-function applyColor(color){
-  try{
-    document.documentElement.style.setProperty('--green', color);
-    document.documentElement.style.setProperty('--green2', color);
-    var cp=document.getElementById('colorPicker'); if(cp){cp.value=color;}
-    var dots=document.querySelectorAll('.color-dot');
-    for(var i=0;i<dots.length;i++){dots[i].classList.remove('active');}
-    try{localStorage.setItem('hk_color', color);}catch(e){}
-    showToast('تم تغيير لون التطبيق ✓');
-  }catch(e){}
-}
-function pickColor(color,el){
-  if(el){ var dots=document.querySelectorAll('.color-dot'); for(var i=0;i<dots.length;i++){dots[i].classList.remove('active');} el.classList.add('active'); }
-  applyColor(color);
-}
-function saveRestName(){
-  var inp=document.getElementById('restNameInput');
-  var name=inp ? inp.value.trim() : '';
-  if(!name){showToast('اكتب اسم المطعم أولاً'); return;}
-  var d1=document.getElementById('restNameDisplay'); if(d1){d1.textContent=name;}
-  var d2=document.getElementById('restNameHero'); if(d2){d2.textContent=name;}
-  var wm=document.getElementById('watermarkText'); if(wm){wm.innerHTML=name+'<br>HANOURA';}
-  try{localStorage.setItem('hk_rest', name);}catch(e){}
-  showToast('تم حفظ اسم المطعم: '+name);
-}
-function saveLogoUrl(){
-  var inp=document.getElementById('logoUrlInput');
-  var url=inp ? inp.value.trim() : '';
-  if(!url){showToast('الصق رابط الشعار أولاً'); return;}
-  var img=document.getElementById('siteLogo'); if(img){img.src=url; img.style.display='block';}
-  var fb=document.getElementById('logoFallback'); if(fb){fb.style.display='none';}
-  try{localStorage.setItem('hk_logo', url);}catch(e){}
-  showToast('تم حفظ شعارك ✓');
-}
-function resetLogo(){
-  var img=document.getElementById('siteLogo'); if(img){img.style.display='none'; img.src='logo.png';}
-  var fb=document.getElementById('logoFallback'); if(fb){fb.style.display='flex';}
-  try{localStorage.removeItem('hk_logo');}catch(e){}
-  showToast('تم الرجوع لحرف H');
-}
-function loadSettings(){
-  try{
-    var c=localStorage.getItem('hk_color');
-    if(c){ document.documentElement.style.setProperty('--green', c); document.documentElement.style.setProperty('--green2', c); var cp=document.getElementById('colorPicker'); if(cp){cp.value=c;} }
-    var r=localStorage.getItem('hk_rest');
-    if(r){
-      var d1=document.getElementById('restNameDisplay'); if(d1){d1.textContent=r;}
-      var d2=document.getElementById('restNameHero'); if(d2){d2.textContent=r;}
-      var wm=document.getElementById('watermarkText'); if(wm){wm.innerHTML=r+'<br>HANOURA';}
-      var ri=document.getElementById('restNameInput'); if(ri){ri.value=r;}
-    }
-    var l=localStorage.getItem('hk_logo');
-    if(l){
-      var img=document.getElementById('siteLogo'); if(img){img.src=l; img.style.display='block';}
-      var fb=document.getElementById('logoFallback'); if(fb){fb.style.display='none';}
-      var li=document.getElementById('logoUrlInput'); if(li){li.value=l;}
-    }
-  }catch(e){}
-}
-function showToast(msg){
-  var t=document.getElementById('toast');
-  if(!t){return;}
-  t.textContent=msg; t.style.display='block';
-  clearTimeout(window._toastTimer);
-  window._toastTimer=setTimeout(function(){t.style.display='none';},2200);
-}
-function changeQty(btn,delta){
-  try{
-    var row=btn.parentNode;
-    var valEl=row.querySelector('.qtyVal');
-    var txt=valEl.textContent;
-    var num=parseFloat(txt)||0;
-    var unit=txt.replace(/[0-9.\s]/g,'')||'كغ';
-    num=num+delta; if(num<0){num=0;}
-    valEl.textContent=num+' '+unit;
-    var bar=row.parentNode.querySelector('.bar i');
-    if(bar){ var w=Math.min(100, num*8); bar.style.width=w+'%'; bar.style.background = num<5 ? '#E5484D' : (num<10 ? '#F59E0B' : '#1E9E62'); }
-  }catch(e){}
-}
-function filterInv(){
-  var q=document.getElementById('invSearch').value.toLowerCase();
-  var items=document.querySelectorAll('.inv-item');
-  for(var i=0;i<items.length;i++){
-    var name=items[i].getAttribute('data-name')||'';
-    items[i].style.display = name.toLowerCase().indexOf(q)>-1 ? 'flex' : 'none';
-  }
-}
-function filterRecipes(){
-  var q=document.getElementById('recipeSearch').value.toLowerCase();
-  var items=document.querySelectorAll('.recipe-item');
-  for(var i=0;i<items.length;i++){
-    var name=items[i].getAttribute('data-name')||'';
-    items[i].style.display = name.toLowerCase().indexOf(q)>-1 ? 'flex' : 'none';
-  }
-}
-function setChip(el){
-  var chips=document.querySelectorAll('.chip');
-  for(var i=0;i<chips.length;i++){chips[i].classList.remove('active');}
-  el.classList.add('active');
-  showToast(el.textContent);
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    loadSettings();
-    var d=document.getElementById('todayDate');
-    if(d){d.textContent=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});}
-  }catch(e){}
-});
+function renderJard(){document.getElementById('jardList').innerHTML=inventory.map(i=>`<div class="list-item"><div><h3>${i.name}</h3><p>النظام: ${i.qty} ${i.unit}</p></div><span class="badge">📋</span></div>`).join('')}
+function renderTasks(){document.getElementById('tasksList').innerHTML=tasks.map((t,idx)=>`<label class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="tasks[${idx}].done=this.checked;renderTasks()"><span><b>${t.title}</b></span></label>`).join('')}
+function renderAll(){renderRecipes();renderInventory();renderJard();renderTasks()}
+renderAll();
 </script>
 </body>
 </html>
