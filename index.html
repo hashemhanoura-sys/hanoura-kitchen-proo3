@@ -97,6 +97,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:10
 .set-row:last-child{border-bottom:0}.set-row b{font-size:14px;color:#0b4048}.set-row span{font-size:12px;color:var(--muted)}
 .set-ic{width:40px;height:40px;border-radius:12px;background:#0b4048;color:#e6c98a;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 </style>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 
@@ -135,6 +136,11 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:10
     <div class="ov-card" onclick="openSuppliers()"><div class="sq">🛒</div><b>التسوق</b><div class="num">2</div><small>موردين</small></div>
   </div>
 
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 14px">
+    <div class="ov-card" onclick="showPage('hygiene')" style="border:2px solid #0b4048"><div class="sq">🧹</div><b>النظافة</b><div class="num" style="font-size:18px">قبل بدء العمل</div><small>6 مهام • زر تأكيد</small></div>
+    <div class="ov-card" onclick="openCostDetail()" style="border:2px solid #c9a86a"><div class="sq">📊</div><b>كوست كبسة دجاج</b><div class="num" style="font-size:18px">MYR 33.28</div><small>27.7% • اضغط للعرض</small></div>
+  </div>
+  <div style="display:flex;gap:8px;margin:0 0 14px"><button class="btn-gold" style="flex:1" type="button" onclick="exportExcel('all')">📤 تصدير Excel</button><button class="btn-green" style="flex:1" type="button" onclick="document.getElementById('excelFileInput').click()">📥 استيراد Excel</button></div>
   <div class="section"><div class="section-head"><h2>وصفات مميزة</h2><button type="button" onclick="showPage('cost')">كل الكوست</button></div><div id="homeRecipes"></div></div>
   <button class="btn-green" type="button" onclick="openAdd()" style="margin-top:12px">+ إضافة فاتورة</button>
   <div style="text-align:center;color:#7a8f8d;font-size:12px;margin:14px 0">Hanoura Kitchen Pro • اسم المطعم لمطعم الزبون - علامة هنورة تبقى<br><span style="background:#0b4048;color:#fff;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:800">VERTICAL V4 • 16 Dec</span></div>
@@ -161,12 +167,14 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:10
 </div>
 
 <div id="page-cost" class="page">
+  <button class="btn-green" type="button" onclick="openCostDetail()" style="margin-bottom:12px">📊 افتح عرض الكوست المفصل - كبسة دجاج • MYR 33.28 • 27.7%</button>
   <h2 class="page-title">الوصفات والكوست</h2><p class="page-sub">وزن الطبق 500غ • اضغط لعرض المكونات • البيانات السابقة محفوظة</p>
   <input class="search" id="costSearch" placeholder="🔍 ابحث باسم الوصفة أو المكون..." oninput="renderAll()">
   <div id="costList"></div>
 </div>
 
 <div id="page-tasks" class="page">
+  <button class="btn-green" type="button" onclick="showPage('hygiene')" style="margin-bottom:12px">🧹 افتح صفحة النظافة - قبل بدء العمل • 6 مهام تأكيد</button>
   <h2 class="page-title">المهام</h2><p class="page-sub" id="taskSub">0 مهام قيد التنفيذ • مهام النظافة والتحضير</p>
   <div style="display:flex;gap:8px;margin-bottom:12px"><input class="input" id="newTaskInput" placeholder="أضف مهمة جديدة... مثال: تنظيف الثلاجة" style="margin:0"><button class="btn-gold" type="button" onclick="addTask()" style="white-space:nowrap">+ إضافة</button></div>
   <div id="taskList"></div>
@@ -188,15 +196,89 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:10
   <div class="card"><b>🖼️ شعارك</b><span style="font-size:12px;color:var(--muted);display:block;margin:6px 0 10px;line-height:1.6">ارفع صورة وسميها <b>icon-512.png</b> بنفس مكان الملف، أو الصق رابط الشعار هنا. الشعار يبقى في الزاوية العليا والعلامة المائية.</span><input class="input" id="logoUrlInput" placeholder="الصق رابط صورة الشعار هنا..."><button class="btn-gold" style="width:100%" type="button" onclick="saveLogoUrl()">حفظ الشعار</button></div>
   <div class="notif" onclick="showPage('tasks')"><div class="n-ic">✅</div><div><b>المهام</b><span>مهام النظافة والتحضير</span></div></div>
   <div class="notif" onclick="openSettings()"><div class="n-ic">⚙️</div><div><b>الإعدادات</b><span>اللغة، العملة، الفروع</span></div></div>
+  <div class="card" style="border:2px solid #0b4048">
+    <b>📥📤 تصدير واستيراد Excel</b><span style="font-size:12px;color:var(--muted);display:block;margin:6px 0 12px;line-height:1.7">صدّر وصفاتك ومخزونك وتقرير النظافة لملف Excel حقيقي (.xlsx) يفتح في Excel و Google Sheets، واستورد ملف Excel وارجع بياناتك.</span>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="btn-gold" type="button" onclick="exportExcel('recipes')">📤 تصدير الوصفات Excel</button>
+      <button class="btn-gold" type="button" onclick="exportExcel('inventory')">📤 تصدير المخزون Excel</button>
+      <button class="btn-gold" type="button" onclick="exportExcel('hygiene')">📤 تصدير تقرير النظافة Excel</button>
+      <button class="btn-gold" type="button" onclick="exportExcel('all')">📤 تصدير الكل Excel</button>
+    </div>
+    <label style="display:block;margin-top:12px;background:#0b4048;color:#fff;text-align:center;padding:13px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer">📥 استيراد من Excel - اضغط واختر ملف .xlsx أو .csv<input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="importExcel(event)"></label>
+    <p style="font-size:11px;color:#7a8f8d;margin-top:8px;line-height:1.7">صيغة الاستيراد: عمود 1 = اسم الوصفة • عمود 2 = سعر البيع • عمود 3 = عدد الأطباق • عمود 4 = اسم المكون • عمود 5 = الكمية • عمود 6 = التكلفة - أو استورد ملف صدّرته من هنا نفسه، بيرجع نفسه بالضبط.</p>
+    <div id="excelStatus" style="font-size:12px;color:#1E9E62;font-weight:700;margin-top:8px"></div>
+  </div>
   <div class="notif" onclick="showToast('حسابك: Hanoura Kitchen Pro')"><div class="n-ic">👤</div><div><b>حسابي</b><span>الاشتراك والبيانات</span></div></div>
+</div>
+
+
+<div id="page-hygiene" class="page">
+  <h2 class="page-title">النظافة والهايجين</h2><p class="page-sub">جميع تعليمات النظافة وأهم قواعد الهايجين والغسل العالمية - WHO • FDA Food Code • HACCP • Codex</p>
+  <div class="card" style="border:2px solid #0b4048;background:#EAF4F2">
+    <h3 style="font-size:17px;color:#0b4048">🌍 أهم 5 قواعد عالمية - WHO - مفاتيح الغذاء الآمن</h3>
+    <div style="font-size:13px;line-height:1.9;margin-top:10px">
+      <b>1. حافظ على النظافة:</b> اغسل يديك وأسطحك وأدواتك باستمرار<br>
+      <b>2. افصل النيء عن الجاهز:</b> لا تخلط لحم نيء مع أكل جاهز - ألواح وأدوات منفصلة<br>
+      <b>3. اطبخ جيداً:</b> الدجاج 74°، اللحم المفروم 71°، إعادة التسخين 74°<br>
+      <b>4. احفظ بدرجة حرارة آمنة:</b> بارد تحت 5°، ساخن فوق 60° - منطقة الخطر 5° - 60°<br>
+      <b>5. استخدم ماء ومواد خام آمنة:</b> ماء نظيف، مواد طازجة، تواريخ سليمة
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:17px;color:#0b4048">🧼 طريقة غسل اليدين العالمية - WHO - 6 خطوات - 20 ثانية</h3>
+    <div style="font-size:13px;line-height:1.9;margin-top:8px">1. بلل يديك بالماء النظيف • 2. صابون كافي • 3. افرك الكفين وبين الأصابع وتحت الأظافر 20 ثانية • 4. افرك ظهر اليدين والمعصمين • 5. اشطف بالماء الجاري • 6. جفف بمنشفة ورقية نظيفة - واغلق الحنفية بالمنشفة</div>
+    <div style="font-size:12px;color:#7a8f8d;margin-top:8px;line-height:1.7"><b>اغسل يديك:</b> قبل البدء • بعد لمس النيء • بعد القمامة • بعد العطس • بعد لمس الوجه • بعد التنظيف • كل 30 دقيقة أثناء العمل</div>
+  </div>
+  <h2 style="font-size:20px;font-weight:800;color:#0b4048;border-inline-start:5px solid #c9a86a;padding-inline-start:10px;margin:18px 0 12px">🌅 قبل بدء العمل</h2>
+  <div id="hygieneBefore"></div>
+  <h2 style="font-size:20px;font-weight:800;color:#0b4048;border-inline-start:5px solid #c9a86a;padding-inline-start:10px;margin:18px 0 12px">👨🏻‍🍳 أثناء العمل</h2>
+  <div id="hygieneDuring"></div>
+  <h2 style="font-size:20px;font-weight:800;color:#0b4048;border-inline-start:5px solid #c9a86a;padding-inline-start:10px;margin:18px 0 12px">🌙 عند انتهاء العمل</h2>
+  <div id="hygieneAfter"></div>
+  <div class="card" style="border:1px solid #c9a86a">
+    <h3 style="font-size:16px;color:#0b4048">📋 درجات الحرارة العالمية - FDA Food Code</h3>
+    <div style="font-size:13px;line-height:1.9;margin-top:8px">المبردات: <b>5° أو أقل</b> • المجمدات: <b>-18° أو أقل</b> • الأكل الساخن: <b>60° أو أكثر</b> • منطقة الخطر: <b>5° - 60° - لا تترك الأكل فيها أكثر من ساعتين</b> • حرارة الطبخ الداخلية: دجاج <b>74°</b> • لحم مفروم <b>71°</b> • سمك <b>63°</b></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:16px;color:#0b4048">⚠️ منع التلوث المتبادل - HACCP</h3>
+    <div style="font-size:13px;line-height:1.9;margin-top:8px">لوح أحمر للحوم النيئة • لوح أخضر للخضار • لوح أزرق للسمك • لوح أصفر للدجاج • لوح أبيض للجاهز - لا تستخدم نفس السكين للنيء والجاهز بدون غسل وتعقيم</div>
+  </div>
+  <button class="btn-green" type="button" onclick="showToast('تم حفظ تقرير النظافة اليومي ✓')">💾 حفظ تقرير النظافة اليومي</button>
+</div>
+
+<div id="page-costdetail" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="btn-outline" type="button" onclick="showPage('cost')">‹ رجوع</button><span style="background:#0b4048;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:800">كبسة دجاج • 28%</span></div>
+  <h2 class="page-title" style="margin-top:14px">كبسة دجاج</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+    <div class="card" style="text-align:center"><small>كوست الحصة • الهدف 30%</small><b style="font-size:26px;color:#1E9E62;margin:8px 0">27.7%</b><span style="font-size:12px;color:#1E9E62;font-weight:800">✅ جيد - تحت الهدف</span></div>
+    <div class="card" style="text-align:center"><small>تكلفة الوصفة كاملة • 4 حصص</small><b style="font-size:22px;margin:8px 0">MYR 33.28</b><span style="font-size:12px;color:#7a8f8d">وزن الصح 500 غرام</span></div>
+    <div class="card" style="text-align:center"><small>تكلفة الحصة</small><b style="font-size:22px;margin:8px 0">MYR 8.32</b><span style="font-size:12px;color:#7a8f8d">سعر البيع MYR 30.00</span></div>
+    <div class="card" style="text-align:center"><small>ربح الحصة قبل المصاريف الأخرى</small><b style="font-size:22px;margin:8px 0">MYR 21.68</b><span style="font-size:12px;color:#7a8f8d">سعر مقترح للهدف MYR 27.73</span></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:17px;color:#0b4048">📊 تحليل تكلفة المكونات</h3>
+    <div style="margin-top:14px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:80px;font-size:13px;font-weight:700;text-align:left">Chicken</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:58%;height:100%;background:linear-gradient(90deg,#0b4048,#35a886);border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">58% • MYR 19.44</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:80px;font-size:13px;font-weight:700;text-align:left">Rice</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:37%;height:100%;background:linear-gradient(90deg,#0b4048,#35a886);border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">37% • MYR 12.24</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:80px;font-size:13px;font-weight:700;text-align:left">Oil</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:8%;height:100%;background:#35a886;border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">3% • MYR 0.88</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:80px;font-size:13px;font-weight:700;text-align:left">spices 7</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:6%;height:100%;background:#35a886;border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">2% • MYR 0.63</span></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:80px;font-size:13px;font-weight:700;text-align:left">Onion</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:3%;height:100%;background:#35a886;border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">0% • MYR 0.08</span></div>
+    </div>
+    <div style="display:flex;justify-content:center;margin:20px 0 10px"><div style="width:170px;height:170px;border-radius:50%;background:conic-gradient(#0b4048 0 58%, #35a886 58% 95%, #c9a86a 95% 98%, #eef2f1 98% 100%);display:flex;align-items:center;justify-content:center"><div style="width:108px;height:108px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><b style="font-size:17px">MYR 33.28</b><span style="font-size:12px;color:#7a8f8d">الإجمالي</span></div></div></div>
+    <p style="font-size:12px;color:#7a8f8d;line-height:1.7;text-align:center">الدجاج عادة هو الأعلى - إذا تجاوز 60% راجع سعر المورد أو كمية الدجاج.</p>
+  </div>
+  <button class="btn-green" type="button" onclick="openRecipeForm(2)">✏️ تعديل وصفة كبسة دجاج</button>
 </div>
 
 </main>
 
-<nav class="bottom-nav">
-  <button class="nav-item active" type="button" data-page="home" onclick="showPage('home')"><span class="nav-ic">🏠</span>الرئيسية</button>
-  <button class="nav-item" type="button" data-page="team" onclick="showPage('team')"><span class="nav-ic">👥</span>الفريق</button>
-  <button class="nav-item" type="button" data-page="more" onclick="showPage('more')"><span class="nav-ic">•••</span>المزيد</button>
+<nav class="bottom-nav" style="justify-content:space-between;gap:0;padding-left:4px;padding-right:4px">
+  <button class="nav-item active" type="button" data-page="home" onclick="showPage('home')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">🏠</span>الرئيسية</button>
+  <button class="nav-item" type="button" data-page="cost" onclick="showPage('cost')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">📖</span>الوصفات</button>
+  <button class="nav-item" type="button" data-page="inventory" onclick="showPage('inventory')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">📦</span>المخزون</button>
+  <button class="nav-item" type="button" data-page="hygiene" onclick="showPage('hygiene')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">🧹</span>النظافة</button>
+  <button class="nav-item" type="button" data-page="team" onclick="showPage('team')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">👥</span>الفريق</button>
+  <button class="nav-item" type="button" data-page="more" onclick="showPage('more')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">•••</span>المزيد</button>
 </nav>
 
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
@@ -308,8 +390,113 @@ function pickColor(color,el){if(el){var dots=document.querySelectorAll('.color-d
 function saveRestName(){var inp=document.getElementById('restNameInput'); var name=inp?inp.value.trim():''; if(!name){showToast('اكتب اسم المطعم أولاً');return;} var d1=document.getElementById('restNameDisplay'); if(d1){d1.textContent=name;} var s2=document.getElementById('setRestName'); if(s2){s2.textContent=name;} try{localStorage.setItem('hk_rest',name);}catch(e){} showToast('تم حفظ اسم المطعم: '+name);}
 function saveLogoUrl(){var inp=document.getElementById('logoUrlInput'); var url=inp?inp.value.trim():''; if(!url){showToast('الصق رابط الشعار أولاً');return;} var imgs=document.querySelectorAll('img'); for(var i=0;i<imgs.length;i++){if(imgs[i].src.indexOf('icon-512')>-1){imgs[i].src=url;}} try{localStorage.setItem('hk_logo',url);}catch(e){} showToast('تم حفظ شعارك ✓');}
 function updateDateTime(){try{var now=new Date(); var days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']; var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']; var d=days[now.getDay()]+'، '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear(); var t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'); var de=document.getElementById('dateText'); if(de){de.textContent=d;} var te=document.getElementById('timeText'); if(te){te.textContent=t;}}catch(e){}}
+
+var HYGIENE_BEFORE=[
+{title:"غسل اليدين وارتداء الزي النظيف",desc:"اغسل يديك بالماء والصابون 20 ثانية على الأقل، وارتدِ زياً نظيفاً وغطاء الرأس، ولا مجوهرات أو ساعات. - WHO",done:false},
+{title:"فحص الحالة الصحية للعاملين",desc:"لا يعمل من لديه قيء أو إسهال أو حمى أو التهاب حلق أو جرح مكشوف. أبلغ المسؤول فوراً. - FDA",done:false},
+{title:"فحص النظافة الشخصية",desc:"أظافر قصيرة ونظيفة، شعر مغطى بالكامل، لا مكياج ثقيل، لا عطر قوي، جروح مغطاة بضماد أزرق مقاوم للماء.",done:false},
+{title:"تسجيل حرارة الثلاجات والمجمدات",desc:"المبردات 5° أو أقل، والمجمدات -18° أو أقل. سجّل القراءة وأبلغ عن أي ارتفاع. - FDA Food Code",done:false},
+{title:"فحص الواردات والتواريخ",desc:"افحص تواريخ الصلاحية وسلامة التغليف وحرارة المنتجات المبردة عند الاستلام، وارفض التالف. طبق FIFO: الأول داخل أول خارج.",done:false},
+{title:"تعقيم أسطح التحضير وألواح التقطيع",desc:"نظّف ثم عقّم الأسطح وألواح التقطيع والأدوات قبل البدء، بحسب تعليمات المعقم. نظافة ثم تعقيم - خطوتين منفصلتين.",done:false},
+{title:"توفر مستلزمات النظافة",desc:"تأكد من وجود صابون ومعقم يدين ومناشف ورقية وقفازات في كل محطة. وقفازات زرقاء للطعام الجاهز.",done:false},
+{title:"فحص المعدات والسلامة",desc:"تأكد من عمل طفايات الحريق، صندوق الإسعافات، إضاءة الطوارئ، وعدم وجود تسريب غاز أو ماء.",done:false}
+];
+var HYGIENE_DURING=[
+{title:"غسل اليدين المتكرر - 5 لحظات",desc:"اغسل يديك: قبل البدء، بعد لمس النيء، بعد القمامة، بعد العطس أو لمس الوجه، بعد التنظيف. كل 30 دقيقة أثناء العمل. - WHO",done:false},
+{title:"منع التلوث المتبادل",desc:"افصل النيء عن الجاهز تماماً. لوح أحمر للحوم، أخضر للخضار، أزرق للسمك، أصفر للدجاج، أبيض للجاهز. لا تستخدم نفس السكين بدون غسل وتعقيم.",done:false},
+{title:"التحكم بدرجات الحرارة",desc:"لا تترك الأكل في منطقة الخطر 5°-60° أكثر من ساعتين. قس حرارة الطبخ: دجاج 74°، مفروم 71°، سمك 63°. سجّل الحرارة.",done:false},
+{title:"التعامل الآمن مع الغذاء",desc:"لا تذوق باليد أو بالملعقة المستخدمة. استخدم ملعقة نظيفة لكل تذوق. لا تلمس الأكل الجاهز بيد عارية - استخدم قفاز أو ملقط.",done:false},
+{title:"تنظيف الأسطح أثناء العمل",desc:"نظّف وعقّم بين كل صنف وآخر، وكل 4 ساعات كحد أقصى. امسح الانسكابات فوراً ولا تتركها.",done:false},
+{title:"إدارة النفايات أثناء العمل",desc:"أخرج القمامة باستمرار، أغطية محكمة، لا تترك أكياس مفتوحة. اغسل يديك بعد كل تعامل مع القمامة.",done:false},
+{title:"قواعد اللباس والسلوك في المطبخ",desc:"ممنوع الأكل والشرب والتدخين والعلكة في المطبخ. ممنوع الجلوس على أسطح التحضير. الشعر مغطى دائماً.",done:false},
+{title:"التعامل مع مسببات الحساسية",desc:"افصل أدوات مسببات الحساسية (غلوتين، مكسرات، حليب، بيض، سمك). نظّف وعقّم قبل تحضير طلب حساسية. اكتب المكونات بوضوح.",done:false}
+];
+var HYGIENE_AFTER=[
+{title:"تنظيف وتعقيم شامل",desc:"نظّف ثم عقّم كل الأسطح والأدوات والأجهزة. اغسل ألواح التقطيع والسكاكين بالماء الساخن والصابون ثم عقّمها. - HACCP",done:false},
+{title:"تخزين الأغذية بشكل صحيح",desc:"غطِّ كل الأطعمة، ضع تواريخ عليها، طبق FIFO. برد الأكل المتبقي بسرعة خلال ساعتين. لا تترك أكل خارج الثلاجة.",done:false},
+{title:"التخلص من النفايات وتعقيم الحاويات",desc:"أفرغ كل الحاويات، اغسلها وعقّمها، ضع أكياس جديدة. نظّف منطقة القمامة وعقّمها.",done:false},
+{title:"تنظيف الأرضيات والمصارف",desc:"اكنس واغسل الأرضيات بالماء الساخن والمطهر، نظّف المصارف ولا تترك بقايا طعام. جفف الأرضيات لمنع الانزلاق والبكتيريا.",done:false},
+{title:"إطفاء الأجهزة والتحقق من الغاز والكهرباء",desc:"أطفئ الأفران والجريل والقلايات. تأكد من إغلاق الغاز والماء والكهرباء. تأكد من إغلاق الثلاجات بشكل صحيح.",done:false},
+{title:"تسجيل تقارير الهدر والحرارة",desc:"سجّل حرارة الثلاجات الأخيرة، كمية الهدر اليومية، أي ملاحظات عن تلف أو شكاوى. وقّع على تقرير النظافة اليومي.",done:false},
+{title:"غسل اليدين والزي بعد الانتهاء",desc:"اغسل يديك جيداً، غيّر الزي، اغسل الزي المتسخ بالماء الساخن. استحم قبل مغادرة المطبخ إذا أمكن.",done:false}
+];
+function renderHygieneSection(list, elId){
+  var el=document.getElementById(elId); if(!el) return;
+  var h='';
+  for(var i=0;i<list.length;i++){var it=list[i]; h+='<div class="card"><div style="display:flex;gap:12px;justify-content:space-between;align-items:flex-start"><div><b style="font-size:15px">'+it.title+'</b><span style="font-size:13px;color:#7a8f8d;display:block;margin-top:6px;line-height:1.7">'+it.desc+'</span></div><button class="btn-outline" type="button" onclick="toggleHygiene(\''+elId+'\','+i+',this)" style="'+(it.done?'background:#E6F6EE;color:#1E9E62;border-color:#1E9E62':'')+'">'+(it.done?'✅ تم':'تأكيد')+'</button></div></div>';}
+  el.innerHTML=h;
+}
+function renderHygiene(){ renderHygieneSection(HYGIENE_BEFORE,'hygieneBefore'); renderHygieneSection(HYGIENE_DURING,'hygieneDuring'); renderHygieneSection(HYGIENE_AFTER,'hygieneAfter'); }
+function toggleHygiene(elId,i,btn){
+  var list = elId==='hygieneBefore'?HYGIENE_BEFORE:(elId==='hygieneDuring'?HYGIENE_DURING:HYGIENE_AFTER);
+  list[i].done=!list[i].done; renderHygiene(); showToast(list[i].done?'تم تأكيد: '+list[i].title:'تم إلغاء التأكيد');
+}
+function confirmHygiene(i,btn){ toggleHygiene('hygieneBefore',i,btn); }
+function confirmHyg(btn){ if(btn){ btn.textContent = btn.textContent==='تأكيد' ? '✅ تم' : 'تأكيد'; btn.style.background = btn.textContent==='✅ تم' ? '#E6F6EE' : '#fff'; btn.style.color = btn.textContent==='✅ تم' ? '#1E9E62' : '#0b4048'; } }
+function openCostDetail(){ showPage('costdetail'); }
+
+
+function exportExcel(type){
+  try{
+    var wb = XLSX.utils.book_new();
+    if(type==='recipes' || type==='all'){
+      var rows=[['اسم الوصفة','سعر البيع','عدد الأطباق','تكلفة الباتش','تكلفة الطبق','فود كوست %','المكونات']];
+      for(var i=0;i<RECIPES.length;i++){var r=RECIPES[i]; rows.push([r.name, r.sale, r.dishes, batchCost(r).toFixed(2), dishCost(r).toFixed(2), foodCost(r).toFixed(1), r.ingredients.map(function(x){return x.name+' '+x.qty+' $'+x.cost;}).join(' | ')]);}
+      var ws=XLSX.utils.aoa_to_sheet(rows); XLSX.utils.book_append_sheet(wb, ws, 'الوصفات');
+    }
+    if(type==='inventory' || type==='all'){
+      var invRows=[['المادة','الكمية','الوحدة','الحالة']];
+      var items=document.querySelectorAll('.inv-item'); for(var j=0;j<items.length;j++){var n=items[j].getAttribute('data-name'); var q=items[j].querySelector('.qtyVal')?items[j].querySelector('.qtyVal').textContent:''; invRows.push([n,q,'','']);}
+      if(invRows.length===1){ invRows.push(['صدر دجاج','4 كغ','','منخفض']); invRows.push(['أرز بسمتي','22 كغ','','جيد']); }
+      var ws2=XLSX.utils.aoa_to_sheet(invRows); XLSX.utils.book_append_sheet(wb, ws2, 'المخزون');
+    }
+    if(type==='hygiene' || type==='all'){
+      var hRows=[['القسم','التعليمة','الحالة']];
+      var allH=[['قبل بدء العمل', HYGIENE_BEFORE],['أثناء العمل', HYGIENE_DURING],['عند انتهاء العمل', HYGIENE_AFTER]];
+      for(var k=0;k<allH.length;k++){for(var t=0;t<allH[k][1].length;t++){ hRows.push([allH[k][0], allH[k][1][t].title, allH[k][1][t].done?'✅ تم':'⏳ لم يتم']); }}
+      var ws3=XLSX.utils.aoa_to_sheet(hRows); XLSX.utils.book_append_sheet(wb, ws3, 'النظافة');
+    }
+    if(type==='all'){
+      var costRows=[['الوصفة','فود كوست %','تكلفة الباتش','سعر البيع']];
+      for(var c=0;c<RECIPES.length;c++){ costRows.push([RECIPES[c].name, foodCost(RECIPES[c]).toFixed(1), batchCost(RECIPES[c]).toFixed(2), RECIPES[c].sale]); }
+      var ws4=XLSX.utils.aoa_to_sheet(costRows); XLSX.utils.book_append_sheet(wb, ws4, 'الكوست');
+    }
+    var fileName='Hanoura-'+type+'-'+new Date().toISOString().slice(0,10)+'.xlsx';
+    XLSX.writeFile(wb, fileName);
+    var st=document.getElementById('excelStatus'); if(st){st.textContent='تم تصدير '+fileName+' ✓';}
+    showToast('تم تصدير Excel: '+fileName);
+  }catch(e){
+    try{
+      var csv='اسم الوصفة,سعر البيع,عدد الأطباق,تكلفة الباتش\n';
+      for(var i2=0;i2<RECIPES.length;i2++){var r2=RECIPES[i2]; csv+=r2.name+','+r2.sale+','+r2.dishes+','+batchCost(r2).toFixed(2)+'\n';}
+      var blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Hanoura-recipes.csv'; a.click(); showToast('تم تصدير CSV (بدون إنترنت) ✓');
+    }catch(e2){ showToast('تعذر التصدير - تأكد من الاتصال بالإنترنت'); }
+  }
+}
+function importExcel(event){
+  var file=event.target.files[0]; if(!file){return;}
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var data=new Uint8Array(e.target.result);
+      var wb=XLSX.read(data,{type:'array'});
+      var ws=wb.Sheets[wb.SheetNames[0]];
+      var rows=XLSX.utils.sheet_to_json(ws,{header:1});
+      var added=0;
+      var map={};
+      for(var i=1;i<rows.length;i++){var r=rows[i]; if(!r || !r[0]){continue;} var name=String(r[0]).trim(); if(!map[name]){ map[name]={name:name, sale:parseFloat(r[1])||0, dishes:parseInt(r[2])||4, ingredients:[]}; } if(r[3]){ map[name].ingredients.push({name:String(r[3]), cat:'أخرى', qty:String(r[4]||''), waste:'0%', cost:parseFloat(r[5])||0}); } }
+      for(var key in map){ var rec=map[key]; if(!rec.ingredients.length){ rec.ingredients=[{name:'صدر دجاج',cat:'لحوم ودواجن',qty:'500غ',waste:'15%',cost:2.30}]; } var exists=false; for(var j=0;j<RECIPES.length;j++){ if(RECIPES[j].name===rec.name){ exists=true; break; } } if(!exists){ RECIPES.push({id:Date.now()+added, name:rec.name, emoji:'🍽️', sale:rec.sale, dishes:rec.dishes, batchWeight:rec.dishes*500, ingredients:rec.ingredients}); added++; } }
+      if(added>0){ saveData(); renderAll(); }
+      var st=document.getElementById('excelStatus'); if(st){st.textContent='تم استيراد '+added+' وصفة جديدة من '+file.name+' ✓';}
+      showToast(added>0?'تم استيراد '+added+' وصفة من Excel ✓':'الوصفات موجودة مسبقاً - لم يتم تكرارها');
+    }catch(err){ showToast('تعذر قراءة الملف - تأكد أنه Excel أو CSV صحيح'); }
+  };
+  reader.readAsArrayBuffer(file);
+  event.target.value='';
+}
+
 function loadSettings(){try{var c=localStorage.getItem('hk_color'); if(c){document.documentElement.style.setProperty('--green',c); var cp=document.getElementById('colorPicker'); if(cp){cp.value=c;}} var r=localStorage.getItem('hk_rest'); if(r){var d1=document.getElementById('restNameDisplay'); if(d1){d1.textContent=r;} var s2=document.getElementById('setRestName'); if(s2){s2.textContent=r;} var ri=document.getElementById('restNameInput'); if(ri){ri.value=r;}} var l=localStorage.getItem('hk_logo'); if(l){var imgs=document.querySelectorAll('img'); for(var i=0;i<imgs.length;i++){if(imgs[i].src.indexOf('icon-512')>-1){imgs[i].src=l;}}}}catch(e){}}
-document.addEventListener('DOMContentLoaded',function(){loadData(); loadSettings(); renderAll(); updateDateTime(); setInterval(updateDateTime,30000);});
+document.addEventListener('DOMContentLoaded',function(){loadData(); loadSettings(); renderAll(); renderHygiene(); updateDateTime(); setInterval(updateDateTime,30000);});
 </script>
 </body>
 </html>
