@@ -108,7 +108,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:10
     <img src="icon-512.png" alt="Hanoura Logo" onerror="this.style.display='none'">
     <div><h1>Hanoura Kitchen Pro</h1><p>إدارة المطبخ • الكوست • المخزون • التقارير</p></div>
   </div>
-  <div style="display:flex;gap:8px;margin-top:12px;position:relative;z-index:2"><button class="h-btn" type="button" onclick="showPage('home')">المطبخ الأول</button><button class="h-btn2" type="button" onclick="showToast('Language: English soon')">English</button></div>
+  <div style="display:flex;gap:8px;margin-top:12px;position:relative;z-index:2"><button class="h-btn" type="button" onclick="showPage('home')">المطبخ الأول</button><button class="h-btn2" id="langBtn" type="button" onclick="toggleLang()">English</button></div>
   <div id="pro-badge">✦ <b>نسخة PRO03</b> - واجهة أسرع وأوضح</div>
 </header>
 
@@ -140,7 +140,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:10
     <div class="ov-card" onclick="showPage('hygiene')" style="border:2px solid #0b4048"><div class="sq">🧹</div><b>النظافة</b><div class="num" style="font-size:18px">قبل بدء العمل</div><small>6 مهام • زر تأكيد</small></div>
     <div class="ov-card" onclick="openCostDetail()" style="border:2px solid #c9a86a"><div class="sq">📊</div><b>كوست كبسة دجاج</b><div class="num" style="font-size:18px">MYR 33.28</div><small>27.7% • اضغط للعرض</small></div>
   </div>
-  <div style="display:flex;gap:8px;margin:0 0 14px"><button class="btn-gold" style="flex:1" type="button" onclick="exportExcel('all')">📤 تصدير Excel</button><button class="btn-green" style="flex:1" type="button" onclick="document.getElementById('excelFileInput').click()">📥 استيراد Excel</button></div>
+  <div style="display:flex;gap:8px;margin:0 0 8px"><button class="btn-green" style="flex:1" type="button" onclick="openRecipeForm(null)">+ إضافة وصفة جديدة</button></div><div style="display:flex;gap:8px;margin:0 0 14px"><button class="btn-gold" style="flex:1" type="button" onclick="exportExcel('all')">📤 تصدير Excel</button><button class="btn-green" style="flex:1" type="button" onclick="document.getElementById('excelFileInput').click()">📥 استيراد Excel</button></div>
   <div class="section"><div class="section-head"><h2>وصفات مميزة</h2><button type="button" onclick="showPage('cost')">كل الكوست</button></div><div id="homeRecipes"></div></div>
   <button class="btn-green" type="button" onclick="openAdd()" style="margin-top:12px">+ إضافة فاتورة</button>
   <div style="text-align:center;color:#7a8f8d;font-size:12px;margin:14px 0">Hanoura Kitchen Pro • اسم المطعم لمطعم الزبون - علامة هنورة تبقى<br><span style="background:#0b4048;color:#fff;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:800">VERTICAL V4 • 16 Dec</span></div>
@@ -167,10 +167,10 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:10
 </div>
 
 <div id="page-cost" class="page">
-  <button class="btn-green" type="button" onclick="openCostDetail()" style="margin-bottom:12px">📊 افتح عرض الكوست المفصل - كبسة دجاج • MYR 33.28 • 27.7%</button>
+  <button class="btn-green" id="costTopBtn" type="button" onclick="openCostDetail(RECIPES.length?RECIPES[0].id:null)" style="margin-bottom:12px">📊 افتح عرض الكوست المفصل - اضغط أي وصفة بالأسفل لعرض تفاصيلها</button>
   <h2 class="page-title">الوصفات والكوست</h2><p class="page-sub">وزن الطبق 500غ • اضغط لعرض المكونات • البيانات السابقة محفوظة</p>
   <input class="search" id="costSearch" placeholder="🔍 ابحث باسم الوصفة أو المكون..." oninput="renderAll()">
-  <div id="costList"></div>
+  <button class="btn-green" type="button" onclick="openRecipeForm(null)" style="width:100%;margin-bottom:12px">+ إضافة وصفة جديدة - تظهر فوراً بالكوست والتقارير</button><div id="costList"></div>
 </div>
 
 <div id="page-tasks" class="page">
@@ -247,38 +247,36 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:10
 </div>
 
 <div id="page-costdetail" class="page">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="btn-outline" type="button" onclick="showPage('cost')">‹ رجوع</button><span style="background:#0b4048;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:800">كبسة دجاج • 28%</span></div>
-  <h2 class="page-title" style="margin-top:14px">كبسة دجاج</h2>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="btn-outline" type="button" onclick="showPage('cost')">‹ رجوع</button><span id="cdBadge" style="background:#0b4048;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:800">كبسة دجاج • 28%</span></div>
+  <h2 class="page-title" id="cdTitle" style="margin-top:14px">كبسة دجاج</h2>
+  <p class="page-sub" id="cdSub">اضغط أي وصفة من صفحة الكوست لعرض تفاصيلها هنا</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
-    <div class="card" style="text-align:center"><small>كوست الحصة • الهدف 30%</small><b style="font-size:26px;color:#1E9E62;margin:8px 0">27.7%</b><span style="font-size:12px;color:#1E9E62;font-weight:800">✅ جيد - تحت الهدف</span></div>
-    <div class="card" style="text-align:center"><small>تكلفة الوصفة كاملة • 4 حصص</small><b style="font-size:22px;margin:8px 0">MYR 33.28</b><span style="font-size:12px;color:#7a8f8d">وزن الصح 500 غرام</span></div>
-    <div class="card" style="text-align:center"><small>تكلفة الحصة</small><b style="font-size:22px;margin:8px 0">MYR 8.32</b><span style="font-size:12px;color:#7a8f8d">سعر البيع MYR 30.00</span></div>
-    <div class="card" style="text-align:center"><small>ربح الحصة قبل المصاريف الأخرى</small><b style="font-size:22px;margin:8px 0">MYR 21.68</b><span style="font-size:12px;color:#7a8f8d">سعر مقترح للهدف MYR 27.73</span></div>
+    <div class="card" style="text-align:center"><small>كوست الحصة • الهدف 30%</small><b id="cdFoodCost" style="font-size:26px;color:#1E9E62;margin:8px 0">27.7%</b><span id="cdFoodNote" style="font-size:12px;color:#1E9E62;font-weight:800">✅ جيد - تحت الهدف</span></div>
+    <div class="card" style="text-align:center"><small>تكلفة الوصفة كاملة • <span id="cdDishes">4 حصص</span></small><b id="cdBatch" style="font-size:22px;margin:8px 0">MYR 33.28</b><span style="font-size:12px;color:#7a8f8d">وزن الصح 500 غرام</span></div>
+    <div class="card" style="text-align:center"><small>تكلفة الحصة</small><b id="cdDish" style="font-size:22px;margin:8px 0">MYR 8.32</b><span id="cdSale" style="font-size:12px;color:#7a8f8d">سعر البيع MYR 30.00</span></div>
+    <div class="card" style="text-align:center"><small>ربح الحصة قبل المصاريف الأخرى</small><b id="cdProfit" style="font-size:22px;margin:8px 0">MYR 21.68</b><span id="cdSuggested" style="font-size:12px;color:#7a8f8d">سعر مقترح للهدف MYR 27.73</span></div>
   </div>
   <div class="card">
     <h3 style="font-size:17px;color:#0b4048">📊 تحليل تكلفة المكونات</h3>
-    <div style="margin-top:14px">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:80px;font-size:13px;font-weight:700;text-align:left">Chicken</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:58%;height:100%;background:linear-gradient(90deg,#0b4048,#35a886);border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">58% • MYR 19.44</span></div>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:80px;font-size:13px;font-weight:700;text-align:left">Rice</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:37%;height:100%;background:linear-gradient(90deg,#0b4048,#35a886);border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">37% • MYR 12.24</span></div>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:80px;font-size:13px;font-weight:700;text-align:left">Oil</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:8%;height:100%;background:#35a886;border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">3% • MYR 0.88</span></div>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:80px;font-size:13px;font-weight:700;text-align:left">spices 7</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:6%;height:100%;background:#35a886;border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">2% • MYR 0.63</span></div>
-      <div style="display:flex;align-items:center;gap:10px"><span style="width:80px;font-size:13px;font-weight:700;text-align:left">Onion</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:3%;height:100%;background:#35a886;border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">0% • MYR 0.08</span></div>
-    </div>
-    <div style="display:flex;justify-content:center;margin:20px 0 10px"><div style="width:170px;height:170px;border-radius:50%;background:conic-gradient(#0b4048 0 58%, #35a886 58% 95%, #c9a86a 95% 98%, #eef2f1 98% 100%);display:flex;align-items:center;justify-content:center"><div style="width:108px;height:108px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><b style="font-size:17px">MYR 33.28</b><span style="font-size:12px;color:#7a8f8d">الإجمالي</span></div></div></div>
-    <p style="font-size:12px;color:#7a8f8d;line-height:1.7;text-align:center">الدجاج عادة هو الأعلى - إذا تجاوز 60% راجع سعر المورد أو كمية الدجاج.</p>
+    <div id="cdIngBreakdown" style="margin-top:14px"></div>
   </div>
-  <button class="btn-green" type="button" onclick="openRecipeForm(2)">✏️ تعديل وصفة كبسة دجاج</button>
+  <div class="card">
+    <h3 style="font-size:17px;color:#0b4048">📋 جدول المكونات الكامل</h3>
+    <div id="cdIngTable" style="margin-top:10px"></div>
+  </div>
+  <button class="btn-green" type="button" onclick="openRecipeForm(CURRENT_COST_ID|| (RECIPES.length?RECIPES[0].id:null))">✏️ تعديل هذه الوصفة</button>
+  <button class="btn-gold" type="button" onclick="exportExcel('recipes')" style="margin-top:8px">📤 تصدير هذه الوصفة Excel</button>
 </div>
 
 </main>
 
 <nav class="bottom-nav" style="justify-content:space-between;gap:0;padding-left:4px;padding-right:4px">
-  <button class="nav-item active" type="button" data-page="home" onclick="showPage('home')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">🏠</span>الرئيسية</button>
-  <button class="nav-item" type="button" data-page="cost" onclick="showPage('cost')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">📖</span>الوصفات</button>
-  <button class="nav-item" type="button" data-page="inventory" onclick="showPage('inventory')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">📦</span>المخزون</button>
-  <button class="nav-item" type="button" data-page="hygiene" onclick="showPage('hygiene')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">🧹</span>النظافة</button>
-  <button class="nav-item" type="button" data-page="team" onclick="showPage('team')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">👥</span>الفريق</button>
-  <button class="nav-item" type="button" data-page="more" onclick="showPage('more')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">•••</span>المزيد</button>
+  <button class="nav-item active" type="button" data-page="home" onclick="showPage('home')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">🏠</span><span class="nav-label">الرئيسية</span></button>
+  <button class="nav-item" type="button" data-page="cost" onclick="showPage('cost')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">📖</span><span class="nav-label">الوصفات</span></button>
+  <button class="nav-item" type="button" data-page="inventory" onclick="showPage('inventory')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">📦</span><span class="nav-label">المخزون</span></button>
+  <button class="nav-item" type="button" data-page="hygiene" onclick="showPage('hygiene')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">🧹</span><span class="nav-label">النظافة</span></button>
+  <button class="nav-item" type="button" data-page="team" onclick="showPage('team')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">👥</span><span class="nav-label">الفريق</span></button>
+  <button class="nav-item" type="button" data-page="more" onclick="showPage('more')" style="min-width:0;flex:1;padding:6px 1px;font-size:11px"><span class="nav-ic">•••</span><span class="nav-label">المزيد</span></button>
 </nav>
 
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
@@ -292,8 +290,8 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:10
 <div class="panel" id="settingsPanel"><div class="panel-head"><h3>⚙️ الإعدادات <span style="background:#E5484D;color:#fff;padding:2px 8px;border-radius:99px;font-size:11px">🔔 3</span></h3><button class="close" type="button" onclick="closeAll()">✕</button></div>
   <div style="text-align:center;margin:6px 0 12px"><img src="icon-512.png" style="width:64px;height:64px;border-radius:16px;background:#fff;padding:4px;box-shadow:0 6px 16px rgba(0,0,0,.15)" onerror="this.style.display='none'"><div style="font-weight:800;color:#0b4048;margin-top:6px">Hanoura Kitchen Pro</div><div style="font-size:12px;color:#7a8f8d">شعار هنورة يبقى واضح وبارز دائماً</div></div>
   <div class="set-row" onclick="showPage('more');document.getElementById('restNameInput').focus()"><div style="display:flex;gap:10px;align-items:center"><div class="set-ic">🏪</div><div><b>اسم المطعم</b><span id="setRestName">مطعم الشهباء</span></div></div><span>›</span></div>
-  <div class="set-row" onclick="showToast('اللغة: العربية')"><div style="display:flex;gap:10px;align-items:center"><div class="set-ic">🌐</div><div><b>اللغة</b><span>العربية - Arabic</span></div></div><span>›</span></div>
-  <div class="set-row" onclick="showToast('العملة: $')"><div style="display:flex;gap:10px;align-items:center"><div class="set-ic">💲</div><div><b>العملة</b><span>USD - $</span></div></div><span>›</span></div>
+  <div class="set-row" onclick="toggleLang()"><div style="display:flex;gap:10px;align-items:center"><div class="set-ic">🌐</div><div><b id="setLangTitle">اللغة</b><span id="setLangVal">العربية - Arabic • اضغط للتبديل</span></div></div><span>›</span></div>
+  <div class="set-row" style="cursor:default"><div style="display:flex;gap:10px;align-items:center;flex:1"><div class="set-ic">💲</div><div style="flex:1"><b>العملة</b><span id="setCurrVal">MYR - رينغيت ماليزي</span><select id="currencySelect" onchange="setCurrency(this.value)" style="width:100%;margin-top:6px;padding:8px;border-radius:8px;border:1px solid #ddd;font-weight:700"><option value="MYR">MYR - رينغيت ماليزي</option><option value="USD">USD - دولار أمريكي $</option><option value="SAR">SAR - ريال سعودي</option><option value="AED">AED - درهم إماراتي</option><option value="EUR">EUR - يورو</option><option value="GBP">GBP - جنيه إسترليني</option><option value="EGP">EGP - جنيه مصري</option><option value="JOD">JOD - دينار أردني</option></select></div></div></div>
   <div class="set-row" onclick="showToast('هدف الكوست: 30%')"><div style="display:flex;gap:10px;align-items:center"><div class="set-ic">🎯</div><div><b>هدف الكوست</b><span>30%</span></div></div><span>›</span></div>
   <div class="set-row" onclick="showPage('more')"><div style="display:flex;gap:10px;align-items:center"><div class="set-ic">🖼️</div><div><b>الشعار</b><span>شعار هنورة في الأعلى والعلامة المائية</span></div></div><span>›</span></div>
   <div class="set-row" onclick="showToast('حسابك: Hanoura Kitchen Pro')"><div style="display:flex;gap:10px;align-items:center"><div class="set-ic">👤</div><div><b>الحساب</b><span>الاشتراك والبيانات</span></div></div><span>›</span></div>
@@ -312,7 +310,18 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:10
   <p style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6">تكلفة الباتش = مجموع تكلفة المكونات • تكلفة الطبق = الباتش ÷ عدد الأطباق • فود كوست = الطبق ÷ سعر البيع × 100</p></div>
 
 <div class="panel" id="ordersPanel"><div class="panel-head"><h3>🧾 الطلبات</h3><button class="close" type="button" onclick="closeAll()">✕</button></div><div class="notif"><div class="n-ic">🧾</div><div><b>طلب #1024 - شاورما دجاج × 2</b><span>قيد التحضير • $8.40</span></div></div><div class="notif"><div class="n-ic">✅</div><div><b>طلب #1023 - كبسة دجاج</b><span>تم التسليم • $5.00</span></div></div><button class="btn-gold" style="width:100%" type="button" onclick="openAdd()">+ طلب جديد</button></div>
-<div class="panel" id="reportsPanel"><div class="panel-head"><h3>📊 التقارير</h3><button class="close" type="button" onclick="closeAll()">✕</button></div><div class="detail-box" id="reportBox"></div><button class="btn-gold" style="width:100%" type="button" onclick="showToast('تم تصدير التقرير')">تصدير التقرير</button></div>
+<div class="panel" id="reportsPanel"><div class="panel-head"><h3>📊 التقارير</h3><button class="close" type="button" onclick="closeAll()">✕</button></div>
+<div class="detail-box" id="reportBox"></div>
+<div style="margin-top:12px;background:#EAF4F2;padding:12px;border-radius:12px">
+<b style="font-size:14px">🍳 سجّل طبخة اليوم + هدر</b>
+<p style="font-size:12px;color:#7a8f8d;margin:6px 0;line-height:1.6">اختر الوصفة وكم طبخت اليوم وكم هدر - بيظهر فوراً بالتقرير.</p>
+<select id="repRecipe" class="input" style="margin-bottom:8px"></select>
+<div style="display:flex;gap:8px"><input class="input" id="repQty" type="number" placeholder="كمية طبختها اليوم - أطباق" value="4"><input class="input" id="repWaste" type="number" placeholder="هدر اليوم - أطباق" value="0"></div>
+<button class="btn-green" style="width:100%;margin-top:8px" type="button" onclick="logCook()">✅ تسجيل طبخة + هدر اليوم</button>
+<button class="btn-outline" style="width:100%;margin-top:8px" type="button" onclick="clearTodayLog()">🗑️ مسح تقرير اليوم</button>
+</div>
+<div id="repList" style="margin-top:12px"></div>
+<button class="btn-gold" style="width:100%;margin-top:12px" type="button" onclick="exportExcel('all')">📤 تصدير التقرير Excel</button></div>
 <div class="panel" id="suppliersPanel"><div class="panel-head"><h3>🚚 الموردين</h3><button class="close" type="button" onclick="closeAll()">✕</button></div><div class="notif"><div class="n-ic">🚚</div><div><b>مورد الدجاج - أبو أحمد</b><span>آخر فاتورة: $120 • بانتظار الدفع</span></div></div><div class="notif"><div class="n-ic">🚚</div><div><b>مورد الخضار - سوق الهال</b><span>آخر فاتورة: $45 • مدفوعة</span></div></div></div>
 
 <div class="toast" id="toast"></div>
@@ -344,28 +353,28 @@ function saveData(){try{localStorage.setItem('hk_recipes',JSON.stringify(RECIPES
 function batchCost(r){var s=0;for(var i=0;i<r.ingredients.length;i++){s+=parseFloat(r.ingredients[i].cost)||0;}return s;}
 function dishCost(r){return batchCost(r)/(r.dishes||4);}
 function foodCost(r){if(!r.sale){return 0;}return dishCost(r)/r.sale*100;}
-function esc(s){return String(s).replace(/</g,'&lt;');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function renderAll(){
   var q1=document.getElementById('recipeSearch');var q1v=q1?q1.value.toLowerCase():'';
   var q2=document.getElementById('costSearch');var q2v=q2?q2.value.toLowerCase():'';
-  var rl=document.getElementById('recipeList'); if(rl){var h='';for(var i=0;i<RECIPES.length;i++){var r=RECIPES[i];var fc=foodCost(r);var hay=(r.name+' '+r.ingredients.map(function(x){return x.name;}).join(' ')).toLowerCase();if(q1v&&hay.indexOf(q1v)===-1){continue;}h+='<div class="recipe-card"><div class="recipe-top"><div><b>'+esc(r.name)+'</b><span>باتش '+r.batchWeight+'غ = '+r.dishes+' أطباق × 500غ • تكلفة الباتش $'+batchCost(r).toFixed(2)+' • الطبق $'+dishCost(r).toFixed(2)+' • بيع $'+r.sale.toFixed(2)+' • '+r.ingredients.length+' مكونات</span></div><span class="pill">فود كوست '+fc.toFixed(1)+'%</span></div><button class="btn-green" style="margin-top:12px" type="button" onclick="toggleIng('+r.id+',this)">عرض مكونات '+esc(r.name)+'</button><div class="ing-wrap" id="ing-'+r.id+'">'+ingTable(r)+'</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn-outline" type="button" onclick="openRecipeForm('+r.id+')">✏️ تعديل</button><button class="btn-outline" style="color:#E5484D" type="button" onclick="deleteRecipe('+r.id+')">🗑️ حذف</button></div></div>';}rl.innerHTML=h||'<div class="card">لا توجد وصفات مطابقة</div>';}
-  var cl=document.getElementById('costList'); if(cl){var ch='';for(var j=0;j<RECIPES.length;j++){var rr=RECIPES[j];var fcc=foodCost(rr);var hay2=(rr.name+' '+rr.ingredients.map(function(x){return x.name;}).join(' ')).toLowerCase();if(q2v&&hay2.indexOf(q2v)===-1){continue;}ch+='<div class="recipe-card"><div class="recipe-top"><div><b>'+esc(rr.name)+'</b><span>باتش '+rr.batchWeight+'غ = '+rr.dishes+' أطباق × 500غ • تكلفة الباتش $'+batchCost(rr).toFixed(2)+' • الطبق $'+dishCost(rr).toFixed(2)+' • بيع $'+rr.sale.toFixed(2)+' • '+rr.ingredients.length+' مكونات</span></div><span class="pill">فود كوست '+fcc.toFixed(1)+'%</span></div><button class="btn-green" style="margin-top:12px" type="button" onclick="toggleIngCost('+rr.id+',this)">عرض مكونات '+esc(rr.name)+'</button><div class="ing-wrap" id="cing-'+rr.id+'">'+ingTable(rr)+'</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn-outline" type="button" onclick="openRecipeForm('+rr.id+')">✏️ تعديل الوصفة</button></div></div>';}cl.innerHTML=ch||'<div class="card">لا توجد وصفات</div>';}
-  var hr=document.getElementById('homeRecipes'); if(hr){var hh='';for(var k=0;k<Math.min(2,RECIPES.length);k++){var hrr=RECIPES[k];hh+='<div class="recipe-card" onclick="showPage(\'cost\')"><div class="recipe-top"><div><b>'+hrr.emoji+' '+esc(hrr.name)+'</b><span>فود كوست '+foodCost(hrr).toFixed(1)+'% • الطبق $'+dishCost(hrr).toFixed(2)+'</span></div><b>$'+hrr.sale.toFixed(2)+'</b></div></div>';}hr.innerHTML=hh;}
+  var rl=document.getElementById('recipeList'); if(rl){var h='';for(var i=0;i<RECIPES.length;i++){var r=RECIPES[i];var fc=foodCost(r);var hay=(r.name+' '+r.ingredients.map(function(x){return x.name;}).join(' ')).toLowerCase();if(q1v&&hay.indexOf(q1v)===-1){continue;}h+='<div class="recipe-card"><div class="recipe-top"><div><b>'+esc(r.name)+'</b><span>باتش '+r.batchWeight+'غ = '+r.dishes+' أطباق × 500غ • تكلفة الباتش '+fmt(batchCost(r))+' • الطبق '+fmt(dishCost(r))+' • بيع '+fmt(r.sale)+' • '+r.ingredients.length+' مكونات</span></div><span class="pill">فود كوست '+fc.toFixed(1)+'%</span></div><button class="btn-green" style="margin-top:12px" type="button" onclick="toggleIng('+r.id+',this)">عرض مكونات '+esc(r.name)+'</button><button class="btn-gold" style="margin-top:8px" type="button" onclick="openCostDetail('+r.id+')">📊 عرض الكوست المفصل - '+esc(r.name)+'</button><div class="ing-wrap" id="ing-'+r.id+'">'+ingTable(r)+'</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn-outline" type="button" onclick="openRecipeForm('+r.id+')">✏️ تعديل</button><button class="btn-outline" style="color:#E5484D" type="button" onclick="deleteRecipe('+r.id+')">🗑️ حذف</button></div></div>';}rl.innerHTML=h||'<div class="card">لا توجد وصفات مطابقة</div>';}
+  var cl=document.getElementById('costList'); if(cl){var ch='';for(var j=0;j<RECIPES.length;j++){var rr=RECIPES[j];var fcc=foodCost(rr);var hay2=(rr.name+' '+rr.ingredients.map(function(x){return x.name;}).join(' ')).toLowerCase();if(q2v&&hay2.indexOf(q2v)===-1){continue;}ch+='<div class="recipe-card"><div class="recipe-top"><div><b>'+esc(rr.name)+'</b><span>باتش '+rr.batchWeight+'غ = '+rr.dishes+' أطباق × 500غ • تكلفة الباتش '+fmt(batchCost(rr))+' • الطبق '+fmt(dishCost(rr))+' • بيع '+fmt(rr.sale)+' • '+rr.ingredients.length+' مكونات</span></div><span class="pill">فود كوست '+fcc.toFixed(1)+'%</span></div><button class="btn-green" style="margin-top:12px" type="button" onclick="toggleIngCost('+rr.id+',this)">عرض مكونات '+esc(rr.name)+'</button><button class="btn-gold" style="margin-top:8px" type="button" onclick="openCostDetail('+rr.id+')">📊 عرض الكوست المفصل - '+esc(rr.name)+'</button><div class="ing-wrap" id="cing-'+rr.id+'">'+ingTable(rr)+'</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn-outline" type="button" onclick="openRecipeForm('+rr.id+')">✏️ تعديل الوصفة</button></div></div>';}cl.innerHTML=ch||'<div class="card">لا توجد وصفات</div>';}
+  var hr=document.getElementById('homeRecipes'); if(hr){var hh='';for(var k=0;k<Math.min(2,RECIPES.length);k++){var hrr=RECIPES[k];hh+='<div class="recipe-card" onclick="showPage(\'cost\')"><div class="recipe-top"><div><b>'+hrr.emoji+' '+esc(hrr.name)+'</b><span>فود كوست '+foodCost(hrr).toFixed(1)+'% • الطبق '+fmt(dishCost(hrr))+'</span></div><b>$'+hrr.sale.toFixed(2)+'+fmt(hrr.sale)+'</b></div></div>';}hr.innerHTML=hh;}
   var avg=document.getElementById('avgCostHome'); if(avg){var sum=0;for(var a=0;a<RECIPES.length;a++){sum+=foodCost(RECIPES[a]);}avg.textContent=(RECIPES.length?sum/RECIPES.length:0).toFixed(1)+'%';}
   var rc=document.getElementById('recipeNumHome'); if(rc){rc.textContent=RECIPES.length;}
-  var rep=document.getElementById('reportBox'); if(rep){rep.innerHTML='<b>متوسط فود كوست:</b> '+(RECIPES.length?(RECIPES.reduce(function(s,x){return s+foodCost(x);},0)/RECIPES.length).toFixed(1):0)+'%<br><b>عدد الوصفات:</b> '+RECIPES.length+'<br><b>أعلى فود كوست:</b> '+(RECIPES.length?RECIPES.slice().sort(function(a,b){return foodCost(b)-foodCost(a);})[0].name:'-');}
+  renderReports();
   renderTasks();
 }
 function ingTable(r){
   var seen={}; var list=[];
   for(var i=0;i<r.ingredients.length;i++){var k=r.ingredients[i].name.trim(); if(!seen[k]){seen[k]=true; list.push(r.ingredients[i]);}}
-  var h='<table class="cost-table"><tr><th>المكون</th><th>التصنيف</th><th>الكمية</th><th>الهدر</th><th>التكلفة</th></tr>';for(var j=0;j<list.length;j++){var ing=list[j];h+='<tr><td>'+esc(ing.name)+'</td><td>'+esc(ing.cat)+'</td><td>'+esc(ing.qty)+'</td><td>'+esc(ing.waste)+'</td><td>$'+(parseFloat(ing.cost)||0).toFixed(2)+'</td></tr>';}h+='<tr><td colspan="4"><b>إجمالي الباتش</b></td><td><b>$'+batchCost(r).toFixed(2)+'</b></td></tr></table>';return h;
+  var h='<table class="cost-table"><tr><th>المكون</th><th>التصنيف</th><th>الكمية</th><th>الهدر</th><th>التكلفة</th></tr>';for(var j=0;j<list.length;j++){var ing=list[j];h+='<tr><td>'+esc(ing.name)+'</td><td>'+esc(ing.cat)+'</td><td>'+esc(ing.qty)+'</td><td>'+esc(ing.waste)+'</td><td>'+fmt(parseFloat(ing.cost)||0)+'</td></tr>';}h+='<tr><td colspan="4"><b>إجمالي الباتش</b></td><td><b>'+fmt(batchCost(r))+'</b></td></tr></table>';return h;
 }
 function toggleIng(id,btn){var el=document.getElementById('ing-'+id); if(el){var open=el.classList.toggle('open'); if(btn){btn.textContent=open?'إخفاء المكونات':'عرض مكونات';}}}
 function toggleIngCost(id,btn){var el=document.getElementById('cing-'+id); if(el){var open=el.classList.toggle('open'); if(btn){btn.textContent=open?'إخفاء المكونات':'عرض مكونات';}}}
-function openRecipeForm(id){EDIT_ID=id; document.getElementById('recipeFormTitle').textContent=id?'✏️ تعديل وصفة':'+ إضافة وصفة جديدة'; var ed=document.getElementById('ingEditor'); ed.innerHTML=''; if(id){var r=null; for(var i=0;i<RECIPES.length;i++){if(RECIPES[i].id===id){r=RECIPES[i];break;}} if(!r){return;} document.getElementById('fName').value=r.name; document.getElementById('fSale').value=r.sale; document.getElementById('fDishes').value=r.dishes||4; for(var j=0;j<r.ingredients.length;j++){addIngRow(r.ingredients[j]);}}else{document.getElementById('fName').value=''; document.getElementById('fSale').value=''; document.getElementById('fDishes').value='4'; addIngRow({name:'صدر دجاج',cat:'لحوم ودواجن',qty:'500غ',waste:'15%',cost:2.30}); addIngRow({name:'أرز بسمتي',cat:'أرز وحبوب',qty:'400غ',waste:'2%',cost:0.60}); addIngRow({name:'صوص',cat:'صلصات',qty:'100غ',waste:'5%',cost:0.30});} openPanel('recipeFormPanel');}
+function openRecipeForm(id){try{ EDIT_ID=id; document.getElementById('recipeFormTitle').textContent=id?'✏️ تعديل وصفة':'+ إضافة وصفة جديدة'; var ed=document.getElementById('ingEditor'); ed.innerHTML=''; if(id){var r=null; for(var i=0;i<RECIPES.length;i++){if(RECIPES[i].id===id){r=RECIPES[i];break;}} if(!r){return;} document.getElementById('fName').value=r.name; document.getElementById('fSale').value=r.sale; document.getElementById('fDishes').value=r.dishes||4; for(var j=0;j<r.ingredients.length;j++){addIngRow(r.ingredients[j]);}}else{document.getElementById('fName').value=''; document.getElementById('fSale').value=''; document.getElementById('fDishes').value='4'; addIngRow({name:'صدر دجاج',cat:'لحوم ودواجن',qty:'500غ',waste:'15%',cost:2.30}); addIngRow({name:'أرز بسمتي',cat:'أرز وحبوب',qty:'400غ',waste:'2%',cost:0.60}); addIngRow({name:'صوص',cat:'صلصات',qty:'100غ',waste:'5%',cost:0.30});} openPanel('recipeFormPanel');}catch(e){ showToast('افتح صفحة الوصفات أولاً ثم اضغط إضافة'); } }
 function addIngRow(data){data=data||{name:'',cat:'لحوم ودواجن',qty:'',waste:'',cost:''}; var ed=document.getElementById('ingEditor'); var div=document.createElement('div'); div.className='ing-row'; div.innerHTML='<input class="ing-name" placeholder="المكون" value="'+esc(data.name)+'"><select class="ing-cat"><option>لحوم ودواجن</option><option>أرز وحبوب</option><option>صلصات</option><option>خضار وفواكه</option><option>ألبان وأجبان</option><option>أخرى</option></select><input class="ing-qty" placeholder="الكمية 200غ" value="'+esc(data.qty)+'"><input class="ing-waste" placeholder="الهدر 5%" value="'+esc(data.waste)+'"><input class="ing-cost" type="number" step="0.01" placeholder="التكلفة" value="'+data.cost+'"><button type="button" onclick="this.parentNode.remove()">×</button>'; var sel=div.querySelector('.ing-cat'); for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===data.cat){sel.selectedIndex=i;}} ed.appendChild(div);}
-function saveRecipe(){var name=document.getElementById('fName').value.trim(); var sale=parseFloat(document.getElementById('fSale').value)||0; var dishes=parseInt(document.getElementById('fDishes').value)||4; if(!name){showToast('اكتب اسم الوصفة أولاً');return;} if(!sale){showToast('اكتب سعر البيع');return;} var rows=document.querySelectorAll('#ingEditor .ing-row'); var ings=[]; var seenIng={}; for(var i=0;i<rows.length;i++){var n=rows[i].querySelector('.ing-name').value.trim(); var c=rows[i].querySelector('.ing-cat').value; var q=rows[i].querySelector('.ing-qty').value.trim()||'0غ'; var w=rows[i].querySelector('.ing-waste').value.trim()||'0%'; var co=parseFloat(rows[i].querySelector('.ing-cost').value)||0; if(n && !seenIng[n]){seenIng[n]=true; ings.push({name:n,cat:c,qty:q,waste:w,cost:co});}} if(!ings.length){showToast('أضف مكون واحد على الأقل');return;} if(EDIT_ID){for(var j=0;j<RECIPES.length;j++){if(RECIPES[j].id===EDIT_ID){RECIPES[j].name=name;RECIPES[j].sale=sale;RECIPES[j].dishes=dishes;RECIPES[j].ingredients=ings;RECIPES[j].batchWeight=dishes*500;break;}} showToast('تم تعديل الوصفة: '+name);}else{var nid=Date.now(); RECIPES.push({id:nid,name:name,emoji:'🍽️',sale:sale,dishes:dishes,batchWeight:dishes*500,ingredients:ings}); showToast('تمت إضافة وصفة: '+name);} saveData(); renderAll(); setTimeout(function(){closeAll(); showPage('cost');},500);}
+function saveRecipe(){var name=document.getElementById('fName').value.trim(); var sale=parseFloat(document.getElementById('fSale').value)||0; var dishes=parseInt(document.getElementById('fDishes').value)||4; if(!name){showToast('اكتب اسم الوصفة أولاً');return;} if(!sale){showToast('اكتب سعر البيع');return;} var rows=document.querySelectorAll('#ingEditor .ing-row'); var ings=[]; var seenIng={}; for(var i=0;i<rows.length;i++){var n=rows[i].querySelector('.ing-name').value.trim(); var c=rows[i].querySelector('.ing-cat').value; var q=rows[i].querySelector('.ing-qty').value.trim()||'0غ'; var w=rows[i].querySelector('.ing-waste').value.trim()||'0%'; var co=parseFloat(rows[i].querySelector('.ing-cost').value)||0; if(n && !seenIng[n]){seenIng[n]=true; ings.push({name:n,cat:c,qty:q,waste:w,cost:co});}} if(!ings.length){showToast('أضف مكون واحد على الأقل');return;} if(EDIT_ID){for(var j=0;j<RECIPES.length;j++){if(RECIPES[j].id===EDIT_ID){RECIPES[j].name=name;RECIPES[j].sale=sale;RECIPES[j].dishes=dishes;RECIPES[j].ingredients=ings;RECIPES[j].batchWeight=dishes*500;break;}} showToast('تم تعديل الوصفة: '+name);}else{var nid=Date.now(); RECIPES.push({id:nid,name:name,emoji:'🍽️',sale:sale,dishes:dishes,batchWeight:dishes*500,ingredients:ings}); showToast('تمت إضافة وصفة: '+name);} saveData(); renderAll(); renderReports(); try{ if(typeof CURRENT_COST_ID!=='undefined' && CURRENT_COST_ID){ renderCostDetail(CURRENT_COST_ID); } }catch(e){} setTimeout(function(){closeAll(); showPage('cost');},500);}
 function deleteRecipe(id){if(!confirm('حذف هذه الوصفة؟')){return;} RECIPES=RECIPES.filter(function(r){return r.id!==id;}); saveData(); renderAll(); showToast('تم حذف الوصفة');}
 function renderTasks(){var list=document.getElementById('taskList'); if(!list){return;} var pending=0; for(var i=0;i<TASKS.length;i++){if(!TASKS[i].done){pending++;}} var sub=document.getElementById('taskSub'); if(sub){sub.textContent=pending+' مهام قيد التنفيذ • مهام النظافة والتحضير';} var home=document.getElementById('taskNumHome'); if(home){home.textContent=pending;} var h=''; for(var j=0;j<TASKS.length;j++){var t=TASKS[j]; h+='<div class="task '+(t.done?'done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+j+')"><b>'+t.emoji+' '+esc(t.text)+'</b></div>';} list.innerHTML=h||'<div class="card">لا توجد مهام</div>';}
 function toggleTask(idx){TASKS[idx].done=!TASKS[idx].done; saveData(); renderTasks(); showToast(TASKS[idx].done?'تم إنجاز: '+TASKS[idx].text:'تم إعادة المهمة');}
@@ -433,7 +442,101 @@ function toggleHygiene(elId,i,btn){
 }
 function confirmHygiene(i,btn){ toggleHygiene('hygieneBefore',i,btn); }
 function confirmHyg(btn){ if(btn){ btn.textContent = btn.textContent==='تأكيد' ? '✅ تم' : 'تأكيد'; btn.style.background = btn.textContent==='✅ تم' ? '#E6F6EE' : '#fff'; btn.style.color = btn.textContent==='✅ تم' ? '#1E9E62' : '#0b4048'; } }
-function openCostDetail(){ showPage('costdetail'); }
+
+var CURR_RATES={MYR:4.5,USD:1,SAR:3.75,AED:3.67,EUR:0.92,GBP:0.79,EGP:48,JOD:0.71};
+var CURR_CODE='MYR';
+function loadCurrency(){ try{ var c=localStorage.getItem('hk_currency'); if(c && CURR_RATES[c]){ CURR_CODE=c; } }catch(e){} var sel=document.getElementById('currencySelect'); if(sel){ sel.value=CURR_CODE; } updateCurrLabel(); }
+function updateCurrLabel(){ var el=document.getElementById('setCurrVal'); if(el){ var names={MYR:'MYR - رينغيت ماليزي',USD:'USD - دولار أمريكي $',SAR:'SAR - ريال سعودي',AED:'AED - درهم إماراتي',EUR:'EUR - يورو',GBP:'GBP - جنيه إسترليني',EGP:'EGP - جنيه مصري',JOD:'JOD - دينار أردني'}; el.textContent=names[CURR_CODE]||CURR_CODE; } }
+function fmt(usd){ var v=(parseFloat(usd)||0)* (CURR_RATES[CURR_CODE]||1); return CURR_CODE+' '+v.toFixed(2); }
+function fmtNum(usd){ return ((parseFloat(usd)||0)*(CURR_RATES[CURR_CODE]||1)).toFixed(2); }
+function setCurrency(code){ if(!CURR_RATES[code]){return;} CURR_CODE=code; try{localStorage.setItem('hk_currency',code);}catch(e){} var sel=document.getElementById('currencySelect'); if(sel){sel.value=code;} updateCurrLabel(); renderAll(); if(typeof CURRENT_COST_ID!=='undefined' && CURRENT_COST_ID){ renderCostDetail(CURRENT_COST_ID); } showToast('تم تغيير العملة إلى '+code+' ✓ - كل الأسعار تحدثت'); }
+var LANG='ar';
+function loadLang(){ try{ var l=localStorage.getItem('hk_lang'); if(l){LANG=l;} }catch(e){} applyLang(); }
+function toggleLang(){ LANG = (LANG==='ar'?'en':'ar'); try{localStorage.setItem('hk_lang',LANG);}catch(e){} applyLang(); renderAll(); showToast(LANG==='en'?'Language changed to English ✓':'تم تغيير اللغة إلى العربية ✓'); }
+function applyLang(){
+  var btn=document.getElementById('langBtn'); if(btn){ btn.textContent = LANG==='ar' ? 'English' : 'العربية'; }
+  var sv=document.getElementById('setLangVal'); if(sv){ sv.textContent = LANG==='ar' ? 'العربية - Arabic • اضغط للتبديل' : 'English - English • Tap to switch'; }
+  var st=document.getElementById('setLangTitle'); if(st){ st.textContent = LANG==='ar' ? 'اللغة' : 'Language'; }
+  document.documentElement.setAttribute('dir', LANG==='ar' ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', LANG==='ar' ? 'ar' : 'en');
+  // Translate main nav labels
+  var navMap={ 'الرئيسية':'Home','الوصفات':'Recipes','المخزون':'Inventory','النظافة':'Hygiene','الفريق':'Team','المزيد':'More' };
+  var navs=document.querySelectorAll('.nav-item span, .nav-item'); 
+  // nav items have text nodes - handle by data-page
+  var navMapAr={home:'الرئيسية',cost:'الوصفات',inventory:'المخزون',hygiene:'النظافة',team:'الفريق',more:'المزيد'};
+  var navMapEn={home:'Home',cost:'Recipes',inventory:'Inventory',hygiene:'Hygiene',team:'Team',more:'More'};
+  var items=document.querySelectorAll('.nav-item');
+  for(var i=0;i<items.length;i++){ var p=items[i].getAttribute('data-page'); var lbl=items[i].querySelector('.nav-label'); if(p && lbl){ lbl.textContent = LANG==='ar' ? (navMapAr[p]||lbl.textContent) : (navMapEn[p]||lbl.textContent); } }
+  // Page titles
+  var titleArToEn={ 'الوصفات': 'Recipes', 'الوصفات والكوست': 'Recipes & Cost', 'المهام': 'Tasks', 'النظافة والهايجين': 'Hygiene', 'المزيد': 'More', 'المخزون': 'Inventory' };
+  var titleEnToAr={ 'Recipes': 'الوصفات', 'Recipes & Cost': 'الوصفات والكوست', 'Tasks': 'المهام', 'Hygiene': 'النظافة والهايجين', 'More': 'المزيد', 'Inventory': 'المخزون' };
+  var pts=document.querySelectorAll('.page-title');
+  for(var j=0;j<pts.length;j++){ var t=pts[j].textContent.trim(); if(LANG==='en' && titleArToEn[t]){ pts[j].textContent=titleArToEn[t]; } else if(LANG==='ar' && titleEnToAr[t]){ pts[j].textContent=titleEnToAr[t]; } }
+}
+var CURRENT_COST_ID=null;
+var COOKED_LOG=[]; var WASTE_LOG=[];
+function loadLogs(){ try{ var c=localStorage.getItem('hk_cooked'); COOKED_LOG=c?JSON.parse(c):[]; var w=localStorage.getItem('hk_waste'); WASTE_LOG=w?JSON.parse(w):[]; }catch(e){ COOKED_LOG=[]; WASTE_LOG=[]; } }
+function saveLogs(){ try{ localStorage.setItem('hk_cooked',JSON.stringify(COOKED_LOG)); localStorage.setItem('hk_waste',JSON.stringify(WASTE_LOG)); }catch(e){} }
+function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function logCook(){
+  var sel=document.getElementById('repRecipe'); if(!sel){ showToast('اختر وصفة أولاً'); return; }
+  var rid=parseInt(sel.value); var r=null; for(var i=0;i<RECIPES.length;i++){ if(RECIPES[i].id===rid){ r=RECIPES[i]; break; } }
+  if(!r){ showToast('اختر وصفة أولاً'); return; }
+  var qty=parseFloat(document.getElementById('repQty').value)||0; var waste=parseFloat(document.getElementById('repWaste').value)||0;
+  if(qty<=0){ showToast('اكتب كمية طبختها اليوم'); return; }
+  COOKED_LOG.push({date:todayStr(), dateFull:new Date().toISOString(), recipeId:rid, name:r.name, qty:qty, waste:waste, cost:batchCost(r)/ (r.dishes||4) * qty });
+  if(waste>0){ WASTE_LOG.push({date:todayStr(), name:r.name, qty:waste, cost: dishCost(r)*waste }); }
+  saveLogs(); renderReports(); renderAll(); showToast('تم تسجيل: '+r.name+' × '+qty+' طبق • هدر '+waste+' ✓');
+}
+function clearTodayLog(){ var t=todayStr(); COOKED_LOG=COOKED_LOG.filter(function(x){return x.date!==t;}); WASTE_LOG=WASTE_LOG.filter(function(x){return x.date!==t;}); saveLogs(); renderReports(); renderAll(); showToast('تم مسح تقرير اليوم'); }
+function renderReports(){
+  var box=document.getElementById('reportBox'); var listEl=document.getElementById('repList'); var sel=document.getElementById('repRecipe');
+  if(sel){ var h=''; for(var i=0;i<RECIPES.length;i++){ h+='<option value="'+RECIPES[i].id+'">'+esc(RECIPES[i].name)+' - '+fmt(RECIPES[i].sale)+' / طبق</option>'; } sel.innerHTML=h; }
+  var t=todayStr(); var todayCooked=COOKED_LOG.filter(function(x){return x.date===t;}); var todayWaste=WASTE_LOG.filter(function(x){return x.date===t;});
+  var totalQty=0, totalCost=0, totalWasteQty=0, totalWasteCost=0, totalRevenue=0;
+  for(var j=0;j<todayCooked.length;j++){ totalQty+=todayCooked[j].qty; totalCost+=todayCooked[j].cost; var rr=null; for(var k=0;k<RECIPES.length;k++){ if(RECIPES[k].id===todayCooked[j].recipeId){ rr=RECIPES[k]; break; } } if(rr){ totalRevenue+= rr.sale * todayCooked[j].qty; } totalWasteQty+= todayCooked[j].waste||0; }
+  for(var w=0;w<todayWaste.length;w++){ totalWasteCost+= todayWaste[w].cost||0; }
+  var avgFc = RECIPES.length ? (RECIPES.reduce(function(s,x){return s+foodCost(x);},0)/RECIPES.length).toFixed(1) : 0;
+  if(box){
+    box.innerHTML='<b>📅 تقرير اليوم - '+new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+'</b><br><br>'+
+    '<b>🍳 كميات تم طبخها اليوم:</b> '+totalQty+' طبق<br>'+
+    '<b>🗑️ الهدر اليوم:</b> '+totalWasteQty+' طبق • التكلفة '+fmt(totalWasteCost)+'<br>'+
+    '<b>💰 تكلفة ما تم طبخه اليوم:</b> '+fmt(totalCost)+'<br>'+
+    '<b>💵 مبيعات متوقعة اليوم:</b> '+fmt(totalRevenue)+'<br>'+
+    '<b>📊 متوسط فود كوست:</b> '+avgFc+'%<br>'+
+    '<b>📖 عدد الوصفات:</b> '+RECIPES.length+'<br>'+
+    '<b>🏆 أعلى فود كوست:</b> '+(RECIPES.length?RECIPES.slice().sort(function(a,b){return foodCost(b)-foodCost(a);})[0].name:'-')+'<br>'+
+    (todayCooked.length===0 ? '<span style="color:#E5484D;font-weight:700">⚠️ لم تسجل طبخة اليوم بعد - اختر وصفة بالأسفل وسجلها</span>' : '<span style="color:#1E9E62;font-weight:700">✅ تم تسجيل '+todayCooked.length+' طبخة اليوم</span>');
+  }
+  if(listEl){
+    if(todayCooked.length===0){ listEl.innerHTML='<div class="card" style="font-size:13px">لا توجد طبخات مسجلة اليوم - سجل أول طبخة بالأسفل وبيظهر هنا الهدر والكميات.</div>'; }
+    else { var lh='<b style="font-size:14px">تفاصيل اليوم:</b>'; for(var n=0;n<todayCooked.length;n++){ var e=todayCooked[n]; lh+='<div class="card" style="margin-top:8px"><b>'+esc(e.name)+'</b><span style="font-size:12px;color:#7a8f8d;display:block;margin-top:4px">طبخت: '+e.qty+' طبق • هدر: '+(e.waste||0)+' طبق • تكلفة: '+fmt(e.cost)+'</span></div>'; } listEl.innerHTML=lh; }
+  }
+}
+function openCostDetail(id){
+  if(!id){ if(RECIPES.length){ id=RECIPES[0].id; } else { showToast('لا توجد وصفات'); return; } }
+  CURRENT_COST_ID=id; renderCostDetail(id); showPage('costdetail');
+}
+function renderCostDetail(id){
+  var r=null; for(var i=0;i<RECIPES.length;i++){ if(RECIPES[i].id===id){ r=RECIPES[i]; break; } }
+  if(!r){ return; }
+  var fc=foodCost(r); var bc=batchCost(r); var dc=dishCost(r); var profit=r.sale-dc; var suggested= dc/0.30;
+  var badge=document.getElementById('cdBadge'); if(badge){ badge.textContent=r.name+' • '+fc.toFixed(1)+'%'; }
+  var t=document.getElementById('cdTitle'); if(t){ t.textContent=r.emoji+' '+r.name; }
+  var sub=document.getElementById('cdSub'); if(sub){ sub.textContent='باتش '+r.batchWeight+'غ = '+r.dishes+' أطباق × 500غ • '+r.ingredients.length+' مكونات'; }
+  var elFc=document.getElementById('cdFoodCost'); if(elFc){ elFc.textContent=fc.toFixed(1)+'%'; elFc.style.color = fc<=30 ? '#1E9E62' : '#E5484D'; }
+  var note=document.getElementById('cdFoodNote'); if(note){ note.textContent = fc<=30 ? '✅ جيد - تحت الهدف 30%' : '⚠️ مرتفع - فوق الهدف 30%'; note.style.color = fc<=30 ? '#1E9E62' : '#E5484D'; }
+  var dishesEl=document.getElementById('cdDishes'); if(dishesEl){ dishesEl.textContent=r.dishes+' حصص'; }
+  var batchEl=document.getElementById('cdBatch'); if(batchEl){ batchEl.textContent=fmt(bc); }
+  var dishEl=document.getElementById('cdDish'); if(dishEl){ dishEl.textContent=fmt(dc); }
+  var saleEl=document.getElementById('cdSale'); if(saleEl){ saleEl.textContent='سعر البيع '+fmt(r.sale); }
+  var profEl=document.getElementById('cdProfit'); if(profEl){ profEl.textContent=fmt(profit); }
+  var suggEl=document.getElementById('cdSuggested'); if(suggEl){ suggEl.textContent='سعر مقترح للهدف '+fmt(suggested); }
+  var br=document.getElementById('cdIngBreakdown'); if(br){ var h=''; for(var j=0;j<r.ingredients.length;j++){ var ing=r.ingredients[j]; var pct = bc>0 ? (ing.cost/bc*100) : 0; h+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:90px;font-size:13px;font-weight:700;text-align:left">'+esc(ing.name)+'</span><div style="flex:1;height:22px;background:#eef2f1;border-radius:20px;overflow:hidden"><div style="width:'+Math.max(pct,3)+'%;height:100%;background:linear-gradient(90deg,#0b4048,#35a886);border-radius:20px"></div></div><span style="font-size:12px;font-weight:800;white-space:nowrap">'+pct.toFixed(0)+'% • '+fmt(ing.cost)+'</span></div>'; } br.innerHTML=h; }
+  var tbl=document.getElementById('cdIngTable'); if(tbl){ tbl.innerHTML=ingTable(r); }
+  var topBtn=document.getElementById('costTopBtn'); if(topBtn){ topBtn.textContent='📊 عرض الكوست المفصل - '+r.name+' • '+fmt(bc)+' • '+fc.toFixed(1)+'%'; }
+}
+
 
 
 function exportExcel(type){
@@ -496,7 +599,7 @@ function importExcel(event){
 }
 
 function loadSettings(){try{var c=localStorage.getItem('hk_color'); if(c){document.documentElement.style.setProperty('--green',c); var cp=document.getElementById('colorPicker'); if(cp){cp.value=c;}} var r=localStorage.getItem('hk_rest'); if(r){var d1=document.getElementById('restNameDisplay'); if(d1){d1.textContent=r;} var s2=document.getElementById('setRestName'); if(s2){s2.textContent=r;} var ri=document.getElementById('restNameInput'); if(ri){ri.value=r;}} var l=localStorage.getItem('hk_logo'); if(l){var imgs=document.querySelectorAll('img'); for(var i=0;i<imgs.length;i++){if(imgs[i].src.indexOf('icon-512')>-1){imgs[i].src=l;}}}}catch(e){}}
-document.addEventListener('DOMContentLoaded',function(){loadData(); loadSettings(); renderAll(); renderHygiene(); updateDateTime(); setInterval(updateDateTime,30000);});
+document.addEventListener('DOMContentLoaded',function(){loadData(); loadCurrency(); loadLang(); loadLogs(); loadSettings(); renderAll(); renderHygiene(); renderReports(); updateDateTime(); setInterval(updateDateTime,30000);});
 </script>
 </body>
 </html>
