@@ -239,6 +239,50 @@ nav button.on .nav-ico{color:#0b4048!important}
 nav button.nav-plus{flex:0 0 56px!important;width:56px!important;height:56px!important;border-radius:50%!important;background:#0f8a7a!important;color:#fff!important;font-size:30px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-top:-28px!important;box-shadow:0 8px 20px rgba(15,138,122,.35)!important;padding:0!important}
 nav button.nav-plus span{font-size:30px!important;line-height:1!important}
 </style>
+
+<style>
+/* ===== HN FIX 2026-12-16 - Bottom nav + Notifications - wins over old nav styles ===== */
+nav{position:fixed!important;bottom:12px!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 24px)!important;max-width:600px!important;background:#fff!important;border-radius:24px!important;box-shadow:0 12px 30px rgba(11,64,72,.20)!important;border:1px solid #eef2f1!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))!important;display:flex!important;gap:2px!important;align-items:flex-end!important;justify-content:space-between!important;overflow:visible!important;z-index:60!important}
+nav button{flex:1!important;min-width:0!important;max-width:92px!important;border:0!important;background:transparent!important;color:#7a8f8d!important;font-size:11px!important;font-weight:700!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;padding:6px 2px!important;border-radius:14px!important;white-space:nowrap!important}
+nav button::before{content:none!important;display:none!important}
+nav button.hn-on{color:#0b4048!important;background:#eaf3f1!important}
+nav button.hn-on .hn-ico{color:#0b4048!important}
+.hn-ico{width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+.hn-ico svg{width:23px!important;height:23px!important;display:block!important}
+nav button.hn-center{flex:0 0 56px!important;width:56px!important;height:56px!important;min-width:56px!important;max-width:56px!important;border-radius:50%!important;background:#0f8a7a!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-top:-26px!important;box-shadow:0 10px 22px rgba(15,138,122,.38)!important;padding:0!important;border:4px solid #fff!important}
+nav button.hn-center svg{width:26px!important;height:26px!important}
+.hn-bell{position:absolute!important;top:4px!important;right:4px!important;width:44px!important;height:44px!important;border-radius:14px!important;border:1px solid #e6eeee!important;background:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#0b4048!important;cursor:pointer!important;z-index:3!important;box-shadow:0 4px 12px rgba(11,64,72,.08)!important;padding:0!important}
+.hn-bell svg{width:22px!important;height:22px!important}
+.hn-badge{position:absolute!important;top:-6px!important;left:-6px!important;min-width:20px!important;height:20px!important;padding:0 5px!important;border-radius:20px!important;background:#e53935!important;color:#fff!important;font-size:11px!important;font-weight:800!important;display:none!important;align-items:center!important;justify-content:center!important;border:2px solid #fff!important}
+.hn-overlay{position:fixed!important;inset:0!important;background:rgba(0,0,0,.38)!important;opacity:0!important;pointer-events:none!important;transition:.25s!important;z-index:90!important}
+.hn-overlay.show{opacity:1!important;pointer-events:auto!important}
+.hn-panel{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:95!important;background:#fff!important;border-radius:0 0 24px 24px!important;max-height:74vh!important;display:flex!important;flex-direction:column!important;transform:translateY(-112%)!important;transition:.3s!important;box-shadow:0 20px 40px rgba(0,0,0,.20)!important;direction:rtl!important}
+.hn-panel.show{transform:translateY(0)!important}
+.hn-panel-head{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:16px!important;border-bottom:1px solid #eef2f1!important}
+.hn-panel-head b{display:block!important;font-size:16px!important;color:#0b4048!important}
+.hn-panel-head span{font-size:12px!important;color:#7a8f8d!important}
+.hn-panel-head button{border:0!important;background:none!important;color:#0f766e!important;font-weight:800!important;font-size:13px!important;box-shadow:none!important;min-height:0!important}
+.hn-list{overflow-y:auto!important;padding:10px 14px 16px!important}
+.hn-item{display:flex!important;gap:12px!important;padding:13px 12px!important;border-radius:16px!important;background:#f7faf9!important;margin-bottom:8px!important;cursor:pointer!important;text-align:start!important;width:100%!important;border:0!important;box-shadow:none!important;flex-direction:row!important;align-items:flex-start!important;max-width:none!important}
+.hn-item.danger{background:#fef2f2!important}
+.hn-item.warning{background:#fffbeb!important}
+.hn-dot{width:10px!important;height:10px!important;border-radius:50%!important;margin-top:6px!important;flex-shrink:0!important}
+.hn-item.danger .hn-dot{background:#e53935!important}
+.hn-item.warning .hn-dot{background:#f59e0b!important}
+.hn-item.info .hn-dot{background:#0f766e!important}
+.hn-item b{font-size:14px!important;color:#0b4048!important;display:block!important;text-align:start!important}
+.hn-item p{font-size:12.5px!important;color:#5b6b6b!important;margin:3px 0 0!important;line-height:1.6!important;text-align:start!important}
+.hn-empty{text-align:center!important;padding:28px 10px!important;color:#7a8f8d!important;font-size:14px!important;line-height:1.7!important}
+.hn-sheet{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:95!important;background:#fff!important;border-radius:24px 24px 0 0!important;max-height:76vh!important;overflow-y:auto!important;transform:translateY(112%)!important;transition:.3s!important;box-shadow:0 -12px 40px rgba(0,0,0,.20)!important;padding:10px 14px calc(18px + env(safe-area-inset-bottom,0px))!important;direction:rtl!important}
+.hn-sheet.show{transform:translateY(0)!important}
+.hn-sheet-handle{width:44px!important;height:5px!important;border-radius:99px!important;background:#dbe9e6!important;margin:4px auto 12px!important}
+.hn-sheet-title{font-size:16px!important;font-weight:800!important;color:#0b4048!important;margin:0 4px 10px!important}
+.hn-more-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.hn-more-btn{display:flex!important;flex-direction:column!important;gap:6px!important;align-items:center!important;justify-content:center!important;background:#f7faf9!important;border:1px solid #eef2f1!important;border-radius:16px!important;padding:14px 8px!important;font-size:13px!important;font-weight:800!important;color:#0b4048!important;cursor:pointer!important;max-width:none!important;min-height:74px!important}
+.hn-more-btn small{font-size:11px!important;color:#7a8f8d!important;font-weight:600!important}
+.hn-more-btn.danger{background:#fef2f2!important;border-color:#fde8e8!important}
+.lux-quick{grid-template-columns:repeat(4,1fr)!important}
+</style>
 </head><body><main>
 <div id="pro-header"><div class="top"><img src="icon-512.png" alt="Hanoura"><div><h1>Hanoura Kitchen Pro</h1><p>إدارة المطبخ • الكوست • المخزون • التقارير</p></div></div><div id="pro-badge">✦ نسخة <b>PROO3</b> — واجهة أسرع وأوضح</div></div>
 <img id="logo" src="icon-512.png" alt="" style="display:block;width:140px;margin:8px auto;border-radius:28px"><h1><bdi>Hanoura Kitchen Pro</bdi></h1><nav></nav><div id="v"><div style="text-align:center;padding:28px 12px;color:#0b4048"><b>⏳ جار تحميل proo3...</b><br><small style="color:#547178">إذا بقيت هون أكثر من 10 ثواني، حدّث الصفحة</small></div></div><script>window.__proo3Err=[];window.addEventListener('error',function(e){try{window.__proo3Err.push(e.message||'error');var v=document.getElementById('v');if(v&&!v.dataset.booted){v.innerHTML='<div style="text-align:center;padding:24px"><b>⚠️ تعذر تحميل proo3</b><br><small style="color:#547178">السبب: '+(e.message||'فشل تحميل سكربت خارجي')+'</small><br><br><button onclick="location.reload()" style="padding:10px 18px;border-radius:12px;border:0;background:#0b4048;color:#fff;font-weight:800">🔄 حدّث الصفحة</button><br><br><small>جرّب شبكة أقوى أو تبويب خفي</small></div>';}}catch(_){}});</script><div id="pro-footer">صُنع بعناية لـ <b>Hanoura Kitchen Pro</b> — جميع بياناتك محفوظة وآمنة</div></main>
@@ -658,7 +702,7 @@ T.push('المستخدمون');allow.chef.push(T.length-1);
 async function loadUsers(){const{data,error}=await sb.rpc('list_users');if(error){alert('تعذر تحميل المستخدمين');return}users=data;draw()}
 V[T.length-1]=()=>{if(!users){loadUsers();return ''}return users.map(u=>row(`<bdi>${e(u.name)}</bdi>`,'',u.role=='chef'?'الشيف':`<select aria-label="الدور" onchange="setRole('${u.id}',this.value)">${ROLES.slice(1).map(([v,t])=>`<option value="${v}" ${v==(u.role||'')?'selected':''}>${t}</option>`).join('')}</select>`)).join('')+btn('تحديث','users=null;draw()')};
 async function setRole(id,r){if(confirm('تأكيد تغيير الصلاحية؟')){const{error}=await sb.rpc('set_role',{target:id,new_role:r});if(error)alert('تعذر تغيير الصلاحية')}users=null;draw()}
-function draw(){if(!role)return;document.querySelector('nav').innerHTML=allow[role].map(i=>`<button class="${i==tab?'on':''}" onclick="tab=${i};draw()">${T[i]}</button>`).join('')+btn('تحديث','load()')+btn('خروج','out()');document.getElementById('v').innerHTML=V[tab]();live()}
+function draw(){if(!role)return;renderHNNav();document.getElementById('v').innerHTML=V[tab]();live();ensureHNOverlays();updateHNBadge()}
 const omit=(o,k)=>Object.fromEntries(Object.entries(o).filter(([n])=>!k.includes(n)));
 const hidden={stock:['p'],rec:['price','target'],waste:['v']};
 const pack=k=>k=='prices'?{cur:CUR,s:D.stock.map(x=>x.p||0),r:D.rec.map(x=>[x.price||0,x.target||30])}:hidden[k]?D[k].map(x=>omit(x,hidden[k])):D[k];
@@ -676,7 +720,7 @@ function login(){try{document.getElementById("v").dataset.booted="1";}catch(_){}
 async function enter(f){const{error}=await sb.auth.signInWithPassword({email:f.u.value.trim().toLowerCase()+'@hanoura.example.com',password:f.p.value});error?alert('تعذر الدخول. تحقق من الاسم وكلمة السر'):start()}
 async function out(){if(!confirm('تسجيل الخروج؟'))return;await sb.auth.signOut();location.reload()}
 const ICONS=['🏠','📖','📦','🛒','👥','✅','🧼','📊','📥','🔑'];
-function tidy(){const ids=allow[role]||[];document.querySelector('nav').querySelectorAll('button').forEach((b,n)=>{b.dataset.i=n<ids.length?ICONS[ids[n]]:n==ids.length?'🔄':'🚪';if(b.className=='on')b.scrollIntoView({inline:'center',block:'nearest'})});
+function tidy(){const ids=allow[role]||[];document.querySelector('nav').querySelectorAll('button').forEach((b,n)=>{/* HN FIX: no duplicate icons, no auto-scroll - nav has its own SVG */});
 document.getElementById('v').querySelectorAll('form').forEach(f=>{const go=f.querySelector('button.go');if(!go||f.closest('details'))return;const d=document.createElement('details'),t=document.createElement('summary'),h=f.previousElementSibling;
 if(h&&h.tagName=='H2'){t.textContent=h.textContent;h.remove()}else t.textContent=go.textContent;d.open=!!f.querySelector('#live,[data-open]');f.before(d);d.append(t,f)})}
 const plainDraw=draw;draw=function(){plainDraw();if(role){tidy();if(document.getElementById('rl'))rfilter()}};
@@ -816,20 +860,20 @@ if(!k){k=document.createElement('div');k.id='kname';k.style.cssText='text-align:
 // ===== PROO3 FINAL - Luxury Home + Settings (restaurant name + currency + language) =====
 let REST_NAME=(()=>{try{return localStorage.getItem('hanoura_restaurant')||''}catch(e){return ''}})();
 let LANG2=(()=>{try{return localStorage.getItem('lang')||LANG||'ar'}catch(e){return 'ar'}})();
-function luxHome(){   const recs=D.rec.filter(r=>!r.sub && r.ing.length);   const avg=recs.length? recs.reduce((s,r)=>s+pct(r),0)/recs.length : 0;   const lows=low();   const tasksLeft=D.tasks.filter(t=>!t.d).length;   const top=topRec().slice(0,1);   const today=new Date().toLocaleDateString(LANG2=='en'?'en':'ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});   const restName=REST_NAME|| (LANG2=='en'?'Your Restaurant':'مطعم النور');   const topName=top.length?top[0].n:(LANG2=='en'?'Kabsa':'كبسة');   const topRate=top.length&&top[0].rate?top[0].rate:'4';   return `<div class="lux-page">
-  <div class="lux-top-ref"><button class="lux-gear-ref" onclick="openSettings()" aria-label="Settings">⚙️</button><div class="lux-logo-ref"><img src="icon-512.png" alt="Hanoura Kitchen Pro"></div></div>
+function luxHome(){   const recs=D.rec.filter(r=>!r.sub && r.ing.length);   const avg=recs.length? recs.reduce((s,r)=>s+pct(r),0)/recs.length : 0;   const lows=low();   const tasksLeft=D.tasks.filter(t=>!t.d).length;   const top=topRec().slice(0,1);   const today=new Date().toLocaleDateString(LANG2=='en'?'en':'ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});   const restName=REST_NAME|| (LANG2=='en'?'Your Restaurant':'مطعم النور');   const topName=top.length?(top[0].n||top[0].name||'وصفة'):(LANG2=='en'?'Kabsa':'كبسة');   const topRate=top.length&&top[0].rate?top[0].rate:'4';   return `<div class="lux-page">
+  <div class="lux-top-ref"><button class="hn-bell" onclick="openHNNotif(event)" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="hnBellBadge" class="hn-badge">0</span></button><button class="lux-gear-ref" onclick="openSettings()" aria-label="Settings">⚙️</button><div class="lux-logo-ref"><img src="icon-512.png" alt="Hanoura Kitchen Pro"></div></div>
   <div class="lux-white">
     <div class="lux-rest-ref"><b>${e(restName)}</b><div class="lux-date-row"><span class="lux-myr">${CUR}</span><span class="lux-date">📅 ${today}</span></div></div>
     <div class="lux-hero-ref"><div class="lux-hero-label"><span class="lux-hero-ico">📈</span><span>${LANG2=='en'?'Food Cost Ratio':'نسبة تكلفة الطعام'}</span></div><div class="lux-hero-num">${avg?avg.toFixed(1)+'%':'—'}</div><div class="lux-hero-sub">${avg<=30?'↓ '+(LANG2=='en'?'Within target 30% • Good':'الهدف 30% • أداء جيد'):'↑ '+(LANG2=='en'?'Over target 30%':'فوق الهدف 30%')}</div>
       <div class="lux-two-ref"><div class="lux-mini-ref" onclick="tab=2;draw()"><div class="lux-mini-ico" style="background:#fff3d6">❗</div><div><b>${LANG2=='en'?'Low Stock':'نقص المخزون'}</b><small>${lows.length} ${LANG2=='en'?'items need order':'عناصر بحاجة'}</small></div></div><div class="lux-mini-ref" onclick="tab=5;draw()"><div class="lux-mini-ico" style="background:#e6f4ef">☰</div><div><b>${LANG2=='en'?'Tasks':'المهام'}</b><small>${tasksLeft} ${LANG2=='en'?'pending tasks':'مهام قيد التنفيذ'}</small></div></div></div>
     </div>
     <div class="lux-sec-label">${LANG2=='en'?'Quick Actions':'الإجراءات السريعة'}</div>
-    <div class="lux-quick"><div class="lux-q" onclick="tab=3;draw()"><span>🛒</span><small>${LANG2=='en'?'Orders':'الطلبات'}</small></div><div class="lux-q" onclick="tab=7;draw()"><span>📊</span><small>${LANG2=='en'?'Reports':'التقارير'}</small></div><div class="lux-q" onclick="tab=2;draw()"><span>📦</span><small>${LANG2=='en'?'Stock':'المخزون'}</small></div><div class="lux-q" onclick="tab=3;draw()"><span>+</span><small>${LANG2=='en'?'Add Invoice':'إضافة فاتورة'}</small></div></div>
+    <div class="lux-quick"><div class="lux-q" onclick="tab=3;draw()"><span>🛒</span><small>${LANG2=='en'?'Orders':'الطلبات'}</small></div><div class="lux-q" onclick="tab=7;draw()"><span>📊</span><small>${LANG2=='en'?'Reports':'التقارير'}</small></div><div class="lux-q" onclick="tab=5;draw()"><span>✅</span><small>${LANG2=='en'?'Tasks':'المهام'}</small></div><div class="lux-q" onclick="tab=6;draw()"><span>🧼</span><small>${LANG2=='en'?'Hygiene':'النظافة'}</small></div></div>
     <div class="lux-sec-label">${LANG2=='en'?'Top Recipes':'أفضل الوصفات'}</div>
     <div class="lux-toprec" onclick="tab=1;draw()"><div class="lux-toprec-img">🍛</div><div class="lux-toprec-txt"><b>${e(topName)}</b><small>${LANG2=='en'?'Rating':'التقييم'} ${topRate} • ${LANG2=='en'?'Ordered this week':'طلب هذا الأسبوع'} →</small></div></div>
   </div>
   ${lows.slice(0,2).map(s=>`<div class="lux-low"><div><b>${LANG2=='en'?'Low stock':'مخزون منخفض'}: ${e(s.n)}</b><small>${LANG2=='en'?'Remaining':'الكمية المتبقية'}: ${s.q.toFixed(1)} ${e(s.u)} • ${LANG2=='en'?'Below min':'أقل من الحد'}</small></div><button onclick="A.need(${D.stock.indexOf(s)});draw()">${LANG2=='en'?'Reorder':'إعادة طلب'}</button></div>`).join('')}
-  <div class="lux-all"><span onclick="tab=3;draw()">${LANG2=='en'?'Purchases':'المشتريات'}</span><span onclick="tab=4;draw()">${LANG2=='en'?'Team':'الفريق'}</span><span onclick="tab=6;draw()">${LANG2=='en'?'Hygiene':'النظافة'}</span><span onclick="tab=8;draw()">Excel</span></div>
+  
   <div class="lux-foot">Hanoura Kitchen Pro • ${LANG2=='en'?'Restaurant name is for the buying restaurant':'اسم المطعم لمطعم الزبون - علامة هنورة تبقى'}</div>
 </div>`;} 
 function openSettings(){
@@ -897,4 +941,181 @@ try{
   document.addEventListener('DOMContentLoaded', forceVertical);
   setInterval(forceVertical, 800);
 })();
-</script></body></html>
+</script>
+<script>
+/* ===== HN FIX 2026-12-16 - Fixed 5-item bottom nav + Notifications (real data, no duplicates) ===== */
+var HN_SVG = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'
+};
+function hnLabel(i){
+  try{
+    if(typeof LANG2!=='undefined' && LANG2=='en'){
+      var en=['Home','Recipes','Stock','Orders','Team','Tasks','Hygiene','Reports','Excel','Admin','Stock Count','Log','Platform'];
+      return en[i]||T[i]||'';
+    }
+  }catch(e){}
+  return (typeof T!=='undefined' && T[i]) ? T[i] : '';
+}
+function hnNavItems(){
+  var allowed = (typeof allow!=='undefined' && allow[role]) ? allow[role].slice() : [0,1,2,3,7];
+  var used = {};
+  function pick(prefs){
+    for(var k=0;k<prefs.length;k++){ var v=prefs[k]; if(allowed.indexOf(v)>-1 && !used[v]){ used[v]=1; return v; } }
+    for(var j=0;j<allowed.length;j++){ var v2=allowed[j]; if(!used[v2]){ used[v2]=1; return v2; } }
+    return allowed[0]||0;
+  }
+  var left1 = pick([0]);
+  var left2 = pick([1,7,5]);
+  var right1 = pick([2,3,7,6]);
+  var centerTab = (allowed.indexOf(3)>-1) ? 3 : (allowed.indexOf(1)>-1 ? 1 : allowed[0]||0);
+  var icons = {}; icons[left1]=HN_SVG.home; icons[left2]=HN_SVG.book; icons[right1]=HN_SVG.box;
+  if(left1===2||left1===3) icons[left1]=HN_SVG.box;
+  if(left2===7) icons[left2]=HN_SVG.book;
+  return {left1:left1, left2:left2, right1:right1, centerTab:centerTab, used:used, allowed:allowed};
+}
+function renderHNNav(){
+  try{
+    var nav = document.querySelector('nav'); if(!nav) return;
+    var it = hnNavItems();
+    function b(t, ico, label){
+      var on = (tab===t) ? ' hn-on' : '';
+      return '<button class="hn-nav-btn'+on+'" onclick="tab='+t+';draw()"><span class="hn-ico">'+ico+'</span><span>'+label+'</span></button>';
+    }
+    nav.innerHTML = b(it.left1, HN_SVG.home, hnLabel(it.left1))
+      + b(it.left2, it.left2===2?HN_SVG.box:HN_SVG.book, hnLabel(it.left2))
+      + '<button class="hn-center" onclick="tab='+it.centerTab+';draw()" aria-label="Add"><span class="hn-ico">'+HN_SVG.plus+'</span></button>'
+      + b(it.right1, HN_SVG.box, hnLabel(it.right1))
+      + '<button class="hn-nav-btn" onclick="openHNMore(event)"><span class="hn-ico">'+HN_SVG.dots+'</span><span>'+( (typeof LANG2!=='undefined'&&LANG2=='en')?'More':'المزيد') +'</span></button>';
+    window._hnNav = it;
+  }catch(e){}
+}
+function ensureHNOverlays(){
+  try{
+    if(!document.getElementById('hnNotifOverlay')){
+      var o1=document.createElement('div'); o1.id='hnNotifOverlay'; o1.className='hn-overlay'; o1.onclick=closeHNNotif; document.body.appendChild(o1);
+      var p=document.createElement('div'); p.id='hnNotifPanel'; p.className='hn-panel';
+      p.innerHTML='<div class="hn-panel-head"><div><b>'+((typeof LANG2!=='undefined'&&LANG2=='en')?'Important notifications':'الإشعارات المهمة')+'</b><span id="hnNotifCount">—</span></div><button onclick="markAllHNRead()">'+((typeof LANG2!=='undefined'&&LANG2=='en')?'Mark all read':'تحديد الكل كمقروء')+'</button></div><div id="hnNotifList" class="hn-list"></div>';
+      document.body.appendChild(p);
+      var o2=document.createElement('div'); o2.id='hnMoreOverlay'; o2.className='hn-overlay'; o2.onclick=closeHNMore; document.body.appendChild(o2);
+      var s=document.createElement('div'); s.id='hnMoreSheet'; s.className='hn-sheet';
+      s.innerHTML='<div class="hn-sheet-handle"></div><div class="hn-sheet-title">'+((typeof LANG2!=='undefined'&&LANG2=='en')?'More':'المزيد')+'</div><div id="hnMoreGrid" class="hn-more-grid"></div>';
+      document.body.appendChild(s);
+    }
+  }catch(e){}
+}
+function buildHNNotifications(){
+  var list=[];
+  try{
+    var isEn = (typeof LANG2!=='undefined' && LANG2=='en');
+    var lows = (typeof low==='function') ? low() : [];
+    lows.forEach(function(s){
+      list.push({type:'danger', tab:2, title:(isEn?'Low stock: ':'نقص مخزون: ')+(s.n||'مادة'), text:(isEn?'Remaining ':'الكمية المتبقية: ')+Number(s.q||0).toFixed(1)+' '+(s.u||'')+' • '+(isEn?'Below min ':'أقل من الحد ')+(s.min||0)});
+    });
+    var today=new Date(); today.setHours(0,0,0,0);
+    (D.stock||[]).forEach(function(s){
+      if(!s || !s.x) return;
+      var d=new Date(s.x); if(isNaN(d.getTime())) return;
+      var diff=Math.round((d-today)/86400000);
+      if(diff>=0 && diff<=7) list.push({type:'warning', tab:2, title:(isEn?'Expiring soon: ':'مادة قاربت الانتهاء: ')+(s.n||''), text:(isEn?'Expires in ':'تنتهي خلال ')+diff+(isEn?' days':' أيام')+' • '+s.x});
+    });
+    (D.rec||[]).forEach(function(r){
+      if(!r || r.sub || !r.ing || !r.ing.length || !r.price) return;
+      try{
+        var p=pct(r); var tgt=r.target||30;
+        if(p>tgt) list.push({type:'warning', tab:1, title:(isEn?'High cost recipe: ':'كوست مرتفع: ')+(r.n||'وصفة'), text:(isEn?'Food cost ':'الكوست ')+p.toFixed(1)+'% • '+(isEn?'Target ':'الهدف ')+tgt+'% • '+(isEn?'Check ingredient prices':'راجع سعر المواد')});
+      }catch(e){}
+    });
+    var prev={}; try{ prev=JSON.parse(localStorage.getItem('hn_prev_prices')||'{}')||{}; }catch(e){ prev={}; }
+    (D.stock||[]).forEach(function(s){
+      if(!s || !s.n) return;
+      var old=Number(prev[s.n]||0); var cur=Number(s.p||0);
+      if(old>0 && cur>old*1.10){
+        var pc=Math.round((cur-old)/old*100);
+        list.push({type:'warning', tab:2, title:(isEn?'Ingredient cost increased: ':'ارتفاع كوست مادة: ')+s.n, text:(isEn?'From ':'من ')+old+' '+(isEn?'to ':'إلى ')+cur+' (+'+pc+'%) • '+(isEn?'Check recipes using it':'راجع الوصفات التي تستخدمها')});
+      }
+    });
+    var pending=(D.buy||[]).filter(function(b){ return !b.d; }).length;
+    if(pending>0) list.push({type:'info', tab:3, title:isEn?'Pending orders: ':'طلبات شراء معلقة: ', text:pending+(isEn?' orders waiting':' طلبات بانتظار الاستلام')});
+    var tasksLeft=(D.tasks||[]).filter(function(t){ return !t.d; }).length;
+    if(tasksLeft>0) list.push({type:'info', tab:5, title:isEn?'Pending tasks':'مهام معلقة', text:tasksLeft+(isEn?' tasks pending':' مهام قيد التنفيذ')});
+  }catch(e){}
+  var seen={}; var out=[];
+  list.forEach(function(n){ if(!seen[n.title]){ seen[n.title]=1; out.push(n); } });
+  return out.slice(0,20);
+}
+function updateHNBadge(){
+  try{
+    var list=buildHNNotifications();
+    window._hnNotifs=list;
+    var badge=document.getElementById('hnBellBadge');
+    if(badge){
+      if(list.length>0){ badge.style.display='flex'; badge.textContent=list.length; }
+      else { badge.style.display='none'; }
+    }
+    var cnt=document.getElementById('hnNotifCount');
+    if(cnt) cnt.textContent = list.length>0 ? list.length+' '+( (typeof LANG2!=='undefined'&&LANG2=='en')?'important alerts':'تنبيهات مهمة') : ((typeof LANG2!=='undefined'&&LANG2=='en')?'No alerts':'لا توجد تنبيهات');
+  }catch(e){}
+}
+function openHNNotif(ev){
+  try{ if(ev) ev.stopPropagation(); }catch(e){}
+  ensureHNOverlays(); updateHNBadge();
+  var list=window._hnNotifs||[];
+  var box=document.getElementById('hnNotifList');
+  var isEn=(typeof LANG2!=='undefined'&&LANG2=='en');
+  if(!list.length){
+    box.innerHTML='<div class="hn-empty">'+(isEn?'No important alerts.<br>Stock and food cost are within limits.':'لا توجد تنبيهات مهمة الآن.<br>المخزون والكوست ضمن الحدود.')+'</div>';
+  } else {
+    box.innerHTML=list.map(function(n,idx){
+      return '<button class="hn-item '+n.type+'" onclick="hnNotifGo('+idx+')"><span class="hn-dot"></span><span><b>'+n.title+'</b><p>'+n.text+'</p></span></button>';
+    }).join('');
+  }
+  document.getElementById('hnNotifPanel').classList.add('show');
+  document.getElementById('hnNotifOverlay').classList.add('show');
+}
+function hnNotifGo(idx){
+  var n=(window._hnNotifs||[])[idx]; closeHNNotif();
+  if(n && typeof n.tab==='number'){ tab=n.tab; draw(); }
+}
+function closeHNNotif(){
+  var p=document.getElementById('hnNotifPanel'); if(p) p.classList.remove('show');
+  var o=document.getElementById('hnNotifOverlay'); if(o) o.classList.remove('show');
+}
+function markAllHNRead(){
+  try{
+    var curr={}; (D.stock||[]).forEach(function(s){ if(s&&s.n) curr[s.n]=Number(s.p||0); });
+    localStorage.setItem('hn_prev_prices', JSON.stringify(curr));
+  }catch(e){}
+  closeHNNotif(); updateHNBadge();
+}
+function openHNMore(ev){
+  try{ if(ev) ev.stopPropagation(); }catch(e){}
+  ensureHNOverlays(); updateHNBadge();
+  var it=window._hnNav||hnNavItems();
+  var allowed=it.allowed||[];
+  var inNav={}; [it.left1,it.left2,it.right1].forEach(function(v){ inNav[v]=1; });
+  var rest=allowed.filter(function(v){ return !inNav[v]; });
+  var isEn=(typeof LANG2!=='undefined'&&LANG2=='en');
+  var notifCount=(window._hnNotifs||[]).length;
+  var html='';
+  html+='<button class="hn-more-btn '+(notifCount>0?'danger':'')+'" onclick="closeHNMore();openHNNotif()"><span>'+HN_SVG.bell+'</span>'+(isEn?'Notifications':'الإشعارات')+'<small>'+(notifCount>0?notifCount+(isEn?' alerts':' تنبيهات'):(isEn?'No alerts':'لا تنبيهات'))+'</small></button>';
+  rest.forEach(function(v){
+    html+='<button class="hn-more-btn" onclick="closeHNMore();tab='+v+';draw()"><span>'+hnLabel(v)+'</span><small>'+(isEn?'Open':'فتح')+'</small></button>';
+  });
+  html+='<button class="hn-more-btn" onclick="closeHNMore();openSettings()"><span>'+(isEn?'Settings':'الإعدادات')+'</span><small>'+(isEn?'Restaurant, currency':'المطعم والعملة')+'</small></button>';
+  html+='<button class="hn-more-btn" onclick="closeHNMore();load()"><span>'+(isEn?'Refresh':'تحديث')+'</span><small>'+(isEn?'Reload data':'إعادة تحميل')+'</small></button>';
+  html+='<button class="hn-more-btn" onclick="closeHNMore();out()"><span>'+(isEn?'Logout':'خروج')+'</span><small>'+(isEn?'Sign out':'تسجيل خروج')+'</small></button>';
+  document.getElementById('hnMoreGrid').innerHTML=html;
+  document.getElementById('hnMoreSheet').classList.add('show');
+  document.getElementById('hnMoreOverlay').classList.add('show');
+}
+function closeHNMore(){
+  var s=document.getElementById('hnMoreSheet'); if(s) s.classList.remove('show');
+  var o=document.getElementById('hnMoreOverlay'); if(o) o.classList.remove('show');
+}
+</script>
+</body></html>
