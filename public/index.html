@@ -182,19 +182,62 @@ button.cur-pill{background:rgba(255,255,255,.14)!important;border:1px solid rgba
 button.cur-pill.on{background:#fff!important;color:#0b4048!important;border-color:#fff!important}
 .currency-card .filter-pill{background:#fff!important;border-color:#fff!important}
 </style>
+
+
 <style>
-/* ===== PROO3 VERTICAL FIX v2 - portrait only, no horizontal scroll ===== */
+/* ===== REFERENCE DESIGN - same as photo, vertical, one logo, watermark kept ===== */
+#pro-header{display:none!important}
+#logo{display:none!important}
+main > h1{display:none!important}
+main{max-width:640px!important;margin:0 auto!important;padding:12px 14px 110px!important;display:block!important;width:100%!important;box-sizing:border-box!important}
 html,body{width:100%!important;max-width:100vw!important;overflow-x:hidden!important}
-main{width:100%!important;max-width:640px!important;margin:0 auto!important;display:block!important;padding:12px 14px 90px!important;overflow-x:hidden!important}
-#v{display:block!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important}
-.lux-page{display:block!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important}
-.lux-page > .lux-rest,.lux-page > .lux-hero,.lux-page > .lux-card{display:block!important;width:100%!important;max-width:100%!important}
-.lux-top{display:flex!important;width:100%!important}
-.lux-two{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%!important}
-.lux-actions{display:grid!important;grid-template-columns:repeat(4,1fr)!important;width:100%!important}
-nav{max-width:100%!important;overflow-x:auto!important}
-table.cost-table{width:100%!important;min-width:0!important;display:block!important;overflow-x:auto!important}
-img{max-width:100%!important}
+body::before{display:block!important;content:""!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:url(icon-512.png) center 38%/min(78vmin,460px) no-repeat!important;opacity:.06!important}
+body::after{height:4px!important;inset:auto!important;top:0!important;left:0!important;right:0!important;background:linear-gradient(90deg,#0b4048,#35a886,#c9a86a,#0b4048)!important}
+.lux-page{display:block!important;width:100%!important;box-sizing:border-box!important}
+.lux-top-ref{position:relative!important;display:block!important;text-align:center!important;padding:6px 0 10px!important}
+.lux-gear-ref{position:absolute!important;top:2px!important;left:2px!important;width:44px!important;height:44px!important;border:0!important;background:transparent!important;font-size:28px!important;cursor:pointer!important;z-index:2!important}
+.lux-logo-ref img{width:210px!important;max-width:70vw!important;height:auto!important;border-radius:0!important;display:block!important;margin:0 auto!important}
+.lux-white{background:#fff!important;border-radius:24px!important;padding:18px 16px!important;box-shadow:0 8px 28px rgba(11,64,72,.10)!important;margin:6px 0 12px!important}
+.lux-rest-ref{text-align:right!important;margin-bottom:12px!important}
+.lux-rest-ref b{font-size:28px!important;color:#0b4048!important;display:block!important}
+.lux-date-row{display:flex!important;gap:8px!important;justify-content:flex-end!important;align-items:center!important;margin-top:6px!important;flex-wrap:wrap!important}
+.lux-myr{background:#bfe3c8!important;color:#0b4048!important;padding:4px 12px!important;border-radius:8px!important;font-size:13px!important;font-weight:800!important}
+.lux-date{font-size:13px!important;color:#333!important}
+.lux-hero-ref{background:linear-gradient(135deg,#0b4048,#0f5c63)!important;border-radius:18px!important;padding:16px!important;color:#fff!important}
+.lux-hero-label{display:flex!important;gap:8px!important;align-items:center!important;font-size:15px!important;font-weight:700!important}
+.lux-hero-ico{background:#2e9e6b!important;width:28px!important;height:28px!important;border-radius:8px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:14px!important}
+.lux-hero-num{font-size:56px!important;font-weight:900!important;line-height:1.1!important;margin:8px 0 4px!important}
+.lux-hero-sub{font-size:13px!important;color:#bfe3c8!important}
+.lux-two-ref{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:14px!important}
+.lux-mini-ref{background:#fff!important;border-radius:12px!important;padding:10px!important;display:flex!important;gap:8px!important;align-items:center!important;cursor:pointer!important}
+.lux-mini-ico{width:32px!important;height:32px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;flex-shrink:0!important}
+.lux-mini-ref b{font-size:14px!important;color:#0b4048!important;display:block!important}
+.lux-mini-ref small{font-size:11px!important;color:#666!important}
+.lux-sec-label{text-align:right!important;font-weight:800!important;color:#0b4048!important;margin:16px 0 10px!important;font-size:15px!important}
+.lux-quick{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+.lux-q{text-align:center!important;cursor:pointer!important}
+.lux-q span{width:48px!important;height:48px!important;border-radius:50%!important;background:#0f8a7a!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:20px!important;margin:0 auto 6px!important}
+.lux-q small{font-size:11px!important;color:#333!important;font-weight:700!important}
+.lux-toprec{background:#fdf6ec!important;border-radius:16px!important;padding:12px!important;display:flex!important;gap:12px!important;align-items:center!important;cursor:pointer!important}
+.lux-toprec-img{width:110px!important;height:80px!important;border-radius:12px!important;background:#f3e8d6!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:44px!important;flex-shrink:0!important;overflow:hidden!important}
+.lux-toprec-txt{text-align:right!important;flex:1!important}
+.lux-toprec-txt b{font-size:18px!important;color:#0b4048!important;display:block!important}
+.lux-toprec-txt small{font-size:12px!important;color:#666!important}
+.lux-low{background:#fff!important;border:1px solid #eef2f1!important;border-radius:16px!important;padding:12px!important;display:flex!important;gap:10px!important;align-items:center!important;justify-content:space-between!important;margin-bottom:10px!important;box-shadow:0 4px 14px rgba(11,64,72,.06)!important}
+.lux-low b{font-size:14px!important;color:#0b4048!important;display:block!important;text-align:right!important}
+.lux-low small{font-size:11px!important;color:#666!important;display:block!important;text-align:right!important}
+.lux-low button{flex-shrink:0!important;border:1.5px solid #0f8a7a!important;background:#fff!important;color:#0f8a7a!important;border-radius:999px!important;padding:7px 12px!important;font-size:12px!important;font-weight:800!important}
+.lux-all{display:flex!important;gap:8px!important;flex-wrap:wrap!important;justify-content:center!important;margin:10px 0!important}
+.lux-all span{background:#fff!important;border:1px solid #e2ebe9!important;border-radius:999px!important;padding:6px 12px!important;font-size:12px!important;font-weight:700!important;color:#0b4048!important;cursor:pointer!important}
+.lux-foot{text-align:center!important;color:#7a8f8d!important;font-size:11px!important;margin:10px 0!important}
+/* Bottom bar - same as reference: floating white pill, 5 items, + in middle */
+nav{position:fixed!important;bottom:14px!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 28px)!important;max-width:600px!important;background:#fff!important;border-radius:24px!important;box-shadow:0 12px 30px rgba(11,64,72,.18)!important;border:1px solid #eef2f1!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))!important;display:flex!important;gap:4px!important;align-items:flex-end!important;justify-content:space-between!important;overflow:visible!important;z-index:30!important}
+nav button{flex:1!important;min-width:0!important;border:0!important;background:transparent!important;color:#7a8f8d!important;font-size:11px!important;font-weight:700!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;padding:4px 2px!important;border-radius:12px!important}
+nav button.on{color:#0b4048!important}
+nav button.on .nav-ico{color:#0b4048!important}
+.nav-ico{font-size:22px!important;line-height:1!important}
+nav button.nav-plus{flex:0 0 56px!important;width:56px!important;height:56px!important;border-radius:50%!important;background:#0f8a7a!important;color:#fff!important;font-size:30px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-top:-28px!important;box-shadow:0 8px 20px rgba(15,138,122,.35)!important;padding:0!important}
+nav button.nav-plus span{font-size:30px!important;line-height:1!important}
 </style>
 </head><body><main>
 <div id="pro-header"><div class="top"><img src="icon-512.png" alt="Hanoura"><div><h1>Hanoura Kitchen Pro</h1><p>إدارة المطبخ • الكوست • المخزون • التقارير</p></div></div><div id="pro-badge">✦ نسخة <b>PROO3</b> — واجهة أسرع وأوضح</div></div>
@@ -539,7 +582,7 @@ function checkProo3(){
   try{ draw(); }catch(_){}
 }
 
-function draw(){document.querySelector('nav').innerHTML=T.map((t,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};draw()">${t}</button>`).join('');document.getElementById('v').innerHTML=V[tab]();if(role=='chef'&&tab==0){document.getElementById('v').innerHTML+='<details style="background:#f8fbfb;border:1px solid #e2ebe9;border-radius:14px;padding:10px 12px;margin:12px 0"><summary style="font-weight:800;color:#0b4048;cursor:pointer">🔍 فحص الأقسام — للشيف</summary><button onclick="checkProo3()" style="margin-top:8px;padding:9px 16px;border-radius:12px;border:0;background:#0b4048;color:#fff;font-weight:800">تشغيل الفحص</button><div id="proo3-check"></div></details>';}live()}
+function draw(){document.querySelector('nav').innerHTML=`<button class="${tab==0?'on':''}" onclick="tab=0;draw()"><span class="nav-ico">🏠</span><span>${LANG2=='en'?'Home':'الرئيسية'}</span></button><button class="${tab==7?'on':''}" onclick="tab=7;draw()"><span class="nav-ico">📊</span><span>${LANG2=='en'?'Analytics':'التحليلات'}</span></button><button class="nav-plus" onclick="tab=1;draw()" aria-label="Add"><span>+</span></button><button class="${tab==2?'on':''}" onclick="tab=2;draw()"><span class="nav-ico">📦</span><span>${LANG2=='en'?'Stock':'المخزون'}</span></button><button onclick="openSettings()"><span class="nav-ico">👤</span><span>${LANG2=='en'?'Account':'الحساب'}</span></button>`;document.getElementById('v').innerHTML=V[tab]();if(role=='chef'&&tab==0){document.getElementById('v').innerHTML+='<details style="background:#f8fbfb;border:1px solid #e2ebe9;border-radius:14px;padding:10px 12px;margin:12px 0"><summary style="font-weight:800;color:#0b4048;cursor:pointer">🔍 فحص الأقسام — للشيف</summary><button onclick="checkProo3()" style="margin-top:8px;padding:9px 16px;border-radius:12px;border:0;background:#0b4048;color:#fff;font-weight:800">تشغيل الفحص</button><div id="proo3-check"></div></details>';}live()}
 
 // ضع هنا بيانات مشروعك من إعدادات Supabase (المفتاح العام فقط)
 const URL_='https://auudemajpdbbeykzuobd.supabase.co',KEY_='sb_publishable_1eoz514pjrJybFp433wUAw_A3_1jG1p';
@@ -773,33 +816,22 @@ if(!k){k=document.createElement('div');k.id='kname';k.style.cssText='text-align:
 // ===== PROO3 FINAL - Luxury Home + Settings (restaurant name + currency + language) =====
 let REST_NAME=(()=>{try{return localStorage.getItem('hanoura_restaurant')||''}catch(e){return ''}})();
 let LANG2=(()=>{try{return localStorage.getItem('lang')||LANG||'ar'}catch(e){return 'ar'}})();
-function luxHome(){
-  const recs=D.rec.filter(r=>!r.sub && r.ing.length);
-  const avg=recs.length? recs.reduce((s,r)=>s+pct(r),0)/recs.length : 0;
-  const lows=low();
-  const tasksLeft=D.tasks.filter(t=>!t.d).length;
-  const top=topRec().slice(0,3);
-  const today=new Date().toLocaleDateString(LANG2=='en'?'en':'ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const restName=REST_NAME|| (LANG2=='en'?'Your Restaurant':'اسم المطعم');
-  return `<div class="lux-page" style="display:block!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important;box-sizing:border-box!important">
-  <div class="lux-top">
-    <button class="lux-gear" onclick="openSettings()" aria-label="Settings">⚙️</button>
-    <div class="lux-logo-wrap"><img src="icon-512.png" alt="Hanoura" style="width:170px;height:auto;border-radius:22px"></div><div style="text-align:center;font-size:13px;color:#547178">${today}</div>
-  
-  <div class="lux-rest"><small>${LANG2=='en'?'RESTAURANT':'مطعم الزبون'}</small><b>${e(restName)}</b><div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap"><span style="background:#fff;border:1px solid #e6c98a;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#0b4048">📅 ${today}</span><span style="background:#e6c98a;color:#0b4048;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800">💱 ${CUR}</span></div></div>
-  <div class="lux-hero"><small>${LANG2=='en'?"Today's Food Cost":'تكلفة الطعام اليوم'}</small><div class="big-num">${avg?avg.toFixed(1)+'%':'—'}</div><div><span style="background:#2e9e6b;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800">${avg<=30?'✅ '+(LANG2=='en'?'Good':'جيد'):'❌ '+(LANG2=='en'?'Over target':'فوق الهدف')}</span> <span style="font-size:13px"> ${LANG2=='en'?'Target 30%':'الهدف 30%'}</span></div><div class="bar"><i style="width:${Math.min(avg/30*100,100)}%"></i></div><small>${LANG2=='en'?'Performance within target':'أداء جيد ضمن الهدف المستهدف'}</small></div>
-  <div class="lux-two"><div class="lux-mini"><small>📋 ${LANG2=='en'?'Tasks left':'المهام'}</small><b>${tasksLeft}</b><small>${LANG2=='en'?'Remaining':'متبقية'}</small></div><div class="lux-mini"><small>⚠️ ${LANG2=='en'?'Low stock':'المخزون المنخفض'}</small><b style="color:#c0392b">${lows.length}</b><small>${LANG2=='en'?'Items':'عناصر'}</small></div></div>
-  <div style="font-weight:800;color:#0b4048;margin:10px 0 4px">${LANG2=='en'?'Quick Actions':'الإجراءات السريعة'}</div>
-  <div class="lux-actions">
-    <div class="lux-act" onclick="tab=1;draw()"><span>📖</span><small>${LANG2=='en'?'Recipes':'الوصفات'}</small></div>
-    <div class="lux-act" onclick="tab=2;draw()"><span>📦</span><small>${LANG2=='en'?'Inventory':'المخزون'}</small></div>
-    <div class="lux-act" onclick="tab=3;draw()"><span>🛒</span><small>${LANG2=='en'?'Shopping':'التسوق'}</small></div>
-    <div class="lux-act" onclick="tab=7;draw()"><span>📊</span><small>${LANG2=='en'?'Reports':'التقارير'}</small></div>
+function luxHome(){   const recs=D.rec.filter(r=>!r.sub && r.ing.length);   const avg=recs.length? recs.reduce((s,r)=>s+pct(r),0)/recs.length : 0;   const lows=low();   const tasksLeft=D.tasks.filter(t=>!t.d).length;   const top=topRec().slice(0,1);   const today=new Date().toLocaleDateString(LANG2=='en'?'en':'ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});   const restName=REST_NAME|| (LANG2=='en'?'Your Restaurant':'مطعم النور');   const topName=top.length?top[0].n:(LANG2=='en'?'Kabsa':'كبسة');   const topRate=top.length&&top[0].rate?top[0].rate:'4';   return `<div class="lux-page">
+  <div class="lux-top-ref"><button class="lux-gear-ref" onclick="openSettings()" aria-label="Settings">⚙️</button><div class="lux-logo-ref"><img src="icon-512.png" alt="Hanoura Kitchen Pro"></div></div>
+  <div class="lux-white">
+    <div class="lux-rest-ref"><b>${e(restName)}</b><div class="lux-date-row"><span class="lux-myr">${CUR}</span><span class="lux-date">📅 ${today}</span></div></div>
+    <div class="lux-hero-ref"><div class="lux-hero-label"><span class="lux-hero-ico">📈</span><span>${LANG2=='en'?'Food Cost Ratio':'نسبة تكلفة الطعام'}</span></div><div class="lux-hero-num">${avg?avg.toFixed(1)+'%':'—'}</div><div class="lux-hero-sub">${avg<=30?'↓ '+(LANG2=='en'?'Within target 30% • Good':'الهدف 30% • أداء جيد'):'↑ '+(LANG2=='en'?'Over target 30%':'فوق الهدف 30%')}</div>
+      <div class="lux-two-ref"><div class="lux-mini-ref" onclick="tab=2;draw()"><div class="lux-mini-ico" style="background:#fff3d6">❗</div><div><b>${LANG2=='en'?'Low Stock':'نقص المخزون'}</b><small>${lows.length} ${LANG2=='en'?'items need order':'عناصر بحاجة'}</small></div></div><div class="lux-mini-ref" onclick="tab=5;draw()"><div class="lux-mini-ico" style="background:#e6f4ef">☰</div><div><b>${LANG2=='en'?'Tasks':'المهام'}</b><small>${tasksLeft} ${LANG2=='en'?'pending tasks':'مهام قيد التنفيذ'}</small></div></div></div>
+    </div>
+    <div class="lux-sec-label">${LANG2=='en'?'Quick Actions':'الإجراءات السريعة'}</div>
+    <div class="lux-quick"><div class="lux-q" onclick="tab=3;draw()"><span>🛒</span><small>${LANG2=='en'?'Orders':'الطلبات'}</small></div><div class="lux-q" onclick="tab=7;draw()"><span>📊</span><small>${LANG2=='en'?'Reports':'التقارير'}</small></div><div class="lux-q" onclick="tab=2;draw()"><span>📦</span><small>${LANG2=='en'?'Stock':'المخزون'}</small></div><div class="lux-q" onclick="tab=3;draw()"><span>+</span><small>${LANG2=='en'?'Add Invoice':'إضافة فاتورة'}</small></div></div>
+    <div class="lux-sec-label">${LANG2=='en'?'Top Recipes':'أفضل الوصفات'}</div>
+    <div class="lux-toprec" onclick="tab=1;draw()"><div class="lux-toprec-img">🍛</div><div class="lux-toprec-txt"><b>${e(topName)}</b><small>${LANG2=='en'?'Rating':'التقييم'} ${topRate} • ${LANG2=='en'?'Ordered this week':'طلب هذا الأسبوع'} →</small></div></div>
   </div>
-  <div class="lux-card"><h3>${LANG2=='en'?'Top Recipes by Cost':'أفضل الوصفات'}</h3>${top.length? top.map(([r,i])=>{const p=pct(r);return `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef2f1"><b style="flex:1">${e(r.n)}</b><span style="width:80px;height:8px;background:#eef2f1;border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(p,100)}%;background:${p<=30?'#2e9e6b':'#c0392b'}"></i></span><b style="width:52px;text-align:end">${p.toFixed(1)}٪</b><button onclick="sel=${i};tab=1;draw()" style="padding:6px 10px;border:0;border-radius:10px;background:#0b4048;color:#fff;font-weight:800">${LANG2=='en'?'Open':'فتح'}</button></div>`}).join(''):'<div style="color:#547178">أضف وصفة من تبويب الوصفات</div>'}</div>
-  <div class="lux-card"><h3>⚠️ ${LANG2=='en'?'Low Stock':'مخزون منخفض'}</h3>${lows.length? lows.slice(0,5).map(s=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef2f1"><b style="flex:1">${e(s.n)}</b><span style="font-size:12px;color:#c0392b">${LANG2=='en'?'Left':'المتبقي'} ${+s.q.toFixed(2)} ${e(s.u)} • ${LANG2=='en'?'Min':'الحد'} ${s.min}</span><button onclick="A.need(${D.stock.indexOf(s)});draw()" style="padding:6px 10px;border:0;border-radius:10px;background:#c9a86a;color:#0b4048;font-weight:800">${LANG2=='en'?'Order':'طلب'}</button></div>`).join(''):'<div style="color:#2e9e6b">✅ لا يوجد نقص - المخزون جيد</div>'}</div>
-  <div style="text-align:center;color:#7a8f8d;font-size:12px;margin:10px 0">Hanoura Kitchen Pro • ${LANG2=='en'?'Restaurant name is for the buying restaurant - Hanoura brand stays':'اسم المطعم لمطعم الزبون - علامة هنورة تبقى'}</div>
-  </div>`;}
+  ${lows.slice(0,2).map(s=>`<div class="lux-low"><div><b>${LANG2=='en'?'Low stock':'مخزون منخفض'}: ${e(s.n)}</b><small>${LANG2=='en'?'Remaining':'الكمية المتبقية'}: ${s.q.toFixed(1)} ${e(s.u)} • ${LANG2=='en'?'Below min':'أقل من الحد'}</small></div><button onclick="A.need(${D.stock.indexOf(s)});draw()">${LANG2=='en'?'Reorder':'إعادة طلب'}</button></div>`).join('')}
+  <div class="lux-all"><span onclick="tab=3;draw()">${LANG2=='en'?'Purchases':'المشتريات'}</span><span onclick="tab=4;draw()">${LANG2=='en'?'Team':'الفريق'}</span><span onclick="tab=6;draw()">${LANG2=='en'?'Hygiene':'النظافة'}</span><span onclick="tab=8;draw()">Excel</span></div>
+  <div class="lux-foot">Hanoura Kitchen Pro • ${LANG2=='en'?'Restaurant name is for the buying restaurant':'اسم المطعم لمطعم الزبون - علامة هنورة تبقى'}</div>
+</div>`;} 
 function openSettings(){
   let el=document.getElementById('settingsOverlay');
   if(!el){
@@ -809,7 +841,7 @@ function openSettings(){
     el.innerHTML=`<div class="settings-sheet">
       <div style="display:flex;justify-content:space-between;align-items:center"><h2>⚙️ ${LANG2=='en'?'Settings':'الإعدادات'}</h2><button onclick="closeSettings()" style="border:0;background:#eef2f1;border-radius:10px;padding:8px 12px;font-weight:800">✕</button></div>
       <div style="text-align:center;margin:8px 0"><img src="icon-512.png" style="width:64px;height:64px;border-radius:16px;background:#fff;padding:4px;box-shadow:0 6px 16px rgba(0,0,0,.15)"><div style="font-weight:800;color:#0b4048;margin-top:6px">Hanoura Kitchen Pro</div><div style="font-size:12px;color:#7a8f8d">شعار هنورة يبقى واضح وبارز دائماً</div></div>
-      <div class="set-row"><label>🍽️ ${LANG2=='en'?'Restaurant name (buying restaurant)':'اسم المطعم (مطعم الزبون)'}</label><input id="setRest" value="${e(REST_NAME)}" placeholder="${LANG2=='en'?'e.g. Your Restaurant':'مثال: مطعم النور'}"></div>
+      <div class="set-row"><label>🍽️ ${LANG2=='en'?'Restaurant name (buying restaurant)':'اسم المطعم (مطعم الزبون)'}</label><input id="setRest" value="${e(REST_NAME)}" placeholder="${LANG2=='en'?'e.g. Al Noor Restaurant':'مثال: مطعم النور'}"></div>
       <div class="set-row"><label>💱 ${LANG2=='en'?'Currency - Change currency':'العملة - تغيير العملة'}</label><select id="setCur">${['MYR','SAR','AED','USD','EUR','KWD','QAR','JOD','EGP','TRY'].map(c=>`<option value="${c}" ${c==CUR?'selected':''}>${c}</option>`).join('')}</select></div>
       <div class="set-row"><label>🌐 ${LANG2=='en'?'Language - Change language':'اللغة - تغيير اللغة'}</label><select id="setLang"><option value="ar" ${LANG2=='ar'?'selected':''}>العربية - Arabic</option><option value="en" ${LANG2=='en'?'selected':''}>English - الإنجليزية</option></select></div>
       <div class="set-row"><label>🎯 ${LANG2=='en'?'Food Cost Target %':'هدف الكوست ٪'}</label><input id="setTarget" type="number" value="30" min="1" max="100"></div>
@@ -865,33 +897,4 @@ try{
   document.addEventListener('DOMContentLoaded', forceVertical);
   setInterval(forceVertical, 800);
 })();
-</script>
-<style>
-/* ===== PROO3 CLEAN PROFESSIONAL - one logo, one header, vertical, elegant ===== */
-#pro-header{display:block!important}
-#pro-header .top img{width:56px!important;height:56px!important;border-radius:14px!important}
-#logo{display:none!important}
-main > h1{display:none!important}
-.lux-logo-wrap{display:none!important}
-.lux-top{display:flex!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;margin:4px 0 2px!important}
-.lux-gear{margin-inline-start:auto!important}
-/* watermark stays - subtle, one logo */
-body::before{display:block!important;content:""!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:url(icon-512.png) center 38%/min(78vmin,460px) no-repeat!important;opacity:.06!important}
-body::after{height:4px!important;inset:auto!important;top:0!important;left:0!important;right:0!important;background:linear-gradient(90deg,#0b4048,#35a886,#c9a86a,#0b4048)!important}
-/* restaurant card - elegant, compact */
-.lux-rest{padding:14px 16px!important;text-align:center!important}
-.lux-rest small{font-size:12px!important}
-.lux-rest b{font-size:26px!important;display:block!important;margin:4px 0 10px!important}
-.lux-rest > div{display:flex!important;gap:8px!important;justify-content:center!important;flex-wrap:wrap!important}
-.lux-rest > div span{flex:0 0 auto!important;width:auto!important}
-.lux-hero{padding:16px!important;text-align:center!important}
-.lux-hero .big-num{font-size:48px!important}
-
-/* ===== Bottom bar - tidy, elegant, smooth, no complexity ===== */
-nav{position:fixed!important;bottom:12px!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 24px)!important;max-width:640px!important;background:rgba(255,255,255,.96)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;border:1px solid #e2ebe9!important;border-radius:22px!important;box-shadow:0 12px 28px rgba(11,64,72,.16)!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))!important;display:flex!important;gap:3px!important;overflow-x:auto!important;scrollbar-width:none!important;-ms-overflow-style:none!important;scroll-behavior:smooth!important;z-index:20!important}
-nav::-webkit-scrollbar{display:none!important}
-nav button{flex:0 0 auto!important;min-width:62px!important;border:0!important;background:transparent!important;color:#5d6f74!important;font-size:11px!important;font-weight:700!important;line-height:1.3!important;padding:6px 8px!important;border-radius:14px!important;white-space:nowrap!important;transition:background .2s ease,color .2s ease!important}
-nav button.on{background:#0b4048!important;color:#fff!important;box-shadow:0 5px 14px rgba(11,64,72,.25)!important}
-main{padding-bottom:110px!important}
-</style>
-</body></html>
+</script></body></html>
