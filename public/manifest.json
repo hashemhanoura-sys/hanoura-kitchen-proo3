@@ -1,0 +1,1 @@
+{"name": "Hanoura Kitchen Pro", "short_name": "Hanoura", "start_url": "./index.html", "display": "standalone", "background_color": "#ffffff", "theme_color": "#0b4048", "icons": [{"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
