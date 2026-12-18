@@ -195,6 +195,8 @@ body.purchasing-role .bottom-nav,body.purchasing-role .gear,body.purchasing-role
 .yield-deduct-row span{font-size:12px;color:var(--muted);line-height:1.7;display:block;margin-top:4px}
 @media(max-width:420px){.yield-grid3{gap:6px}.yield-mini b{font-size:16px}.yield-factor b{font-size:22px}}
 
+.spoil-filter.active{background:var(--green);color:#fff}
+.spoil-badge{background:#FDECEC;color:#B42318;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:900;white-space:nowrap}
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -675,6 +677,51 @@ body.purchasing-role .bottom-nav,body.purchasing-role .gear,body.purchasing-role
 <button class="btn-outline" style="width:100%;margin-top:8px" type="button" onclick="clearTodayLog()">🗑️ مسح تقرير اليوم</button>
 </div>
 <div id="repList" style="margin-top:12px"></div>
+<div id="spoilageSection" style="margin-top:16px;background:#FFF5F5;border:1px solid #F0C9C9;padding:12px;border-radius:12px">
+<b style="font-size:15px">🗑️ سجل التالف - مواد وطبخات خربت</b>
+<p style="font-size:12px;color:#7a8f8d;margin:6px 0;line-height:1.7">سجّل المادة أو الطبخة اللي خربت بعد يوم أو يومين أو أكثر. المادة تُخصم من المخزون، وخسارة الطبخة تُحسب من كوست الطبق.</p>
+<label class="label" for="spoilType">نوع التالف</label>
+<select id="spoilType" class="input" onchange="onSpoilageTypeChange()">
+<option value="material">🥩 مادة من المخزون</option>
+<option value="dish">🍳 طبخة جاهزة</option>
+<option value="other">🥣 تحضير / صنف آخر</option>
+</select>
+<label class="label" for="spoilItem">المادة أو الطبخة</label>
+<select id="spoilItem" class="input" onchange="onSpoilageItemChange()"></select>
+<input class="input" id="spoilNameFree" placeholder="اكتب اسم التحضير أو الصنف... مثال: صوص ثوم محضّر" style="display:none" oninput="updateSpoilageCostHint()">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div><span class="label">الكمية التالفة</span><input class="input" id="spoilQty" type="number" min="0" step="0.1" placeholder="مثال: 2" oninput="updateSpoilageCostHint()"></div>
+<div><span class="label">الوحدة</span><select id="spoilUnit" class="input" onchange="updateSpoilageCostHint()"><option>كغ</option><option>غ</option><option>لتر</option><option>مل</option><option>طبق</option><option>حبة</option><option>قطعة</option><option>علبة</option><option>كيس</option></select></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div><span class="label">تاريخ التحضير أو الشراء</span><input class="input" id="spoilPrepDate" type="date"></div>
+<div><span class="label">تاريخ اكتشاف التلف</span><input class="input" id="spoilDate" type="date"></div>
+</div>
+<label class="label" for="spoilReason">سبب التلف</label>
+<select id="spoilReason" class="input">
+<option>خربت بعد التخزين</option>
+<option>انتهت الصلاحية</option>
+<option>تحضير زائد عن الحاجة</option>
+<option>ضعف أو انقطاع التبريد</option>
+<option>رائحة أو تلوث</option>
+<option>سبب آخر</option>
+</select>
+<span class="label">قيمة الخسارة (اتركها فارغة للحساب التلقائي)</span>
+<input class="input" id="spoilCost" type="number" min="0" step="0.01" placeholder="تلقائياً" oninput="updateSpoilageCostHint()">
+<p id="spoilCostHint" style="font-size:12px;color:var(--green);font-weight:800;line-height:1.7;margin:0 0 8px"></p>
+<label id="spoilDeductRow" style="display:flex;gap:8px;align-items:center;font-size:13px;font-weight:800;margin:8px 0"><input id="spoilDeduct" type="checkbox" checked style="width:20px;height:20px"> خصم الكمية التالفة من المخزون</label>
+<input class="input" id="spoilNote" placeholder="ملاحظة (اختياري)... مثال: كانت بالثلاجة من يومين">
+<button type="button" onclick="addSpoilage()" style="width:100%;background:linear-gradient(135deg,#B42318,#D92D20);color:#fff;padding:14px;border-radius:12px;font-weight:900;font-size:15px;border:0">🗑️ تسجيل التالف</button>
+<div id="spoilSummary" style="margin-top:12px;font-size:13px;line-height:1.9;font-weight:800"></div>
+<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+<button class="btn-outline spoil-filter" data-filter="all" type="button" onclick="setSpoilageFilter('all')">الكل</button>
+<button class="btn-outline spoil-filter" data-filter="material" type="button" onclick="setSpoilageFilter('material')">المواد</button>
+<button class="btn-outline spoil-filter" data-filter="dish" type="button" onclick="setSpoilageFilter('dish')">الطبخات</button>
+<button class="btn-outline spoil-filter" data-filter="other" type="button" onclick="setSpoilageFilter('other')">التحضيرات</button>
+</div>
+<div id="spoilList" style="margin-top:10px"></div>
+<button class="btn-outline" style="width:100%;margin-top:10px" type="button" onclick="exportExcel('spoilage')">📤 تصدير سجل التالف Excel</button>
+</div>
 <button class="btn-gold" style="width:100%;margin-top:12px" type="button" onclick="exportExcel('all')">📤 تصدير التقرير Excel</button></div>
 
 <div class="toast" id="toast"></div>
@@ -1105,10 +1152,10 @@ function translateAll(){var w=document.createTreeWalker(document.body,4),n;while
 ['placeholder','title'].forEach(function(a){document.querySelectorAll('['+a+']').forEach(function(e){swap(e,a,function(){return e.getAttribute(a);},function(v){e.setAttribute(a,v);});});});}
 new MutationObserver(translateAll).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 var CURRENT_COST_ID=null;
-var COOKED_LOG=[]; var WASTE_LOG=[]; var COOKING_MAPPING={}; var COOKING_DRAFTS=[]; var COOKING_BASIS='raw'; var COOKING_DRAFT_ID=null; var COOKING_LAST_RECIPE_KEY=null;
-function loadLogs(){try{COOKED_LOG=hkSanitizeLog(JSON.parse(localStorage.getItem('hk_cooked')||'[]'));}catch(e){COOKED_LOG=[];}try{WASTE_LOG=hkSanitizeLog(JSON.parse(localStorage.getItem('hk_waste')||'[]'));}catch(e){WASTE_LOG=[];}try{COOKING_DRAFTS=hkSanitizeLog(JSON.parse(localStorage.getItem('hk_cooking_drafts')||'[]'),true);}catch(e){COOKING_DRAFTS=[];}}
+var COOKED_LOG=[]; var WASTE_LOG=[]; var SPOILAGE_LOG=[]; var SPOILAGE_FILTER='all'; var COOKING_MAPPING={}; var COOKING_DRAFTS=[]; var COOKING_BASIS='raw'; var COOKING_DRAFT_ID=null; var COOKING_LAST_RECIPE_KEY=null;
+function loadLogs(){try{COOKED_LOG=hkSanitizeLog(JSON.parse(localStorage.getItem('hk_cooked')||'[]'));}catch(e){COOKED_LOG=[];}try{WASTE_LOG=hkSanitizeLog(JSON.parse(localStorage.getItem('hk_waste')||'[]'));}catch(e){WASTE_LOG=[];}try{COOKING_DRAFTS=hkSanitizeLog(JSON.parse(localStorage.getItem('hk_cooking_drafts')||'[]'),true);}catch(e){COOKING_DRAFTS=[];}try{SPOILAGE_LOG=hkSanitizeLog(JSON.parse(localStorage.getItem('hk_spoilage')||'[]'));}catch(e){SPOILAGE_LOG=[];}}
 function saveCookingDrafts(){try{localStorage.setItem('hk_cooking_drafts',JSON.stringify(COOKING_DRAFTS));}catch(e){showToast('تعذر حفظ قيد الطبخ على هذا الجهاز');}}
-function saveLogs(){ try{ localStorage.setItem('hk_cooked',JSON.stringify(COOKED_LOG)); localStorage.setItem('hk_waste',JSON.stringify(WASTE_LOG)); }catch(e){} }
+function saveLogs(){ try{ localStorage.setItem('hk_cooked',JSON.stringify(COOKED_LOG)); localStorage.setItem('hk_waste',JSON.stringify(WASTE_LOG)); localStorage.setItem('hk_spoilage',JSON.stringify(SPOILAGE_LOG)); }catch(e){} }
 function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 function recipePreset(r){
   var dishes=parseFloat(r&&r.dishes)||4;
@@ -1736,10 +1783,227 @@ function clearTodayLog(){
   saveStock();saveLogs();renderReports();renderAll();renderCookingSection();
   showToast('تم مسح تقرير اليوم واسترجاع المخزون');
 }
+
+function spoilPad(n){return (n<10?'0':'')+n;}
+function spoilDateKey(d){d=d||new Date();return d.getFullYear()+'-'+spoilPad(d.getMonth()+1)+'-'+spoilPad(d.getDate());}
+function parseSpoilDate(v){if(!v){return null;}var p=String(v).split('-');if(p.length!==3){return null;}var d=new Date(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10));return isNaN(d.getTime())?null:d;}
+function spoilIsToday(x){var d=parseSpoilDate(x&&x.date);var t=new Date();return !!d&&d.getFullYear()===t.getFullYear()&&d.getMonth()===t.getMonth()&&d.getDate()===t.getDate();}
+function spoilAgeDays(x){var a=parseSpoilDate(x&&x.prepDate),b=parseSpoilDate(x&&x.date);if(!a||!b){return null;}return Math.round((b-a)/86400000);}
+function spoilAgeText(x){var days=spoilAgeDays(x);if(days===null){return '';}if(days<=0){return 'بنفس اليوم';}if(days===1){return 'بعد يوم واحد';}if(days===2){return 'بعد يومين';}return 'بعد '+days+' أيام';}
+function spoilTypeLabel(t){return t==='dish'?'طبخة جاهزة':(t==='other'?'تحضير / صنف آخر':'مادة من المخزون');}
+function spoilUnitBase(unit){unit=String(unit||'').trim();if(unit==='كغ'||unit==='kg'){return {family:'weight',factor:1};}if(unit==='غ'||unit==='g'||unit==='غرام'){return {family:'weight',factor:0.001};}if(unit==='لتر'||unit==='L'){return {family:'volume',factor:1};}if(unit==='مل'||unit==='ml'){return {family:'volume',factor:0.001};}return {family:unit,factor:1};}
+function convertSpoilQty(qty,from,to){if(from===to){return qty;}var a=spoilUnitBase(from),b=spoilUnitBase(to);if(a.family!==b.family){return null;}return qty*a.factor/b.factor;}
+function selectedSpoilageRecipe(){var sel=document.getElementById('spoilItem');if(!sel){return null;}for(var i=0;i<RECIPES.length;i++){if(String(RECIPES[i].id)===String(sel.value)){return RECIPES[i];}}return null;}
+function selectedSpoilageMaterial(){var sel=document.getElementById('spoilItem');if(!sel){return null;}for(var i=0;i<INV.length;i++){if(INV[i].name===sel.value){return INV[i];}}return null;}
+function setSpoilUnit(u){var sel=document.getElementById('spoilUnit');if(!sel||!u){return;}for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===u){sel.value=u;return;}}var o=document.createElement('option');o.textContent=u;o.value=u;sel.appendChild(o);sel.value=u;}
+function populateSpoilageItems(){
+  var typeEl=document.getElementById('spoilType'),sel=document.getElementById('spoilItem'),free=document.getElementById('spoilNameFree'),row=document.getElementById('spoilDeductRow');
+  if(!typeEl||!sel){return;}
+  var type=typeEl.value,keep=sel.value,h='';
+  if(type==='material'){
+    INV.forEach(function(x){h+='<option value="'+esc(x.name)+'">'+materialIcon(x.name,materialCategory(x))+' '+esc(x.name)+' - الموجود '+formatScaleNumber(x.qty)+' '+esc(x.unit)+'</option>';});
+    if(!INV.length){h='<option value="">لا توجد مواد بالمخزون</option>';}
+  }else if(type==='dish'){
+    RECIPES.forEach(function(r){h+='<option value="'+r.id+'">'+esc(r.emoji||'🍳')+' '+esc(r.name)+' - كوست الطبق '+fmt(dishCost(r))+'</option>';});
+    if(!RECIPES.length){h='<option value="">لا توجد وصفات</option>';}
+  }
+  sel.innerHTML=h;
+  if(keep){sel.value=keep;}
+  if(sel.selectedIndex<0&&sel.options.length){sel.selectedIndex=0;}
+  sel.style.display=type==='other'?'none':'';
+  if(free){free.style.display=type==='other'?'':'none';}
+  if(row){row.style.display=type==='material'?'flex':'none';}
+}
+function onSpoilageTypeChange(){
+  populateSpoilageItems();
+  var type=document.getElementById('spoilType').value;
+  if(type==='dish'){setSpoilUnit('طبق');}
+  else if(type==='material'){var item=selectedSpoilageMaterial();if(item){setSpoilUnit(item.unit);}}
+  else{setSpoilUnit('كغ');}
+  updateSpoilageCostHint();
+}
+function onSpoilageItemChange(){
+  var type=document.getElementById('spoilType').value;
+  if(type==='material'){var item=selectedSpoilageMaterial();if(item){setSpoilUnit(item.unit);}}
+  updateSpoilageCostHint();
+}
+function estimateSpoilageCost(){
+  var typeEl=document.getElementById('spoilType'),qtyEl=document.getElementById('spoilQty'),unitEl=document.getElementById('spoilUnit');
+  if(!typeEl||!qtyEl||!unitEl){return {cost:0,note:''};}
+  var type=typeEl.value,qty=parseFloat(qtyEl.value)||0,unit=unitEl.value;
+  if(qty<=0){return {cost:0,note:'اكتب الكمية التالفة وستُحسب الخسارة تلقائياً إذا أمكن.'};}
+  if(type==='dish'){
+    var r=selectedSpoilageRecipe();
+    if(!r){return {cost:0,note:'اختر الطبخة أولاً.'};}
+    var dishes=null;
+    if(unit==='طبق'){dishes=qty;}
+    else{var kg=convertSpoilQty(qty,unit,'كغ');if(kg!==null){dishes=kg/recipePreset(r).dishKg;}}
+    if(dishes===null){return {cost:0,note:'اختر وحدة طبق أو كغ لحساب خسارة الطبخة تلقائياً، أو اكتب الخسارة يدوياً.'};}
+    return {cost:dishes*dishCost(r),note:'الخسارة المحسوبة من كوست الطبق: '+formatScaleNumber(dishes)+' طبق × '+fmt(dishCost(r))};
+  }
+  if(type==='material'){
+    var item=selectedSpoilageMaterial();
+    if(!item){return {cost:0,note:'اختر المادة أولاً.'};}
+    var target=normalizeDailyText(item.name),found=null;
+    for(var pass=0;pass<2&&!found;pass++){
+      for(var i=0;i<RECIPES.length&&!found;i++){
+        var ings=RECIPES[i].ingredients||[];
+        for(var j=0;j<ings.length;j++){
+          var ingName=normalizeDailyText(ings[j].name);
+          var match=pass===0?(ingName===target):(ingName.indexOf(target)>-1||target.indexOf(ingName)>-1);
+          if(!match){continue;}
+          var parsed=parseRecipeQty(ings[j].qty);
+          if(!parsed.value||parsed.value<=0){continue;}
+          var inIngUnit=convertSpoilQty(qty,unit,parsed.unit);
+          if(inIngUnit===null){continue;}
+          found={cost:(inIngUnit/parsed.value)*realCost(ings[j])};
+          break;
+        }
+      }
+    }
+    if(found){return {cost:found.cost,note:'الخسارة المحسوبة من تكلفة '+item.name+' في الوصفات'};}
+    return {cost:0,note:'ما لقيت سعراً لهذه المادة في الوصفات، اكتب قيمة الخسارة يدوياً إذا بتعرفها.'};
+  }
+  return {cost:0,note:'اكتب قيمة الخسارة يدوياً لهذا الصنف إذا بتعرفها.'};
+}
+function updateSpoilageCostHint(){
+  var hint=document.getElementById('spoilCostHint'),costEl=document.getElementById('spoilCost');
+  if(!hint){return;}
+  var est=estimateSpoilageCost();
+  var text=est.cost>0?(est.note+' = '+fmt(est.cost)):est.note;
+  if(costEl&&costEl.value!==''){text+=' • سيُستخدم المبلغ اللي كتبته يدوياً.';}
+  hint.textContent=text;
+}
+function scrollToSpoilage(){
+  var el=document.getElementById('spoilageSection');
+  if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function setSpoilageFilter(f){SPOILAGE_FILTER=f;renderSpoilage();}
+function renderSpoilage(){
+  var section=document.getElementById('spoilageSection');
+  if(!section){return;}
+  populateSpoilageItems();
+  var dateEl=document.getElementById('spoilDate');
+  if(dateEl&&!dateEl.value){dateEl.value=spoilDateKey();}
+  updateSpoilageCostHint();
+  var now=new Date(),todayCount=0,todayLoss=0,monthLoss=0;
+  SPOILAGE_LOG.forEach(function(x){
+    var d=parseSpoilDate(x.date),c=parseFloat(x.cost)||0;
+    if(spoilIsToday(x)){todayCount++;todayLoss+=c;}
+    if(d&&d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()){monthLoss+=c;}
+  });
+  var sum=document.getElementById('spoilSummary');
+  if(sum){sum.innerHTML='📅 تالف اليوم: '+todayCount+' سجل • الخسارة '+fmt(todayLoss)+'<br>🗓️ خسارة التالف هذا الشهر: '+fmt(monthLoss)+' • كل السجلات: '+SPOILAGE_LOG.length;}
+  var btns=section.querySelectorAll('.spoil-filter');
+  btns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-filter')===SPOILAGE_FILTER);});
+  var list=document.getElementById('spoilList');
+  if(!list){return;}
+  var rows=SPOILAGE_LOG.filter(function(x){return SPOILAGE_FILTER==='all'||x.type===SPOILAGE_FILTER;});
+  rows.sort(function(a,b){var da=parseSpoilDate(a.date),db=parseSpoilDate(b.date);var diff=(db?db.getTime():0)-(da?da.getTime():0);return diff||((parseInt(b.id,10)||0)-(parseInt(a.id,10)||0));});
+  if(!rows.length){
+    list.innerHTML='<div class="card" style="font-size:13px;margin-top:8px">لا يوجد تالف مسجل هنا بعد. إذا خربت مادة أو طبخة بعد يوم أو أكثر، سجّلها من الأعلى وستظهر في هذه القائمة.</div>';
+    return;
+  }
+  var h='';
+  rows.slice(0,60).forEach(function(x){
+    var icon='🗑️';
+    if(x.type==='dish'){
+      icon='🍳';
+      for(var i=0;i<RECIPES.length;i++){if(String(RECIPES[i].id)===String(x.recipeId)){icon=RECIPES[i].emoji||'🍳';break;}}
+    }else{
+      icon=materialIcon(x.name,x.category);
+    }
+    var age=spoilAgeText(x);
+    h+='<div class="card" style="margin-top:8px;padding:12px">'
+      +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>'+icon+' '+esc(x.name)+'</b><span class="spoil-badge">'+spoilTypeLabel(x.type)+'</span></div>'
+      +'<span style="font-size:12px;color:#7a8f8d;display:block;margin-top:5px;line-height:1.8">'
+      +'الكمية التالفة: '+formatScaleNumber(x.qty)+' '+esc(x.unit||'')+' • الخسارة: '+fmt(x.cost)+'<br>'
+      +(x.prepDate?'التحضير/الشراء: '+esc(x.prepDate)+' • ':'')+'اكتشاف التلف: '+esc(x.date)+(age?' ('+age+')':'')+'<br>'
+      +'السبب: '+esc(x.reason||'-')+(x.deducted?' • ✅ خُصمت من المخزون':'')
+      +(x.note?'<br>ملاحظة: '+esc(x.note):'')
+      +'</span>'
+      +'<button class="btn-outline" style="color:#E5484D;margin-top:8px" type="button" onclick="deleteSpoilage('+(parseInt(x.id,10)||0)+')">🗑️ حذف السجل</button>'
+      +'</div>';
+  });
+  list.innerHTML=h;
+}
+function addSpoilage(){
+  if(CURRENT_ROLE!=='admin'){showToast('تسجيل التالف للشيف فقط');return;}
+  var type=document.getElementById('spoilType').value;
+  var qty=parseFloat(document.getElementById('spoilQty').value)||0;
+  var unit=document.getElementById('spoilUnit').value;
+  var prepDate=document.getElementById('spoilPrepDate').value;
+  var spoilDate=document.getElementById('spoilDate').value||spoilDateKey();
+  var reason=document.getElementById('spoilReason').value;
+  var note=document.getElementById('spoilNote').value.trim();
+  var manualCost=document.getElementById('spoilCost').value;
+  var name='',category='أخرى',recipeId=null,item=null;
+  if(type==='material'){
+    item=selectedSpoilageMaterial();
+    if(!item){showToast('اختر المادة التالفة أولاً');return;}
+    name=item.name;category=materialCategory(item);
+  }else if(type==='dish'){
+    var r=selectedSpoilageRecipe();
+    if(!r){showToast('اختر الطبخة التالفة أولاً');return;}
+    name=r.name;category='طبخة جاهزة';recipeId=r.id;
+  }else{
+    name=document.getElementById('spoilNameFree').value.trim();
+    if(!name){showToast('اكتب اسم التحضير أو الصنف التالف');return;}
+    category=detectDailyCategory(name);
+  }
+  if(qty<=0){showToast('اكتب الكمية التالفة');return;}
+  if(prepDate&&parseSpoilDate(prepDate)>parseSpoilDate(spoilDate)){showToast('تاريخ التحضير أو الشراء لا يمكن أن يكون بعد تاريخ اكتشاف التلف');return;}
+  var cost=manualCost!==''?Math.max(0,parseFloat(manualCost)||0):estimateSpoilageCost().cost;
+  cost=Math.round(cost*100)/100;
+  var deducted=false,deductedQty=0,deductedUnit='';
+  if(type==='material'&&document.getElementById('spoilDeduct').checked){
+    var inInvUnit=convertSpoilQty(qty,unit,item.unit);
+    if(inInvUnit===null){showToast('وحدة الكمية التالفة لا تناسب وحدة المادة بالمخزون ('+item.unit+')');return;}
+    if(inInvUnit>(parseFloat(item.qty)||0)+0.0001){showToast('الكمية التالفة أكبر من الموجود بالمخزون: '+formatScaleNumber(item.qty)+' '+item.unit);return;}
+    item.qty=Math.round(((parseFloat(item.qty)||0)-inInvUnit)*100)/100;
+    deducted=true;deductedQty=Math.round(inInvUnit*100)/100;deductedUnit=item.unit;
+  }
+  SPOILAGE_LOG.push({id:Date.now(),type:type,name:name,category:category,recipeId:recipeId,qty:qty,unit:unit,prepDate:prepDate,date:spoilDate,reason:reason,note:note,cost:cost,deducted:deducted,deductedQty:deductedQty,deductedUnit:deductedUnit,recordedBy:CURRENT_USER||'',createdAt:new Date().toISOString()});
+  saveLogs();
+  if(deducted){saveStock();}
+  document.getElementById('spoilQty').value='';
+  document.getElementById('spoilCost').value='';
+  document.getElementById('spoilNote').value='';
+  renderAll();
+  showToast('تم تسجيل التالف: '+name+' '+formatScaleNumber(qty)+' '+unit+' • الخسارة '+fmt(cost));
+  setTimeout(function(){var el=document.getElementById('spoilSummary');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});}},60);
+}
+function deleteSpoilage(id){
+  var idx=-1;
+  for(var i=0;i<SPOILAGE_LOG.length;i++){if(parseInt(SPOILAGE_LOG[i].id,10)===id){idx=i;break;}}
+  if(idx<0){return;}
+  var x=SPOILAGE_LOG[idx];
+  if(!confirm('حذف سجل تالف '+x.name+'؟'+(x.deducted?' وسيُسترجع للمخزون.':''))){return;}
+  if(x.deducted){
+    var item=null;
+    for(var j=0;j<INV.length;j++){if(INV[j].name===x.name){item=INV[j];break;}}
+    if(item){item.qty=Math.round(((parseFloat(item.qty)||0)+(parseFloat(x.deductedQty)||0))*100)/100;}
+    else{INV.push({name:x.name,category:x.category||detectDailyCategory(x.name),qty:parseFloat(x.deductedQty)||0,unit:x.deductedUnit||x.unit||'كغ',min:0});}
+    saveStock();
+  }
+  SPOILAGE_LOG.splice(idx,1);
+  saveLogs();
+  renderAll();
+  showToast('تم حذف سجل التالف'+(x.deducted?' واسترجاع المخزون':''));
+}
+function spoilageRowsForExcel(){
+  var rows=[['تاريخ اكتشاف التلف','تاريخ التحضير أو الشراء','بعد كم يوم','النوع','المادة أو الطبخة','القسم','الكمية التالفة','الوحدة','سبب التلف','قيمة الخسارة','خُصمت من المخزون','من سجّل','ملاحظة']];
+  SPOILAGE_LOG.slice().sort(function(a,b){var da=parseSpoilDate(a.date),db=parseSpoilDate(b.date);return ((da?da.getTime():0)-(db?db.getTime():0))||((parseInt(a.id,10)||0)-(parseInt(b.id,10)||0));}).forEach(function(x){
+    var age=spoilAgeDays(x);
+    rows.push([x.date||'',x.prepDate||'',age===null?'':age,spoilTypeLabel(x.type),x.name||'',x.category||'',x.qty||0,x.unit||'',x.reason||'',Math.round((parseFloat(x.cost)||0)*100)/100,x.deducted?'نعم':'لا',x.recordedBy||'',x.note||'']);
+  });
+  return rows;
+}
+
 function renderReports(){
   var box=document.getElementById('reportBox'); var listEl=document.getElementById('repList'); var sel=document.getElementById('repRecipe');
   if(sel){ var h=''; for(var i=0;i<RECIPES.length;i++){ h+='<option value="'+RECIPES[i].id+'">'+esc(RECIPES[i].name)+' - '+fmt(RECIPES[i].sale)+' / طبق</option>'; } var keep=sel.value; sel.innerHTML=h; if(keep){sel.value=keep;} if(sel.selectedIndex<0){sel.selectedIndex=0;} updateReportCookingCalc(); }
-  var t=todayStr(); var todayCooked=COOKED_LOG.filter(function(x){return x.date===t;}); var todayWaste=WASTE_LOG.filter(function(x){return x.date===t;});
+  var t=todayStr(); var todayCooked=COOKED_LOG.filter(function(x){return x.date===t;}); var todayWaste=WASTE_LOG.filter(function(x){return x.date===t;}); var todaySpoilage=SPOILAGE_LOG.filter(function(x){return spoilIsToday(x);}); var spoilLossToday=todaySpoilage.reduce(function(sum,x){return sum+(parseFloat(x.cost)||0);},0);
   var totalQty=0, totalKg=0, totalCost=0, totalWasteQty=0, totalWasteCost=0, totalRevenue=0;
   for(var j=0;j<todayCooked.length;j++){ totalQty+=todayCooked[j].qty; totalKg+=(parseFloat(todayCooked[j].kg)||((parseFloat(todayCooked[j].qty)||0)*0.5)); totalCost+=todayCooked[j].cost; var rr=null; for(var k=0;k<RECIPES.length;k++){ if(RECIPES[k].id===todayCooked[j].recipeId){ rr=RECIPES[k]; break; } } if(rr){ totalRevenue+= rr.sale * todayCooked[j].qty; } totalWasteQty+= todayCooked[j].waste||0; }
   for(var w=0;w<todayWaste.length;w++){ totalWasteCost+= todayWaste[w].cost||0; }
@@ -1748,6 +2012,7 @@ function renderReports(){
     box.innerHTML='<b>📅 تقرير اليوم - '+new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+'</b><br><br>'+
     '<b>🍳 كميات تم طبخها اليوم:</b> '+formatScaleNumber(totalKg)+'كغ = '+formatScaleNumber(totalQty)+' طبق<br>'+
     '<b>🗑️ الهدر اليوم:</b> '+totalWasteQty+' طبق • التكلفة '+fmt(totalWasteCost)+'<br>'+
+    '<b>⚠️ التالف اليوم (مواد وطبخات خربت):</b> '+todaySpoilage.length+' سجل • الخسارة '+fmt(spoilLossToday)+' <button class="btn-outline" type="button" onclick="scrollToSpoilage()">➕ تسجيل تالف</button><br>'+
     '<b>💰 تكلفة ما تم طبخه اليوم:</b> '+fmt(totalCost)+'<br>'+
     '<b>💵 مبيعات متوقعة اليوم:</b> '+fmt(totalRevenue)+'<br>'+
     '<b>📊 متوسط فود كوست:</b> '+avgFc+'%<br>'+
@@ -1759,6 +2024,7 @@ function renderReports(){
     if(todayCooked.length===0){ listEl.innerHTML='<div class="card" style="font-size:13px">لا توجد طبخات مسجلة اليوم - سجل أول طبخة بالأسفل وبيظهر هنا الهدر والكميات.</div>'; }
     else { var lh='<b style="font-size:14px">تفاصيل اليوم:</b>'; for(var n=0;n<todayCooked.length;n++){ var e=todayCooked[n]; lh+='<div class="card" style="margin-top:8px"><b>'+esc(e.type||'طبخ')+' • '+esc(e.name)+'</b><span style="font-size:12px;color:#7a8f8d;display:block;margin-top:4px">طبخت: '+(e.kg?formatScaleNumber(e.kg)+'كغ = ':'')+formatScaleNumber(e.qty)+' طبق • '+(e.recordedBy?esc(e.recordedBy)+' • ':'')+'هدر: '+formatScaleNumber(e.waste||0)+' طبق • تكلفة: '+fmt(e.cost)+(e.inventoryDeducted?' • ✅ خُصم من المخزون':'')+'</span></div>'; } listEl.innerHTML=lh; }
   }
+  renderSpoilage();
 }
 function openCostDetail(id){
   if(!id){ if(RECIPES.length){ id=RECIPES[0].id; } else { showToast('لا توجد وصفات'); return; } }
@@ -1948,6 +2214,10 @@ function exportExcel(type){if(CURRENT_ROLE==='locked'){return;}if(CURRENT_ROLE==
       var cws=XLSX.utils.aoa_to_sheet(cookRows);cws['!cols']=[{wch:14},{wch:12},{wch:24},{wch:22},{wch:20},{wch:14},{wch:20},{wch:20},{wch:12},{wch:14}];
       XLSX.utils.book_append_sheet(wb,cws,'سجل الطبخ');
     }
+    if(type==='spoilage' || type==='all'){
+      var spws=XLSX.utils.aoa_to_sheet(spoilageRowsForExcel());spws['!cols']=[{wch:18},{wch:22},{wch:12},{wch:20},{wch:24},{wch:20},{wch:14},{wch:10},{wch:24},{wch:14},{wch:16},{wch:16},{wch:28}];
+      XLSX.utils.book_append_sheet(wb,spws,'سجل التالف');
+    }
     if(type==='hygiene' || type==='all'){
       var hRows=[['القسم','التعليمة','الحالة']];
       var allH=[['قبل بدء العمل', HYGIENE_BEFORE],['أثناء العمل', HYGIENE_DURING],['عند انتهاء العمل', HYGIENE_AFTER]];
@@ -1976,6 +2246,7 @@ function exportExcel(type){if(CURRENT_ROLE==='locked'){return;}if(CURRENT_ROLE==
         COOKED_LOG.forEach(function(x){cookCsvRows.push([x.date||'',x.dateFull?String(x.dateFull).slice(11,19):'',x.type||'طبخ',x.recordedBy||'',x.name||'',x.kg||'',x.qty||0,x.batches||x.factor||'',x.presetDishes||'',x.presetBatchKg||'',x.waste||0,x.inventoryDeducted?'نعم':'لا',Math.round((parseFloat(x.cost)||0)*100)/100]);});
         sections.push({title:'سجل الطبخ',rows:cookCsvRows});
       }
+      if(type==='spoilage'||type==='all'){sections.push({title:'سجل التالف',rows:spoilageRowsForExcel()});}
       if(type==='hygiene'||type==='all'){
         var hygCsvRows=[['القسم','التعليمة','الحالة']];
         [['قبل بدء العمل',HYGIENE_BEFORE],['أثناء العمل',HYGIENE_DURING],['عند انتهاء العمل',HYGIENE_AFTER]].forEach(function(pair){pair[1].forEach(function(item){hygCsvRows.push([pair[0],item.title,item.done?'✅ تم':'⏳ لم يتم']);});});
