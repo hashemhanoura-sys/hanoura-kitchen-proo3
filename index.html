@@ -197,6 +197,22 @@ body.purchasing-role .bottom-nav,body.purchasing-role .gear,body.purchasing-role
 
 .spoil-filter.active{background:var(--green);color:#fff}
 .spoil-badge{background:#FDECEC;color:#B42318;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+
+/* ===== طبقة الربط المحاسبية للكوست - لا تغيّر المعادلات الأصلية ===== */
+.hk-acct{border:2px solid #c9a86a;background:linear-gradient(180deg,#fffdf7,#fff)}
+.hk-acct h3{font-size:18px;color:var(--green);margin:0 0 4px}
+.hk-acct-sub{font-size:12px;color:var(--muted);line-height:1.75;margin:0 0 12px}
+.hk-acct-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hk-acct-metric{background:#f7faf9;border:1px solid var(--line);border-radius:14px;padding:11px;text-align:center}
+.hk-acct-metric small{display:block;font-size:11px;color:var(--muted);font-weight:800;line-height:1.5}
+.hk-acct-metric b{display:block;font-size:19px;color:var(--green);margin:4px 0 2px;direction:ltr}
+.hk-acct-metric span{display:block;font-size:11px;color:var(--muted);line-height:1.55}
+.hk-acct-metric.bad b{color:#E5484D}.hk-acct-metric.good b{color:#1E9E62}
+.hk-acct-chain{margin-top:11px;background:#EAF4F2;border-radius:12px;padding:10px;font-size:12px;font-weight:800;color:var(--green);line-height:1.9;text-align:center}
+.hk-acct-alerts{margin-top:10px;display:grid;gap:7px}
+.hk-acct-alert{border-radius:12px;padding:9px 11px;font-size:12px;font-weight:800;line-height:1.7;background:#FFF7E8;color:#8a5a00;border:1px solid #f0d9a8}
+.hk-acct-alert.ok{background:#EAF7EF;color:#137547;border-color:#bfe6cf}
+.hk-acct-line{font-size:13px;color:var(--green);font-weight:900;line-height:1.8;margin:8px 2px 0}
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -222,7 +238,7 @@ body.purchasing-role .bottom-nav,body.purchasing-role .gear,body.purchasing-role
     <div><h1>Hanoura Kitchen Pro</h1><p>إدارة المطبخ • الكوست • المخزون • التقارير</p></div>
   </div>
   <div style="display:flex;gap:8px;margin-top:12px;position:relative;z-index:2"><button class="h-btn" type="button" onclick="showPage('home')">المطبخ الأول</button><button class="h-btn2" id="langBtn" type="button" onclick="toggleLang()">English</button></div>
-  <div id="pro-badge">✦ <b>نسخة PRO03</b> - الباتش من المكونات</div>
+  <div id="pro-badge">✦ <b>نسخة PRO03</b> - كوست محاسبي مرتبط</div>
 </header>
 
 <main class="wrap">
@@ -258,12 +274,13 @@ body.purchasing-role .bottom-nav,body.purchasing-role .gear,body.purchasing-role
   <div style="display:flex;gap:8px;margin:0 0 8px"><button class="btn-green" style="flex:1" type="button" onclick="openRecipeForm(null)">+ إضافة وصفة جديدة</button></div><div style="display:flex;gap:8px;margin:0 0 14px"><button class="btn-gold" style="flex:1" type="button" onclick="exportExcel('all')">📤 تصدير Excel</button><button class="btn-green" style="flex:1" type="button" onclick="document.getElementById('excelFileInput').click()">📥 استيراد Excel</button></div>
   <div class="section"><div class="section-head"><h2>وصفات مميزة</h2><button type="button" onclick="showPage('cost')">كل الكوست</button></div><div id="homeRecipes"></div></div>
   <button class="btn-green" type="button" onclick="showPage('dailyOrders')" style="margin-top:12px">🧾 إنشاء قائمة طلبات اليوم</button>
-  <div style="text-align:center;color:#7a8f8d;font-size:12px;margin:14px 0">Hanoura Kitchen Pro • اسم المطعم لمطعم الزبون - علامة هنورة تبقى<br><span style="background:var(--green);color:#fff;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:800">VERTICAL V4 • 16 Dec</span></div>
+  <div style="text-align:center;color:#7a8f8d;font-size:12px;margin:14px 0">Hanoura Kitchen Pro • اسم المطعم لمطعم الزبون - علامة هنورة تبقى<br><span style="background:var(--green);color:#fff;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:800">LINKED COST ACCOUNTING • 19 Dec</span></div>
 </div>
 
 <div id="page-inventory" class="page">
   <h2 class="page-title">المخزون</h2><p class="page-sub">كل المواد وأيقوناتها ظاهرة تحت الأقسام، واضغط القسم للوصول إليه بسرعة</p>
   <input class="search" id="invSearch" placeholder="🔍 ابحث عن مادة... دجاج، أرز..." oninput="filterInv()">
+  <div id="hkInventoryAccounting"></div>
   <div id="invList"></div>
   <button class="btn-green" type="button" onclick="openAdd()" style="margin-top:14px">+ إضافة مادة جديدة للمخزون</button>
   <button class="btn-gold" type="button" onclick="showPage('stocktake')" style="width:100%;margin-top:10px">🧮 فتح الجرد</button>
@@ -275,6 +292,7 @@ body.purchasing-role .bottom-nav,body.purchasing-role .gear,body.purchasing-role
     <span class="label">تاريخ الجرد</span>
     <input class="input" id="stocktakeDate" type="date" onchange="renderStocktake()" style="margin-bottom:4px">
     <p id="stocktakeSummary" style="font-size:13px;color:var(--muted);font-weight:800;margin:8px 0 0">تم جرد 0 من 0</p>
+    <p id="hkStocktakeAccounting" class="hk-acct-line"></p>
   </div>
   <input class="search" id="stocktakeSearch" placeholder="🔍 ابحث عن مادة للجرد..." oninput="renderStocktake()">
   <div class="card" style="padding:4px 16px">
@@ -296,6 +314,7 @@ body.purchasing-role .bottom-nav,body.purchasing-role .gear,body.purchasing-role
     <span class="label">تاريخ القائمة</span>
     <input class="input" id="dailyOrderDate" type="date" onchange="renderDailyOrders()" style="margin-bottom:4px">
     <p id="dailyOrdersSummary" style="font-size:13px;color:var(--muted);font-weight:800;margin:8px 0 0">0 أصناف</p>
+    <p id="hkDailyAccounting" class="hk-acct-line"></p>
   </div>
   <div class="card admin-only" id="dailyOrderFormCard">
     <b>➕ إضافة مادة للقائمة</b>
@@ -355,6 +374,7 @@ body.purchasing-role .bottom-nav,body.purchasing-role .gear,body.purchasing-role
 <div id="page-cost" class="page">
   <button class="btn-green" id="costTopBtn" type="button" onclick="openCostDetail(RECIPES.length?RECIPES[0].id:null)" style="margin-bottom:12px">📊 افتح عرض الكوست المفصل - اضغط أي وصفة بالأسفل لعرض تفاصيلها</button>
   <h2 class="page-title">الوصفات والكوست</h2><p class="page-sub">الباتش من مجموع المكونات • وزن الطبق يثبت لكل أكلة • اضغط لعرض المكونات • البيانات السابقة محفوظة</p>
+  <div id="hkAccountingDashboard"></div>
   <input class="search" id="costSearch" placeholder="🔍 ابحث باسم الوصفة أو المكون..." oninput="renderAll()">
   <button class="btn-green" type="button" onclick="openRecipeForm(null)" style="width:100%;margin-bottom:12px">+ إضافة وصفة جديدة - تظهر فوراً بالكوست والتقارير</button><div id="costList"></div>
 </div>
@@ -578,6 +598,7 @@ body.purchasing-role .bottom-nav,body.purchasing-role .gear,body.purchasing-role
     <div class="card" style="text-align:center"><small>تكلفة الحصة</small><b id="cdDish" style="font-size:22px;margin:8px 0">MYR 8.32</b><span id="cdSale" style="font-size:12px;color:#7a8f8d">سعر البيع MYR 30.00</span></div>
     <div class="card" style="text-align:center"><small>ربح الحصة قبل المصاريف الأخرى</small><b id="cdProfit" style="font-size:22px;margin:8px 0">MYR 21.68</b><span id="cdSuggested" style="font-size:12px;color:#7a8f8d">سعر مقترح للهدف MYR 27.73</span></div>
   </div>
+  <div id="hkCostAccountingDetail"></div>
   <div class="card" style="border:2px solid #c9a86a">
     <h3 style="font-size:17px;color:var(--green)">⚖️ الطبخ أو التحضير بالكيلو</h3>
     <p style="font-size:12px;color:var(--muted);line-height:1.7;margin:6px 0 12px">اكتب كمية الطبخ أو التحضير بالكيلو فقط، والتطبيق بيقسمها على وزن باتش الوصفة المحسوب من مجموع مكوناتها وبيحسب عدد الحصص وكميات المكونات تلقائياً.</p>
@@ -663,6 +684,7 @@ body.purchasing-role .bottom-nav,body.purchasing-role .gear,body.purchasing-role
 <div class="panel" id="ordersPanel"><div class="panel-head"><h3>🧾 الطلبات</h3><button class="close" type="button" onclick="closeAll()">✕</button></div><div class="notif"><div class="n-ic">🧾</div><div><b>طلب #1024 - شاورما دجاج × 2</b><span>قيد التحضير</span></div></div><div class="notif"><div class="n-ic">✅</div><div><b>طلب #1023 - كبسة دجاج</b><span>تم التسليم</span></div></div><button class="btn-gold" style="width:100%" type="button" onclick="closeAll();showPage('dailyOrders')">🧾 طلبات اليوم</button></div>
 <div class="panel" id="reportsPanel"><div class="panel-head"><h3>📊 التقارير</h3><button class="close" type="button" onclick="closeAll()">✕</button></div>
 <div class="detail-box" id="reportBox"></div>
+<div id="hkAccountingReport" style="margin-top:12px"></div>
 <div style="margin-top:12px;background:#EAF4F2;padding:12px;border-radius:12px">
 <b style="font-size:14px">🍳 سجّل طبخ أو تحضير اليوم بالكيلو + هدر</b>
 <p style="font-size:12px;color:#7a8f8d;margin:6px 0;line-height:1.6">اختر الطبخة أو الصنف واكتب الكيلو فقط، والتطبيق بيقسمه على باتش الوصفة من مجموع مكوناتها وبيحسب عدد الحصص تلقائياً.</p>
@@ -868,6 +890,230 @@ function recipeDishWeight(r){var w=parseFloat(r&&r.dishWeight)||0;if(w>0){return
 function recipeDishes(r){var b=recipeBatchGrams(r);var w=recipeDishWeight(r);return (b>0&&w>0)?b/w:(parseFloat(r&&r.dishes)||4);}
 function dishCost(r){return batchCost(r)/recipeDishes(r);}
 function foodCost(r){var sale=parseFloat(r&&r.sale)||0;if(!(sale>0)){return 0;}return dishCost(r)/sale*100;}
+
+/* ============================================================
+   نظام الربط المحاسبي للكوست
+   مهم: هذه الطبقة لا تغيّر أي معادلة سابقة.
+   هي تقرأ فقط من: ingBaseCost / realCost / batchCost /
+   dishCost / foodCost / recipeBatchGrams / recipeDishes
+   ثم تربط النتائج بالمخزون وطلبات اليوم والجرد والطبخ والتقارير.
+   ============================================================ */
+var HK_TARGET_FOOD_COST=30;
+function hkAcctRound(v){return Math.round((parseFloat(v)||0)*100)/100;}
+function hkAcctPct(v){return (parseFloat(v)||0).toFixed(1)+'%';}
+function hkRecipeAccounting(r){
+  if(!r){return null;}
+  var batchGrams=recipeBatchGrams(r),dishWeight=recipeDishWeight(r),dishes=recipeDishes(r);
+  var batch=batchCost(r),dish=dishCost(r),fc=foodCost(r),sale=parseFloat(r.sale)||0;
+  var base=0,rows=[];
+  (r.ingredients||[]).forEach(function(x){
+    var b=ingBaseCost(x),real=realCost(x);base+=b;
+    rows.push({name:x.name,cat:x.cat,qty:x.qty,grams:ingGrams(x),priceKg:parseFloat(x.cost)||0,waste:x.waste,baseCost:b,realCost:real,wasteCost:real-b,share:batch>0?real/batch*100:0,costPerDish:dishes>0?real/dishes:0});
+  });
+  rows.sort(function(a,b){return b.realCost-a.realCost;});
+  var revenueBatch=sale*dishes;
+  return {recipe:r,batchGrams:batchGrams,dishWeight:dishWeight,dishes:dishes,baseCost:base,wasteCost:batch-base,batchCost:batch,dishCost:dish,foodCost:fc,sale:sale,revenueBatch:revenueBatch,profitBatch:revenueBatch-batch,profitDish:sale-dish,margin:sale>0?100-fc:0,targetDishCost:sale*HK_TARGET_FOOD_COST/100,varianceDish:dish-(sale*HK_TARGET_FOOD_COST/100),suggestedSale:dish/(HK_TARGET_FOOD_COST/100),costPer100g:batchGrams>0?batch/batchGrams*100:0,costPerKg:batchGrams>0?batch/(batchGrams/1000):0,status:fc<=HK_TARGET_FOOD_COST?'good':'bad',ingredients:rows,topIngredient:rows.length?rows[0]:null,missingPrices:rows.filter(function(x){return !(x.priceKg>0);}).length};
+}
+function hkMaterialPriceIndex(){
+  var index={};
+  RECIPES.forEach(function(r){(r.ingredients||[]).forEach(function(x){
+    var key=normalizeIngredientName(x.name);if(!key){return;}
+    if(!index[key]){index[key]={name:x.name,prices:{},priceList:[],recipes:[],priceKg:0,conflict:false};}
+    var price=parseFloat(x.cost)||0;
+    if(price>0){var pk=String(hkAcctRound(price));if(!index[key].prices[pk]){index[key].prices[pk]=0;index[key].priceList.push(price);}index[key].prices[pk]++;}
+    if(index[key].recipes.indexOf(r.name)<0){index[key].recipes.push(r.name);}
+  });});
+  Object.keys(index).forEach(function(key){
+    var item=index[key],best=0,bestCount=-1;
+    item.priceList.forEach(function(price){var count=item.prices[String(hkAcctRound(price))]||0;if(count>bestCount||(count===bestCount&&price>best)){best=price;bestCount=count;}});
+    item.priceKg=best;item.conflict=item.priceList.length>1;
+  });
+  return index;
+}
+function hkMaterialPrice(name,index){index=index||hkMaterialPriceIndex();var item=index[normalizeIngredientName(name)];return item?item.priceKg:0;}
+function hkUnitKgFactor(unit){
+  var u=String(unit||'').trim().toLowerCase().replace(/\s+/g,'');
+  if(['كغ','كيلو','كيلوغرام','كيلوجرام','kg','لتر','ل','l','liter','litre'].indexOf(u)>-1){return 1;}
+  if(['غ','غرام','جرام','g','gram','grams','مل','مليلتر','ml'].indexOf(u)>-1){return 0.001;}
+  return null;
+}
+function hkValueQuantity(name,qty,unit,index){
+  var priceKg=hkMaterialPrice(name,index),factor=hkUnitKgFactor(unit),q=parseFloat(qty)||0;
+  if(!(priceKg>0)||factor===null){return {value:0,priced:false,priceKg:priceKg,kg:factor===null?null:q*factor};}
+  return {value:q*factor*priceKg,priced:true,priceKg:priceKg,kg:q*factor};
+}
+function hkInventoryAccounting(index){
+  index=index||hkMaterialPriceIndex();
+  var total=0,priced=0,unpriced=[],lowShortageValue=0,lowCount=0,byCategory={};
+  INV.forEach(function(x){
+    var v=hkValueQuantity(x.name,x.qty,x.unit,index),cat=materialCategory(x);
+    if(!byCategory[cat]){byCategory[cat]=0;}
+    byCategory[cat]+=v.value;total+=v.value;
+    if(v.priced){priced++;}else{unpriced.push(x.name);}
+    if(isLow(x)){lowCount++;var shortage=Math.max(0,(parseFloat(x.min)||0)-(parseFloat(x.qty)||0));lowShortageValue+=hkValueQuantity(x.name,shortage,x.unit,index).value;}
+  });
+  return {total:total,priced:priced,unpriced:unpriced,lowCount:lowCount,lowShortageValue:lowShortageValue,byCategory:byCategory};
+}
+function hkDailyAccounting(date,index){
+  index=index||hkMaterialPriceIndex();
+  var list=getDailyList(date||dailyOrderDateKey()),total=0,purchased=0,pending=0,unavailable=0,unpriced=[];
+  list.forEach(function(x){
+    var v=hkValueQuantity(x.name,x.qty,x.unit,index);total+=v.value;
+    if(x.status==='تم الشراء'){purchased+=v.value;}else if(x.status==='غير متوفر'){unavailable+=v.value;}else{pending+=v.value;}
+    if(!v.priced){unpriced.push(x.name);}
+  });
+  return {total:total,purchased:purchased,pending:pending,unavailable:unavailable,unpriced:unpriced,count:list.length};
+}
+function hkStocktakeAccounting(date,index){
+  index=index||hkMaterialPriceIndex();
+  var rec=getStocktakeRecord(date||stocktakeDateKey());
+  var systemValue=0,actualValue=0,shortageValue=0,surplusValue=0,counted=0,unpriced=[];
+  INV.forEach(function(x){
+    if(rec.counts[x.name]===undefined){return;}
+    counted++;
+    var sys=hkValueQuantity(x.name,x.qty,x.unit,index),act=hkValueQuantity(x.name,rec.counts[x.name],x.unit,index);
+    if(!sys.priced){unpriced.push(x.name);return;}
+    systemValue+=sys.value;actualValue+=act.value;
+    var diff=act.value-sys.value;
+    if(diff<0){shortageValue+=Math.abs(diff);}else{surplusValue+=diff;}
+  });
+  return {counted:counted,systemValue:systemValue,actualValue:actualValue,diffValue:actualValue-systemValue,shortageValue:shortageValue,surplusValue:surplusValue,unpriced:unpriced,applied:!!rec.applied};
+}
+function hkRecipeById(id){for(var i=0;i<RECIPES.length;i++){if(String(RECIPES[i].id)===String(id)){return RECIPES[i];}}return null;}
+function hkTodayAccounting(){
+  var t=todayStr(),cooked=COOKED_LOG.filter(function(x){return x.date===t;}),wasteLog=WASTE_LOG.filter(function(x){return x.date===t;}),spoilage=SPOILAGE_LOG.filter(function(x){return spoilIsToday(x);});
+  var qty=0,wasteQty=0,cookedCost=0,revenue=0,sellableRevenue=0;
+  cooked.forEach(function(x){
+    var r=hkRecipeById(x.recipeId),snap=x.accounting||{},sale=parseFloat(snap.salePrice);
+    if(!(sale>0)){sale=r?(parseFloat(r.sale)||0):0;}
+    var q=parseFloat(x.qty)||0,w=Math.min(q,parseFloat(x.waste)||0);
+    qty+=q;wasteQty+=w;cookedCost+=parseFloat(x.cost)||0;revenue+=sale*q;sellableRevenue+=sale*(q-w);
+  });
+  var wasteCost=wasteLog.reduce(function(sum,x){return sum+(parseFloat(x.cost)||0);},0);
+  var spoilageCost=spoilage.reduce(function(sum,x){return sum+(parseFloat(x.cost)||0);},0);
+  return {entries:cooked.length,qty:qty,wasteQty:wasteQty,sellableQty:Math.max(0,qty-wasteQty),cookedCost:cookedCost,wasteCost:wasteCost,spoilageCost:spoilageCost,revenue:revenue,sellableRevenue:sellableRevenue,theoreticalFoodCost:revenue>0?cookedCost/revenue*100:0,actualFoodCost:sellableRevenue>0?cookedCost/sellableRevenue*100:0,burdenWithSpoilage:sellableRevenue>0?(cookedCost+spoilageCost)/sellableRevenue*100:0,grossBeforeOther:sellableRevenue-cookedCost};
+}
+function hkPortfolioAccounting(){
+  var rows=RECIPES.map(hkRecipeAccounting),batchCostTotal=0,revenueTotal=0,baseTotal=0,wasteTotal=0,good=0,bad=0,missing=0;
+  rows.forEach(function(a){batchCostTotal+=a.batchCost;revenueTotal+=a.revenueBatch;baseTotal+=a.baseCost;wasteTotal+=a.wasteCost;missing+=a.missingPrices;if(a.foodCost<=HK_TARGET_FOOD_COST){good++;}else{bad++;}});
+  var sorted=rows.slice().sort(function(a,b){return b.foodCost-a.foodCost;});
+  return {rows:rows,count:rows.length,batchCostTotal:batchCostTotal,revenueTotal:revenueTotal,profitTotal:revenueTotal-batchCostTotal,baseTotal:baseTotal,wasteTotal:wasteTotal,portfolioFoodCost:revenueTotal>0?batchCostTotal/revenueTotal*100:0,averageFoodCost:rows.length?rows.reduce(function(s,a){return s+a.foodCost;},0)/rows.length:0,good:good,bad:bad,missingPrices:missing,highest:sorted.length?sorted[0]:null,lowest:sorted.length?sorted[sorted.length-1]:null};
+}
+function hkPriceConflicts(index){index=index||hkMaterialPriceIndex();return Object.keys(index).map(function(k){return index[k];}).filter(function(x){return x.conflict;});}
+function hkPropagateIngredientPrices(ings,exceptRecipeName){
+  var changed=0;
+  (ings||[]).forEach(function(src){
+    var key=normalizeIngredientName(src.name),price=parseFloat(src.cost)||0;
+    if(!key||!(price>0)){return;}
+    RECIPES.forEach(function(r){
+      if(r.name===exceptRecipeName){return;}
+      (r.ingredients||[]).forEach(function(x){if(normalizeIngredientName(x.name)===key&&Math.abs((parseFloat(x.cost)||0)-price)>0.0001){x.cost=price;changed++;}});
+    });
+  });
+  return changed;
+}
+function hkSyncAllMaterialPrices(){
+  if(CURRENT_ROLE!=='admin'){showToast('توحيد الأسعار للشيف فقط');return;}
+  var conflicts=hkPriceConflicts();
+  if(!conflicts.length){showToast('كل أسعار المواد موحدة ✓');return;}
+  var lines=conflicts.map(function(x){return x.name+': '+x.priceList.map(function(p){return fmt(p);}).join(' / ');}).join('\n');
+  if(!confirm('في مواد لها أكثر من سعر كيلو بالوصفات:\n'+lines+'\n\nتوحيد كل مادة على أعلى سعر موجود؟ هذا يرفع الكوست احتياطياً ولا يغيّر المعادلات.')){return;}
+  var changed=0;
+  conflicts.forEach(function(item){
+    var target=Math.max.apply(null,item.priceList);
+    RECIPES.forEach(function(r){(r.ingredients||[]).forEach(function(x){if(normalizeIngredientName(x.name)===normalizeIngredientName(item.name)&&Math.abs((parseFloat(x.cost)||0)-target)>0.0001){x.cost=target;changed++;}});});
+  });
+  saveData();renderAll();showToast('تم توحيد أسعار المواد في '+changed+' موضع ✓');
+}
+function hkAcctMetric(label,value,note,cls){return '<div class="hk-acct-metric '+(cls||'')+'"><small>'+label+'</small><b>'+value+'</b><span>'+note+'</span></div>';}
+function hkRenderAccountingDashboard(){
+  var box=document.getElementById('hkAccountingDashboard');if(!box){return;}
+  var index=hkMaterialPriceIndex(),p=hkPortfolioAccounting(),inv=hkInventoryAccounting(index),daily=hkDailyAccounting(null,index),stock=hkStocktakeAccounting(null,index),today=hkTodayAccounting(),conflicts=hkPriceConflicts(index),alerts=[];
+  if(p.bad){alerts.push('⚠️ '+p.bad+' وصفة فوق هدف '+HK_TARGET_FOOD_COST+'٪'+(p.highest?' • الأعلى: '+esc(p.highest.recipe.name)+' '+hkAcctPct(p.highest.foodCost):''));}
+  if(conflicts.length){alerts.push('⚠️ تعارض سعر كيلو في '+conflicts.length+' مادة: '+conflicts.slice(0,4).map(function(x){return esc(x.name);}).join('، '));}
+  if(p.missingPrices){alerts.push('⚠️ '+p.missingPrices+' مكون بالوصفات بدون سعر كيلو، وكوسته الحالي صفر.');}
+  if(inv.unpriced.length){alerts.push('⚠️ قيمة المخزون ناقصة: '+inv.unpriced.length+' مادة بلا سعر مرتبط أو وحدتها ليست كغ/لتر.');}
+  if(stock.counted&&Math.abs(stock.diffValue)>0.005){alerts.push('🧮 فرق الجرد الحالي: '+(stock.diffValue<0?'نقص ':'زيادة ')+fmt(Math.abs(stock.diffValue)));}
+  if(!alerts.length){alerts.push('✅ الأسعار مرتبطة، ولا توجد تنبيهات محاسبية ظاهرة الآن.');}
+  box.innerHTML='<div class="card hk-acct"><h3>🧮 نظام الكوست المحاسبي المرتبط</h3>'+
+    '<p class="hk-acct-sub">معادلاتك السابقة ثابتة كما هي. هذا القسم يربط نتائجها فقط: سعر الكيلو بالمخزون والطلبات والجرد، والباتش بالطبخ والهدر والتالف والتقارير.</p>'+
+    '<div class="hk-acct-grid">'+
+      hkAcctMetric('فود كوست كل الوصفات',hkAcctPct(p.portfolioFoodCost),'باتش واحد من كل وصفة • متوسط الوصفات '+hkAcctPct(p.averageFoodCost),p.portfolioFoodCost<=30?'good':'bad')+
+      hkAcctMetric('قيمة المخزون الحالية',fmt(inv.total),inv.priced+' مادة مسعّرة من '+INV.length+' • نقص الحد الأدنى '+fmt(inv.lowShortageValue))+
+      hkAcctMetric('طلبات اليوم التقديرية',fmt(daily.total),'مطلوب '+fmt(daily.pending)+' • تم شراؤه '+fmt(daily.purchased))+
+      hkAcctMetric('فود كوست فعلي اليوم',today.sellableRevenue>0?hkAcctPct(today.actualFoodCost):'--','بعد هدر الأطباق • نظري '+hkAcctPct(today.theoreticalFoodCost),today.sellableRevenue>0?(today.actualFoodCost<=30?'good':'bad'):'')+
+      hkAcctMetric('تكلفة طبخ اليوم',fmt(today.cookedCost),'مبيعات قابلة للبيع '+fmt(today.sellableRevenue)+' • هدر داخلها '+fmt(today.wasteCost))+
+      hkAcctMetric('فرق الجرد بالقيمة',stock.counted?fmt(stock.diffValue):'--',stock.counted?('نقص '+fmt(stock.shortageValue)+' • زيادة '+fmt(stock.surplusValue)):'لم يتم جرد مواد بعد',stock.diffValue<-0.005?'bad':'good')+
+    '</div>'+
+    '<div class="hk-acct-chain">سعر الكيلو ← تكلفة المكون ← بعد الهدر ← تكلفة الباتش ← تكلفة الحصة ← الفود كوست<br>ثم نفس السعر يقيّم المخزون وطلبات اليوم والجرد، ونفس كوست الحصة يربط الطبخ والهدر والتالف والتقارير</div>'+
+    '<div class="hk-acct-alerts">'+alerts.map(function(a){return '<div class="hk-acct-alert'+(a.indexOf('✅')===0?' ok':'')+'">'+a+'</div>';}).join('')+'</div>'+
+    (conflicts.length?'<button class="btn-gold" type="button" onclick="hkSyncAllMaterialPrices()" style="width:100%;margin-top:10px">🔗 توحيد أسعار المواد المتعارضة</button>':'')+
+  '</div>';
+}
+function hkRenderInventoryAccounting(){
+  var box=document.getElementById('hkInventoryAccounting');if(!box){return;}
+  var inv=hkInventoryAccounting();
+  box.innerHTML='<div class="card hk-acct"><h3>💰 قيمة المخزون المرتبطة بالكوست</h3>'+
+    '<p class="hk-acct-sub">التقييم من سعر كيلو المادة نفسه الموجود بالوصفات، بدون تغيير كميات أو معادلات المخزون.</p>'+
+    '<div class="hk-acct-grid">'+hkAcctMetric('إجمالي قيمة المخزون',fmt(inv.total),inv.priced+' مادة مسعّرة من '+INV.length)+hkAcctMetric('قيمة النقص عن الحد الأدنى',fmt(inv.lowShortageValue),inv.lowCount+' مادة منخفضة',inv.lowCount?'bad':'good')+'</div>'+
+    (inv.unpriced.length?'<div class="hk-acct-alerts"><div class="hk-acct-alert">⚠️ غير داخل بالتقييم: '+inv.unpriced.slice(0,8).map(esc).join('، ')+(inv.unpriced.length>8?' وغيرها':'')+' • السبب غالباً لا يوجد سعر كيلو بنفس الاسم بالوصفات أو الوحدة حبة/علبة.</div></div>':'')+
+  '</div>';
+}
+function hkRenderDailyAccounting(){
+  var el=document.getElementById('hkDailyAccounting');if(!el){return;}
+  var d=hkDailyAccounting();
+  el.textContent=d.count?('💰 القيمة التقديرية بسعر كيلو الوصفات: '+fmt(d.total)+' • مطلوب '+fmt(d.pending)+' • تم الشراء '+fmt(d.purchased)+(d.unpriced.length?' • '+d.unpriced.length+' بلا سعر مرتبط':'')):'';
+}
+function hkRenderStocktakeAccounting(){
+  var el=document.getElementById('hkStocktakeAccounting');if(!el){return;}
+  var st=hkStocktakeAccounting();
+  el.textContent=st.counted?('💰 قيمة النظام للمواد المعدودة '+fmt(st.systemValue)+' • قيمة الجرد الفعلي '+fmt(st.actualValue)+' • الفرق '+fmt(st.diffValue)+' (نقص '+fmt(st.shortageValue)+' / زيادة '+fmt(st.surplusValue)+')'):'';
+}
+function hkRenderCostAccountingDetail(r){
+  var box=document.getElementById('hkCostAccountingDetail');if(!box||!r){return;}
+  var a=hkRecipeAccounting(r);
+  box.innerHTML='<div class="card hk-acct"><h3>🧮 الربط المحاسبي لهذه الوصفة</h3>'+
+    '<p class="hk-acct-sub">كل رقم هنا مشتق من معادلاتك الأصلية، بدون تغيير تكلفة المكون أو الهدر أو الباتش أو الحصة.</p>'+
+    '<div class="hk-acct-grid">'+
+      hkAcctMetric('تكلفة قبل الهدر',fmt(a.baseCost),'قيمة الهدر المضافة '+fmt(a.wasteCost))+
+      hkAcctMetric('إيراد الباتش',fmt(a.revenueBatch),formatScaleNumber(a.dishes)+' حصة × '+fmt(a.sale))+
+      hkAcctMetric('ربح الباتش قبل مصاريف أخرى',fmt(a.profitBatch),'هامش '+hkAcctPct(a.margin),a.profitBatch>=0?'good':'bad')+
+      hkAcctMetric('هدف تكلفة الحصة 30٪',fmt(a.targetDishCost),(a.varianceDish<=0?'تحت الهدف بـ ':'فوق الهدف بـ ')+fmt(Math.abs(a.varianceDish)),a.varianceDish<=0?'good':'bad')+
+      hkAcctMetric('تكلفة 100غ جاهز',fmt(a.costPer100g),'الكيلو الجاهز '+fmt(a.costPerKg))+
+      hkAcctMetric('أكبر مكون مؤثر',a.topIngredient?hkAcctPct(a.topIngredient.share):'--',a.topIngredient?esc(a.topIngredient.name)+' • '+fmt(a.topIngredient.realCost)+' بالباتش':'لا توجد مكونات')+
+    '</div></div>';
+}
+function hkRenderAccountingReport(){
+  var box=document.getElementById('hkAccountingReport');if(!box){return;}
+  var index=hkMaterialPriceIndex(),today=hkTodayAccounting(),inv=hkInventoryAccounting(index),daily=hkDailyAccounting(null,index),stock=hkStocktakeAccounting(null,index),p=hkPortfolioAccounting();
+  box.innerHTML='<div class="card hk-acct"><h3>🧮 ملخص المحاسبة المرتبط</h3>'+
+    '<p class="hk-acct-sub">الهدر محسوب داخل تكلفة الطبخ ولا يُضاف مرة ثانية. التالف معروض منفصلاً حتى لا يتكرر حساب الطبخة التالفة.</p>'+
+    '<div class="hk-acct-grid">'+
+      hkAcctMetric('أطباق قابلة للبيع اليوم',formatScaleNumber(today.sellableQty),'طبخ '+formatScaleNumber(today.qty)+' • هدر '+formatScaleNumber(today.wasteQty))+
+      hkAcctMetric('مبيعات متوقعة قابلة للبيع',fmt(today.sellableRevenue),'قبل الهدر '+fmt(today.revenue))+
+      hkAcctMetric('فود كوست نظري',today.revenue>0?hkAcctPct(today.theoreticalFoodCost):'--','تكلفة الطبخ ÷ مبيعات كل الأطباق')+
+      hkAcctMetric('فود كوست فعلي بعد الهدر',today.sellableRevenue>0?hkAcctPct(today.actualFoodCost):'--','تكلفة الطبخ ÷ مبيعات القابل للبيع',today.sellableRevenue>0?(today.actualFoodCost<=30?'good':'bad'):'')+
+      hkAcctMetric('النتيجة قبل مصاريف أخرى وتالف',fmt(today.grossBeforeOther),'مبيعات قابلة للبيع ناقص تكلفة الطبخ',today.grossBeforeOther>=0?'good':'bad')+
+      hkAcctMetric('عبء التكلفة + التالف',today.sellableRevenue>0?hkAcctPct(today.burdenWithSpoilage):'--','تالف اليوم منفصل '+fmt(today.spoilageCost))+
+      hkAcctMetric('قيمة المخزون',fmt(inv.total),'طلبات اليوم '+fmt(daily.total))+
+      hkAcctMetric('فرق الجرد',stock.counted?fmt(stock.diffValue):'--','فود كوست الوصفات '+hkAcctPct(p.portfolioFoodCost))+
+    '</div></div>';
+}
+function hkAccountingRows(){
+  var index=hkMaterialPriceIndex(),p=hkPortfolioAccounting(),inv=hkInventoryAccounting(index),daily=hkDailyAccounting(null,index),stock=hkStocktakeAccounting(null,index),today=hkTodayAccounting();
+  var rows=[['Hanoura Kitchen Pro - نظام الكوست المحاسبي المرتبط'],['ملاحظة','المعادلات الأصلية ثابتة، وهذه الورقة تربط نتائجها فقط'],[],['المؤشر','القيمة'],
+    ['فود كوست كل الوصفات - باتش واحد من كل وصفة %',hkAcctRound(p.portfolioFoodCost)],['متوسط فود كوست الوصفات %',hkAcctRound(p.averageFoodCost)],
+    ['إجمالي تكلفة باتش من كل وصفة',hkAcctRound(p.batchCostTotal)],['إجمالي إيراد باتش من كل وصفة',hkAcctRound(p.revenueTotal)],
+    ['قيمة الهدر داخل الباتشات',hkAcctRound(p.wasteTotal)],['قيمة المخزون',hkAcctRound(inv.total)],
+    ['قيمة نقص المخزون عن الحد الأدنى',hkAcctRound(inv.lowShortageValue)],['طلبات اليوم التقديرية',hkAcctRound(daily.total)],
+    ['فرق الجرد بالقيمة',hkAcctRound(stock.diffValue)],['تكلفة طبخ اليوم',hkAcctRound(today.cookedCost)],
+    ['مبيعات اليوم القابلة للبيع',hkAcctRound(today.sellableRevenue)],['فود كوست فعلي اليوم بعد الهدر %',hkAcctRound(today.actualFoodCost)],
+    ['هدر اليوم داخل تكلفة الطبخ',hkAcctRound(today.wasteCost)],['تالف اليوم منفصل',hkAcctRound(today.spoilageCost)],[],
+    ['الوصفة','وزن الباتش غ','وزن الطبق غ','الحصص','قبل الهدر','قيمة الهدر','تكلفة الباتش','تكلفة الحصة','سعر البيع','فود كوست %','إيراد الباتش','ربح الباتش','هدف الحصة 30%','الفرق عن الهدف','سعر مقترح 30%','أكبر مكون','نسبة أكبر مكون %']];
+  p.rows.forEach(function(a){rows.push([a.recipe.name,hkAcctRound(a.batchGrams),hkAcctRound(a.dishWeight),hkAcctRound(a.dishes),hkAcctRound(a.baseCost),hkAcctRound(a.wasteCost),hkAcctRound(a.batchCost),hkAcctRound(a.dishCost),hkAcctRound(a.sale),hkAcctRound(a.foodCost),hkAcctRound(a.revenueBatch),hkAcctRound(a.profitBatch),hkAcctRound(a.targetDishCost),hkAcctRound(a.varianceDish),hkAcctRound(a.suggestedSale),a.topIngredient?a.topIngredient.name:'',a.topIngredient?hkAcctRound(a.topIngredient.share):0]);});
+  return rows;
+}
+
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function renderAll(){
   var q1=document.getElementById('recipeSearch');var q1v=q1?q1.value.toLowerCase():'';
@@ -878,6 +1124,7 @@ function renderAll(){
   var avg=document.getElementById('avgCostHome'); if(avg){var sum=0;for(var a=0;a<RECIPES.length;a++){sum+=foodCost(RECIPES[a]);}avg.textContent=(RECIPES.length?sum/RECIPES.length:0).toFixed(1)+'%';}
   var rc=document.getElementById('recipeNumHome'); if(rc){rc.textContent=RECIPES.length;}
   var f=RECIPES[0];setText('hcName',f?'كوست '+f.name:'كوست الوصفة');setText('hcCost',f?fmt(batchCost(f)):'--');setText('hcPct',f?foodCost(f).toFixed(1)+'% • اضغط للعرض':'');
+  hkRenderAccountingDashboard();
   renderInv();
   renderReports();
   renderTasks();
@@ -892,7 +1139,7 @@ function toggleIngCost(id,btn){var el=document.getElementById('cing-'+id); if(el
 function openRecipeForm(id){try{ EDIT_ID=id; document.getElementById('recipeFormTitle').textContent=id?'✏️ تعديل وصفة':'+ إضافة وصفة جديدة'; var ed=document.getElementById('ingEditor'); ed.innerHTML=''; if(id){var r=null; for(var i=0;i<RECIPES.length;i++){if(RECIPES[i].id===id){r=RECIPES[i];break;}} if(!r){return;} document.getElementById('fName').value=r.name; document.getElementById('fSale').value=r.sale; document.getElementById('fDishWeight').value=formatScaleNumber(recipeDishWeight(r)); for(var j=0;j<r.ingredients.length;j++){addIngRow(r.ingredients[j]);}}else{document.getElementById('fName').value=''; document.getElementById('fSale').value=''; document.getElementById('fDishWeight').value='500'; addIngRow({name:'صدر دجاج',cat:'لحوم ودواجن',qty:'500غ',waste:'15%',cost:4.6}); addIngRow({name:'أرز بسمتي',cat:'أرز وحبوب',qty:'400غ',waste:'2%',cost:1.5}); addIngRow({name:'صوص',cat:'صلصات',qty:'100غ',waste:'5%',cost:3});} openPanel('recipeFormPanel');updateRecipeBatchCalc();}catch(e){ showToast('افتح صفحة الوصفات أولاً ثم اضغط إضافة'); } }
 function addIngRow(data){data=data||{name:'',cat:'لحوم ودواجن',qty:'',waste:'',cost:''}; var ed=document.getElementById('ingEditor'); var div=document.createElement('div'); div.className='ing-row'; div.innerHTML='<input class="ing-name" placeholder="المكون" value="'+esc(data.name)+'"><select class="ing-cat"><option value="لحوم ودواجن">لحوم ودواجن</option><option value="أرز وحبوب">أرز وحبوب</option><option value="صلصات">صلصات</option><option value="خضار وفواكه">خضار وفواكه</option><option value="ألبان وأجبان">ألبان وأجبان</option><option value="أخرى">أخرى</option></select><input class="ing-qty" oninput="updateRecipeBatchCalc()" placeholder="الكمية 200غ" value="'+esc(data.qty)+'"><input class="ing-waste" placeholder="الهدر 5%" value="'+esc(data.waste)+'"><input class="ing-cost" type="number" step="0.01" placeholder="سعر الكيلو" value="'+data.cost+'"><button type="button" onclick="this.parentNode.remove();updateRecipeBatchCalc()">×</button>'; var sel=div.querySelector('.ing-cat'); for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===data.cat){sel.selectedIndex=i;}} ed.appendChild(div);}
 function updateRecipeBatchCalc(){var el=document.getElementById('fBatchCalc');if(!el){return;}var rows=document.querySelectorAll('#ingEditor .ing-row');var grams=0;for(var i=0;i<rows.length;i++){var q=rows[i].querySelector('.ing-qty');grams+=ingGrams({qty:q?q.value:''});}var wEl=document.getElementById('fDishWeight');var w=parseFloat(wEl?wEl.value:0)||0;el.textContent=(grams>0&&w>0)?('مجموع المكونات = باتش '+formatScaleNumber(grams)+'غ ÷ وزن الطبق '+formatScaleNumber(w)+'غ = '+formatScaleNumber(grams/w)+' حصة'):'اكتب كميات المكونات ووزن الطبق، وعدد الحصص بيطلع تلقائياً';}
-function saveRecipe(){var name=document.getElementById('fName').value.trim(); var sale=parseFloat(document.getElementById('fSale').value)||0; var dishWeight=parseFloat(document.getElementById('fDishWeight').value)||0; if(!name){showToast('اكتب اسم الوصفة أولاً');return;} if(!(sale>0)){showToast('اكتب سعر بيع أكبر من صفر');return;} if(!(dishWeight>0)){showToast('اكتب وزن الطبق بالغرام أكبر من صفر');return;} var rows=document.querySelectorAll('#ingEditor .ing-row'); var ings=[]; var seenIng={}; for(var i=0;i<rows.length;i++){var n=rows[i].querySelector('.ing-name').value.trim(); var c=rows[i].querySelector('.ing-cat').value; var q=rows[i].querySelector('.ing-qty').value.trim()||'0غ'; var w=rows[i].querySelector('.ing-waste').value.trim()||'0%'; var coRaw=rows[i].querySelector('.ing-cost').value;var co=coRaw===''?0:parseFloat(coRaw);var wasteNum=parseFloat(String(w).replace('%',''))||0; if(n&&(!isFinite(co)||co<0)){showToast('سعر كيلو المكون '+n+' لا يمكن أن يكون سالباً');return;} if(n&&(wasteNum<0||wasteNum>95)){showToast('هدر المكون '+n+' لازم يكون بين 0% و95%');return;} if(n && !seenIng[n]){seenIng[n]=true; ings.push({name:n,cat:c,qty:q,waste:wasteNum+'%',cost:co});}} if(!ings.length){showToast('أضف مكون واحد على الأقل');return;} var batchGrams=0;ings.forEach(function(x){batchGrams+=ingGrams(x);});batchGrams=Math.round(batchGrams*100)/100;if(!(batchGrams>0)){showToast('اكتب كميات المكونات بالغرام حتى يتحسب الباتش');return;} var dishes=batchGrams/dishWeight; if(RECIPES.some(function(x){return x.id!==EDIT_ID&&x.name.trim()===name;})){showToast('توجد وصفة بنفس الاسم');return;} if(EDIT_ID){for(var j=0;j<RECIPES.length;j++){if(RECIPES[j].id===EDIT_ID){RECIPES[j].name=name;RECIPES[j].sale=sale;RECIPES[j].dishes=dishes;RECIPES[j].dishWeight=dishWeight;RECIPES[j].ingredients=ings;RECIPES[j].batchWeight=batchGrams;break;}} showToast('تم تعديل الوصفة: '+name);}else{var nid=Date.now(); RECIPES.push({id:nid,name:name,emoji:'🍽️',sale:sale,dishes:dishes,dishWeight:dishWeight,batchWeight:batchGrams,ingredients:ings}); showToast('تمت إضافة وصفة: '+name);} saveData(); renderAll(); renderReports(); try{ if(typeof CURRENT_COST_ID!=='undefined' && CURRENT_COST_ID){ renderCostDetail(CURRENT_COST_ID); } }catch(e){} setTimeout(function(){closeAll(); showPage('cost');},500);}
+function saveRecipe(){var name=document.getElementById('fName').value.trim(); var sale=parseFloat(document.getElementById('fSale').value)||0; var dishWeight=parseFloat(document.getElementById('fDishWeight').value)||0; if(!name){showToast('اكتب اسم الوصفة أولاً');return;} if(!(sale>0)){showToast('اكتب سعر بيع أكبر من صفر');return;} if(!(dishWeight>0)){showToast('اكتب وزن الطبق بالغرام أكبر من صفر');return;} var rows=document.querySelectorAll('#ingEditor .ing-row'); var ings=[]; var seenIng={}; for(var i=0;i<rows.length;i++){var n=rows[i].querySelector('.ing-name').value.trim(); var c=rows[i].querySelector('.ing-cat').value; var q=rows[i].querySelector('.ing-qty').value.trim()||'0غ'; var w=rows[i].querySelector('.ing-waste').value.trim()||'0%'; var coRaw=rows[i].querySelector('.ing-cost').value;var co=coRaw===''?0:parseFloat(coRaw);var wasteNum=parseFloat(String(w).replace('%',''))||0; if(n&&(!isFinite(co)||co<0)){showToast('سعر كيلو المكون '+n+' لا يمكن أن يكون سالباً');return;} if(n&&(wasteNum<0||wasteNum>95)){showToast('هدر المكون '+n+' لازم يكون بين 0% و95%');return;} if(n && !seenIng[n]){seenIng[n]=true; ings.push({name:n,cat:c,qty:q,waste:wasteNum+'%',cost:co});}} if(!ings.length){showToast('أضف مكون واحد على الأقل');return;} var batchGrams=0;ings.forEach(function(x){batchGrams+=ingGrams(x);});batchGrams=Math.round(batchGrams*100)/100;if(!(batchGrams>0)){showToast('اكتب كميات المكونات بالغرام حتى يتحسب الباتش');return;} var dishes=batchGrams/dishWeight; if(RECIPES.some(function(x){return x.id!==EDIT_ID&&x.name.trim()===name;})){showToast('توجد وصفة بنفس الاسم');return;} if(EDIT_ID){for(var j=0;j<RECIPES.length;j++){if(RECIPES[j].id===EDIT_ID){RECIPES[j].name=name;RECIPES[j].sale=sale;RECIPES[j].dishes=dishes;RECIPES[j].dishWeight=dishWeight;RECIPES[j].ingredients=ings;RECIPES[j].batchWeight=batchGrams;break;}} showToast('تم تعديل الوصفة: '+name);}else{var nid=Date.now(); RECIPES.push({id:nid,name:name,emoji:'🍽️',sale:sale,dishes:dishes,dishWeight:dishWeight,batchWeight:batchGrams,ingredients:ings}); showToast('تمت إضافة وصفة: '+name);} var hkPriceChanged=hkPropagateIngredientPrices(ings,name); if(hkPriceChanged){showToast('تم حفظ الوصفة وربط أسعار موادها في '+hkPriceChanged+' موضع بالوصفات الأخرى ✓');} saveData(); renderAll(); renderReports(); try{ if(typeof CURRENT_COST_ID!=='undefined' && CURRENT_COST_ID){ renderCostDetail(CURRENT_COST_ID); } }catch(e){} setTimeout(function(){closeAll(); showPage('cost');},500);}
 function deleteRecipe(id){if(!confirm(tr('حذف هذه الوصفة؟'))){return;} RECIPES=RECIPES.filter(function(r){return r.id!==id;}); if(CURRENT_COST_ID===id){CURRENT_COST_ID=null;} saveData(); renderAll(); showToast('تم حذف الوصفة');}
 function renderTasks(){var list=document.getElementById('taskList'); if(!list){return;} var pending=0; for(var i=0;i<TASKS.length;i++){if(!TASKS[i].done){pending++;}} var sub=document.getElementById('taskSub'); if(sub){sub.textContent=pending+' مهام قيد التنفيذ • قسم الطبخ والتحضير والمهام اليومية';} var home=document.getElementById('taskNumHome'); if(home){home.textContent=pending;} var h=''; for(var j=0;j<TASKS.length;j++){var t=TASKS[j]; h+='<div class="task '+(t.done?'done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+j+')"><b>'+t.emoji+' '+esc(t.text)+'</b></div>';} list.innerHTML=h||'<div class="card">لا توجد مهام</div>';renderCookingSection();}
 function toggleTask(idx){TASKS[idx].done=!TASKS[idx].done; saveData(); renderTasks(); showToast(TASKS[idx].done?'تم إنجاز: '+TASKS[idx].text:'تم إعادة المهمة');}
@@ -1081,7 +1328,7 @@ if(box){
 }
 var low=INV.filter(isLow);setText('invNumHome',INV.length);setText('lowNumHome',low.length);setText('notifCount',low.length);setText('setNotif','🔔 '+low.length);document.getElementById('notifCount').style.display=low.length?'flex':'none';
 document.getElementById('notifList').innerHTML=low.map(function(x){return '<div class="notif"><div class="n-ic">📦</div><div><b>نقص: '+esc(x.name)+'</b><span>المتبقي '+x.qty+' '+esc(x.unit)+'</span></div></div>';}).join('')||'<div class="card">لا توجد تنبيهات</div>';
-renderDailyOrders();renderStocktake();}
+hkRenderInventoryAccounting();renderDailyOrders();renderStocktake();}
 function filterInv(){renderInv();}
 function applyColor(color){try{document.documentElement.style.setProperty('--green',color); var cp=document.getElementById('colorPicker'); if(cp){cp.value=color;} try{localStorage.setItem('hk_color',color);}catch(e){} showToast('تم تغيير لون التطبيق ✓');}catch(e){}}
 function pickColor(color,el){if(el){var dots=document.querySelectorAll('.color-dot'); for(var i=0;i<dots.length;i++){dots[i].classList.remove('active');} el.classList.add('active');} applyColor(color);}
@@ -1765,8 +2012,9 @@ function recordCookingKg(r,kg,waste,options){
       signature:y.profile.signature
     };
   }
+  entry.accounting={salePrice:parseFloat(r.sale)||0,batchCost:hkAcctRound(batchCost(r)),dishCost:hkAcctRound(dishCost(r)),foodCost:hkAcctRound(foodCost(r)),batchGrams:hkAcctRound(recipeBatchGrams(r)),dishWeight:hkAcctRound(recipeDishWeight(r)),dishesPerBatch:hkAcctRound(recipeDishes(r)),revenueExpected:hkAcctRound((parseFloat(r.sale)||0)*calc.dishes),sellableRevenueExpected:hkAcctRound((parseFloat(r.sale)||0)*Math.max(0,calc.dishes-waste))};
   COOKED_LOG.push(entry);
-  if(waste>0){WASTE_LOG.push({date:todayStr(),cookedId:entry.id,name:r.name,qty:waste,cost:dishCost(r)*waste});}
+  if(waste>0){WASTE_LOG.push({date:todayStr(),cookedId:entry.id,name:r.name,qty:waste,cost:dishCost(r)*waste,salePrice:parseFloat(r.sale)||0,dishCost:hkAcctRound(dishCost(r)),foodCost:hkAcctRound(foodCost(r))});}
   saveLogs();
   if(options.deduct){saveStock();}
   renderReports();renderAll();renderCookingSection();
@@ -2034,6 +2282,7 @@ function renderReports(){
     if(todayCooked.length===0){ listEl.innerHTML='<div class="card" style="font-size:13px">لا توجد طبخات مسجلة اليوم - سجل أول طبخة بالأسفل وبيظهر هنا الهدر والكميات.</div>'; }
     else { var lh='<b style="font-size:14px">تفاصيل اليوم:</b>'; for(var n=0;n<todayCooked.length;n++){ var e=todayCooked[n]; lh+='<div class="card" style="margin-top:8px"><b>'+esc(e.type||'طبخ')+' • '+esc(e.name)+'</b><span style="font-size:12px;color:#7a8f8d;display:block;margin-top:4px">طبخت: '+(e.kg?formatScaleNumber(e.kg)+'كغ = ':'')+formatScaleNumber(e.qty)+' طبق • '+(e.recordedBy?esc(e.recordedBy)+' • ':'')+'هدر: '+formatScaleNumber(e.waste||0)+' طبق • تكلفة: '+fmt(e.cost)+(e.inventoryDeducted?' • ✅ خُصم من المخزون':'')+'</span></div>'; } listEl.innerHTML=lh; }
   }
+  hkRenderAccountingReport();
   renderSpoilage();
 }
 function openCostDetail(id){
@@ -2059,6 +2308,7 @@ function renderCostDetail(id){
   var tbl=document.getElementById('cdIngTable'); if(tbl){ tbl.innerHTML=ingTable(r); }
   var topBtn=document.getElementById('costTopBtn'); if(topBtn){ topBtn.textContent='📊 عرض الكوست المفصل - '+r.name+' • '+fmt(bc)+' • '+fc.toFixed(1)+'%'; }
   if(SCALE_RECIPE_ID!==r.id){SCALE_RECIPE_ID=r.id;SCALE_FACTOR=1;}
+  hkRenderCostAccountingDetail(r);
   renderRecipeScale(r);
 }
 
@@ -2207,9 +2457,10 @@ function exportExcel(type){if(CURRENT_ROLE==='locked'){return;}if(CURRENT_ROLE==
     var wb = XLSX.utils.book_new();
     if(type==='recipes' || type==='all'){
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(recipeRows()), 'الوصفات');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hkAccountingRows()), 'المحاسبة');
     }
     if(type==='inventory' || type==='all'){
-      var inv=[['المادة','الكمية','الوحدة','الحد','القسم']].concat(INV.map(function(x){return [x.name,x.qty,x.unit,x.min,materialCategory(x)];}));
+      var inv=[['المادة','الكمية','الوحدة','الحد','القسم','سعر الكيلو المرتبط','قيمة المخزون','قيمة النقص عن الحد']].concat(INV.map(function(x){var v=hkValueQuantity(x.name,x.qty,x.unit);var shortage=hkValueQuantity(x.name,Math.max(0,(parseFloat(x.min)||0)-(parseFloat(x.qty)||0)),x.unit);return [x.name,x.qty,x.unit,x.min,materialCategory(x),v.priceKg||'',v.priced?hkAcctRound(v.value):'',shortage.priced?hkAcctRound(shortage.value):''];}));
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(inv), 'المخزون');
     }
     if(type==='all'){
@@ -2272,7 +2523,7 @@ function exportExcel(type){if(CURRENT_ROLE==='locked'){return;}if(CURRENT_ROLE==
     }catch(e2){ showToast('تعذر التصدير - تأكد من الاتصال بالإنترنت'); }
   }
 }
-function recipeRows(){var rows=[['اسم الوصفة','سعر البيع','عدد الحصص','المكون','الكمية','سعر الكيلو','التصنيف','الهدر','وزن الطبق غ']];RECIPES.forEach(function(r){r.ingredients.forEach(function(x){rows.push([r.name,r.sale,Math.round(recipeDishes(r)*100)/100,x.name,x.qty,x.cost,x.cat,x.waste,recipeDishWeight(r)]);});});return rows;}
+function recipeRows(){var rows=[['اسم الوصفة','سعر البيع','عدد الحصص','المكون','الكمية','سعر الكيلو','التصنيف','الهدر','وزن الطبق غ','تكلفة المكون قبل الهدر','تكلفة المكون بعد الهدر','قيمة هدر المكون','نسبة المكون من الباتش %','وزن الباتش غ','تكلفة الباتش','تكلفة الحصة','فود كوست %','ربح الحصة','سعر مقترح 30%']];RECIPES.forEach(function(r){var a=hkRecipeAccounting(r);r.ingredients.forEach(function(x){var base=ingBaseCost(x),real=realCost(x);rows.push([r.name,r.sale,Math.round(recipeDishes(r)*100)/100,x.name,x.qty,x.cost,x.cat,x.waste,recipeDishWeight(r),hkAcctRound(base),hkAcctRound(real),hkAcctRound(real-base),a.batchCost>0?hkAcctRound(real/a.batchCost*100):0,hkAcctRound(a.batchGrams),hkAcctRound(a.batchCost),hkAcctRound(a.dishCost),hkAcctRound(a.foodCost),hkAcctRound(a.profitDish),hkAcctRound(a.suggestedSale)]);});});return rows;}
 function parseCsvRows(text){
   text=String(text||'').replace(/^\ufeff/,'');
   var rows=[],row=[],cell='',quoted=false;
@@ -2426,7 +2677,7 @@ function renderDailyOrders(){
   var filtered=q?list.filter(function(x){
     return normalizeDailyText(x.name+' '+dailyOrderCategory(x)+' '+(x.note||'')+' '+(x.status||'')).indexOf(q)>-1;
   }):list;
-  setText('dailyOrdersSummary',list.length+' أصناف • تم الشراء '+done+' • غير متوفر '+un+(q?' • نتائج البحث '+filtered.length:''));
+  setText('dailyOrdersSummary',list.length+' أصناف • تم الشراء '+done+' • غير متوفر '+un+(q?' • نتائج البحث '+filtered.length:''));hkRenderDailyAccounting();
   var clearBtn=document.getElementById('dailyOrderSearchClear');
   if(clearBtn){clearBtn.style.display=q?'block':'none';}
   var resultEl=document.getElementById('dailyOrderSearchResult');
@@ -2502,9 +2753,9 @@ function dailyOrdersRowsForExcel(date){
   date=date||dailyOrderDateKey();
   var rest='';try{rest=localStorage.getItem('hk_rest')||'';}catch(e){}
   if(!rest){var rd=document.getElementById('restNameDisplay');rest=rd?rd.textContent.trim():'مطعم الزبون';}
-  var rows=[['Hanoura Kitchen Pro - طلبات اليوم'],['المطعم',rest],['التاريخ',date],[],['القسم','المادة','الكمية المطلوبة','الوحدة','ملاحظة','الحالة']];
+  var rows=[['Hanoura Kitchen Pro - طلبات اليوم'],['المطعم',rest],['التاريخ',date],[],['القسم','المادة','الكمية المطلوبة','الوحدة','ملاحظة','الحالة','سعر الكيلو المرتبط','القيمة التقديرية','مسعّرة من الوصفات']];
   groupedDailyOrders(getDailyList(date)).forEach(function(group){
-    group.items.forEach(function(x){rows.push([group.category,x.name,x.qty,x.unit,x.note||'',x.status||'مطلوب']);});
+    group.items.forEach(function(x){var v=hkValueQuantity(x.name,x.qty,x.unit);rows.push([group.category,x.name,x.qty,x.unit,x.note||'',x.status||'مطلوب',v.priceKg||'',v.priced?hkAcctRound(v.value):'',v.priced?'نعم':'لا']);});
   });
   return rows;
 }
@@ -2809,7 +3060,7 @@ function updateStocktakeSummary(){
     if(rec.counts[x.name]!==undefined){counted++;if(Math.round((parseFloat(rec.counts[x.name])-parseFloat(x.qty))*100)/100!==0){diffs++;}}
   });
   setText('stocktakeNumHome',INV.length);
-  setText('stocktakeSummary','تم جرد '+counted+' من '+INV.length+' • فروقات '+diffs+(rec.applied?' • معتمد':' • غير معتمد'));
+  setText('stocktakeSummary','تم جرد '+counted+' من '+INV.length+' • فروقات '+diffs+(rec.applied?' • معتمد':' • غير معتمد'));hkRenderStocktakeAccounting();
 }
 function renderStocktake(){
   var dateEl=document.getElementById('stocktakeDate');if(dateEl&&!dateEl.value){dateEl.value=localDateKey();}
@@ -2871,10 +3122,10 @@ function stocktakeRowsForExcel(date){
   var rec=getStocktakeRecord(date);
   var rest='';try{rest=localStorage.getItem('hk_rest')||'';}catch(e){}
   if(!rest){var rd=document.getElementById('restNameDisplay');rest=rd?rd.textContent.trim():'مطعم الزبون';}
-  var rows=[['Hanoura Kitchen Pro - الجرد'],['المطعم',rest],['التاريخ',date],['الحالة',rec.applied?'معتمد':'غير معتمد'],[],['المادة','كمية النظام','كمية الجرد','الفرق','الوحدة','الحالة']];
+  var rows=[['Hanoura Kitchen Pro - الجرد'],['المطعم',rest],['التاريخ',date],['الحالة',rec.applied?'معتمد':'غير معتمد'],[],['المادة','كمية النظام','كمية الجرد','الفرق','الوحدة','الحالة','سعر الكيلو المرتبط','قيمة النظام','قيمة الجرد','فرق القيمة']];
   INV.forEach(function(x){
     var counted=rec.counts[x.name];
-    rows.push([x.name,x.qty,counted===undefined?'':counted,counted===undefined?'':Math.round((parseFloat(counted)-parseFloat(x.qty))*100)/100,x.unit,counted===undefined?'لم يتم الجرد':'تم الجرد']);
+    var sysV=hkValueQuantity(x.name,x.qty,x.unit);var actV=counted===undefined?null:hkValueQuantity(x.name,counted,x.unit);rows.push([x.name,x.qty,counted===undefined?'':counted,counted===undefined?'':Math.round((parseFloat(counted)-parseFloat(x.qty))*100)/100,x.unit,counted===undefined?'لم يتم الجرد':'تم الجرد',sysV.priceKg||'',sysV.priced?hkAcctRound(sysV.value):'',actV&&actV.priced?hkAcctRound(actV.value):'',actV&&sysV.priced?hkAcctRound(actV.value-sysV.value):'']);
   });
   return rows;
 }
